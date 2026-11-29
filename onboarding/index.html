@@ -216,6 +216,8 @@
   <h1>Set up Fleetly</h1>
   <p class="sub">Installing Fleetly has 2 parts. <strong>Part 1</strong> sets up your <span class="pill pill-fleetly">Fleetly bot</span> (Grok Bot), which reports to your <span class="pill pill-supervisor">Fleetly supervisor</span> &mdash; that is what this form is for. <strong>Part 2</strong> connects your AI fleet, and comes after Part 1.</p>
 
+  <p>$49 today includes 6 months of Updates &amp; Support. After 6 months, you'll be charged $8/month automatically until you cancel. Cancel anytime.</p>
+
   <section class="checklist" aria-label="Onboarding checklist">
     <h2>Installing another AI? Go right to <a href="#part-2" style="color:var(--blue);">Part 2</a>.</h2>
     <h2 class="part-heading">Part 1 - Connecting your Grok Bot</h2>
@@ -242,7 +244,7 @@
         <button type="button" class="step-check" aria-label="Mark 2 Connect Notion complete"></button>
         <div class="step-body">
           <strong class="step-title"><span class="step-num">Step 2:</span> Connect <span class="pill pill-notion">Notion</span> plugin <span class="where">&middot; Where: <span class="pill pill-grok">Grok Bot</span> app</span></strong>
-          <span class="desc">Connect the Notion plugin in Grok Bot. Note: the sign-in screens say &ldquo;Cursor&rdquo; &mdash; that is the Grok Bot app&rsquo;s own sign-in; sign in to continue. It sets up an Account linked to the workspace holding your template copy. Sign in to that workspace, choose the template page, and click Allow access. In Grok Bot, set the Notion plugin permission to Always allow, not Auto-review. Test it: in Grok Bot, type Open my Fleetly Notion Template Settings and tell me the last 5 characters of the License key. You should see 5 characters that match the end of the License key in your Settings. (The my tasks: test comes in Step 7, after the Fleetly bot is added.) See the <a href="https://app.notion.com/p/3f45be5f195681d2bdefcab72c1da8e7" style="color:var(--blue);">Setup Guide</a>.</span>
+          <span class="desc">Connect the Notion plugin in Grok Bot. Note: the sign-in screens say &ldquo;Cursor&rdquo; &mdash; that is the Grok Bot app&rsquo;s own sign-in; sign in to continue. It sets up an Account linked to the workspace holding your template copy. Sign in to that workspace, choose the template page, and click Allow access. In Grok Bot, set the Notion plugin permission to Always allow, not Auto-review. Test it: in Grok Bot, type Open my Fleetly Notion Template Settings and tell me the last 5 characters of the Fleetly key. You should see 5 characters that match the end of the Fleetly key in your Settings. (The my tasks: test comes in Step 7, after the Fleetly bot is added.) See the <a href="https://app.notion.com/p/3f45be5f195681d2bdefcab72c1da8e7" style="color:var(--blue);">Setup Guide</a>.</span>
         </div>
       </li>
       <li class="step" data-section="connect-agentmail">
@@ -265,8 +267,8 @@
           <strong class="step-title"><span class="step-num">Step 5:</span> Basic Setup <span class="where">&middot; Where: This form</span></strong>
           <span class="desc">Your details for the Settings database. Generates the setup block you paste into the Fleetly bot&rsquo;s chat.</span>
           <form id="setup-form" novalidate>
-                <h3 class="basic-group">License key</h3>
-                  <label for="license">Your Fleetly license key <span class="req">*</span></label>
+                <h3 class="basic-group">Fleetly key</h3>
+                  <label for="license">Your Fleetly key <span class="req">*</span></label>
                   <input type="text" id="license" name="license" autocomplete="off" spellcheck="false"
                          placeholder="FL-XXXXX-XXXXX" required>
                   <p class="license-hint">It is in your purchase receipt email and looks like FL- followed by two groups of 5 letters or numbers. The Fleetly bot copies this key into your Settings database.</p>
@@ -630,9 +632,6 @@
   var block = document.getElementById('setup-block');
   var copyBtn = document.getElementById('copy-btn');
 
-  /* Inline key validation on blur.
-     Optional server-side check: null = format-only for now.
-     When the API ships, set to e.g. 'https://api.fleetlybots.com/v1/license/validate' */
   var LICENSE_API_URL = null;
   var licenseOk = document.getElementById('license-ok');
   var LICENSE_ERR_DEFAULT = licenseErr.innerHTML;
@@ -705,10 +704,6 @@
 
   function val(id) { return document.getElementById(id).value.trim(); }
 
-  /* Auto-lowercase (Task #161): the email and username fields convert
-     capitals to lowercase as the buyer types, so capitalization alone
-     never errors or blocks submission. The license key is unaffected
-     (it is uppercased separately). */
   function autoLowercase(el) {
     var v = el.value, l = v.toLowerCase();
     if (v === l) return;
@@ -818,7 +813,7 @@
       'Owner name: ' + val('name'),
       'Username: ' + usernameVal,
       'Email: ' + emailVal,
-      'License key: ' + key,
+      'Fleetly key: ' + key,
       'Fleetly bot email: ' + otaEmail,
       'Health check: ' + val('health-day') + ' ' + val('health-time'),
       'Allowed senders: ' + allowed.join(', '),
