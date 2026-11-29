@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Fleetly — Setup Guide</title>
-<meta name="description" content="How to set up Fleetly: duplicate the Notion template, add your Fleetly key, and paste the setup block into Fleetly.">
+<meta name="description" content="How to set up Fleetly: duplicate the Notion template, fill in the onboarding form (including your Fleetly key), and paste the setup block into the Fleetly bot.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
   :root {
@@ -57,42 +57,47 @@
 <main>
   <p class="kicker">Fleetly</p>
   <h1>Setup guide</h1>
-  <p class="sub">Duplicate the Fleetly Notion Template, add your Fleetly key, then hand the rest to the Fleetly bot.</p>
+  <p class="sub">Duplicate the Fleetly Notion Template, fill in the onboarding form (including your Fleetly key), then paste the setup block into the Fleetly bot. The bot writes the key to Settings. You do not paste the key into Notion yourself.</p>
 
   <p>$49 today includes 6 months of Updates &amp; Support. After 6 months, you'll be charged $8/month automatically until you cancel. Cancel anytime.</p>
 
   <ol class="steps">
     <li>
+      <strong>0. Have a Fleetly supervisor bot</strong>
+      Your Fleetly supervisor is the bot you give most of your requests to, usually your Chief of Staff. It passes work to the Fleetly bot. If you don’t have one, open the <a href="https://chief.fleetlybots.com">Chief of Staff template</a> and click Add to Grok Bot. (If Chrome asks “Open Grok Bot?”, click Open.) The Add dialog has no name field, so don’t look for one. Then enter the name you want Fleetly to use in Fleetly supervisor name on the onboarding form — it’s required.
+    </li>
+    <li>
       <strong>1. Duplicate the Fleetly Notion Template</strong>
       Sign in to Notion (create a free account at <a href="https://notion.so">notion.so</a> if you need one).
-      Open <a href="https://tricky-yumberry-ecf.notion.site/Fleetly-Notion-Template-3f45be5f1956816d8c8ff957f0582009?source=copy_link">Open the Fleetly Notion Template</a>
+      Open <a href="https://tricky-yumberry-ecf.notion.site/Fleetly-Notion-Template-3f45be5f1956816d8c8ff957f0582009?source=copy_link">the Fleetly Notion Template</a>
       and choose Duplicate (top right) to copy it into your workspace.
     </li>
     <li>
-      <strong>2. Paste your Fleetly key</strong>
-      In the duplicated template, open the <strong>Settings</strong> database and paste your key into the <strong>Fleetly key</strong> field.
-      The key arrives in your purchase receipt email and looks like <code>FL-XXXXX-XXXXX</code>.
+      <strong>2. Connect the Notion plugin</strong>
+      In the Grok Bot app, connect the Notion plugin. Sign in to the workspace that holds your template copy, choose the template page, and click Allow access. Set the Notion plugin permission to <strong>Always allow</strong>, not Auto-review. An Auto-review setting can block database queries. The Fleetly bot is added in the next step.
+      Test it: in Grok Bot, ask it to find your Fleetly Notion Template. You should see the template page. (The <code>my tasks:</code> test comes in Step 7, after the Fleetly bot is added.)
     </li>
     <li>
-      <strong>3. Connect Notion to the Fleetly bot</strong>
-      In the Fleetly bot, connect Notion, choose your duplicated Fleetly Notion Template page, and set each permission to <strong>Always available</strong>, not Ask. An Ask setting can block database queries.
+      <strong>3. Connect the AgentMail plugin</strong>
+      Connect the AgentMail plugin in Grok Bot — no API key is needed. If Grok Bot asks you to sign in, use the same email as your AgentMail account. (If no sign-in appears, you are already signed in — carry on.) Test it: in Grok Bot, type <code>List my AgentMail inboxes</code>. This lets the Fleetly bot see email activity. You create the inboxes yourself in the AgentMail console at Step 9.
     </li>
     <li>
       <strong>4. Add the Fleetly bot to Grok Bot</strong>
-      Add the Fleetly bot to your Grok account. The Fleetly bot runs your fleet and reports to your Chief of Staff.
+      Add the Fleetly bot to your Grok account. (If Chrome asks “Open Grok Bot?”, click Open.) The Fleetly bot runs your fleet and reports to your Fleetly supervisor.
       <a href="https://bot.fleetlybots.com">Add Fleetly to Grok Bot</a>.
     </li>
     <li>
       <strong>5. Fill in the onboarding form</strong>
-      The form builds a <code>FLEETLY SETUP</code> block labeled to match your Settings properties:
+      Enter your Fleetly key here, with the rest of your details. The form builds a <code>FLEETLY SETUP</code> block labeled to match your Settings properties:
       Owner name, Email, Fleetly key, Grok Bot Email Inbox, Health check (day, time, and timezone), Fleetly supervisor name, and Field AIs.
+      A blank Fleetly key in Settings is normal on a fresh template copy. The Fleetly bot writes the key to Settings when you paste the setup block.
       Fleetly accepts mail from you and Fleetly updates. Add other addresses later in Settings. Your AIs are added when you connect them.
       <a class="btn" href="https://onboarding.fleetlybots.com">Open the onboarding form</a>
     </li>
     <li>
       <strong>6. Paste the block into the Fleetly bot</strong>
-      Paste the generated block into the Fleetly bot’s chat (the bot from Step 4), not into a Chief of Staff bot, and say <code>connect Fleetly:</code> (alias <code>complete my setup</code>).
-      The Fleetly bot fills in your Settings and AI Fleet databases from that block.
+      Paste the generated block into the Fleetly bot’s chat (the bot from Step 4), not into your Fleetly supervisor bot, and say <code>connect Fleetly:</code> (alias <code>complete my setup</code>).
+      The Fleetly bot fills in your Settings and AI Fleet databases from that block, and writes your Fleetly key into Settings.
     </li>
     <li>
       <strong>7. Smoke test</strong>
@@ -111,7 +116,7 @@
   </ol>
 
   <h2>Part 2 — Connecting ChatGPT, Muse and Claude</h2>
-  <p>Connect one AI at a time, in this order: ChatGPT first, then Muse, then Claude. About 10 minutes per AI (connecting plus a first test task), plus a wait if a free AI hits its limit. The free Claude plan gives you a set amount of use every 5 hours, and connecting it uses quite a bit of that. If Claude says you’ve reached your limit, nothing is broken — come back after the time it shows and type <code>continue Claude</code> in the Fleetly bot’s chat. Full steps are in Part 2 of the <a href="https://onboarding.fleetlybots.com">onboarding form</a> and the Setup Checklist in your Fleetly Notion Template.</p>
+  <p>Connect one AI at a time, in this order: ChatGPT first, then Muse, then Claude. The first AI takes about 15 minutes; each later AI takes about 10 minutes (connecting plus a first test task), plus a wait if a free AI hits its limit. The free Claude plan gives you a set amount of use every 5 hours, and connecting it uses quite a bit of that. If Claude says you’ve reached your limit, nothing is broken — come back after the time it shows and type <code>continue Claude</code> in the Fleetly bot’s chat. Full steps are in Part 2 of the <a href="https://onboarding.fleetlybots.com">onboarding form</a> and the Setup Checklist in your Fleetly Notion Template.</p>
   <p>In short: connect that AI to Notion and AgentMail, then in the Fleetly bot’s chat type <code>connect AI: ChatGPT</code> (or Muse, or Claude). Don’t type that in the AI you just connected. Paste the Fleetly instructions the bot gives you into that AI’s settings, then run <code>my tasks:</code> in a new chat in that AI.</p>
   <p>Adding an AI later: first connect that AI to Notion and AgentMail using its help pages. Then, in the Fleetly bot’s chat, type <code>connect AI:</code> followed by the AI’s name, for example <code>connect AI: Muse</code>. There’s no need to come back to the onboarding form.</p>
 
