@@ -362,6 +362,10 @@
     .contact { margin-top: 25px !important; font: 400 11px "DM Mono", monospace !important; }
     .contact a { text-underline-offset: 3px; }
 
+    .topnav { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 20px 0 0; font-size: 14px; font-weight: 600; }
+    .topnav a { color: var(--muted); text-decoration: none; }
+    .topnav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
     footer { border-top: 1px solid var(--line); padding: 30px 0 calc(30px + env(safe-area-inset-bottom)); }
     footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--muted); font: 400 10px "DM Mono", monospace; letter-spacing: .04em; }
     footer .links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; }
@@ -431,6 +435,11 @@
 </head>
 <body>
   <div class="page">
+    <nav class="topnav wrap" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="faq/">FAQ</a>
+      <a href="terms/">Terms</a>
+    </nav>
     <main>
       <section class="wrap hero" aria-labelledby="hero-title">
         <div class="hero-copy">
@@ -543,11 +552,9 @@
         <div class="section-intro">
           <p class="label">FAQ</p>
           <div>
-            <h2 id="faq-title">Can I get a refund?</h2>
-            <p>$49 + applicable tax today includes 6 months of Updates &amp; Support. After 6 months, you'll be charged $8/month + applicable tax automatically until you cancel. Cancel anytime.</p>
-            <p>Yes. You can get a full refund, including any sales tax (tax varies by location), of the $49 + applicable tax purchase and any $8/mo + applicable tax charges, within 30 days of purchase, once per customer. No reason needed. Email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>. A refund ends your right to use Fleetly. Your Notion data stays yours. After the 30-day window, $8/mo + applicable tax charges aren't refunded, with one exception: if you forget to cancel before your first $8/mo + applicable tax renewal, ask within 7 days of that charge and we'll refund it as a courtesy, including any sales tax (tax varies by location). If you cancel after day 30 but inside your first 6 months, Updates &amp; Support keeps running until month 6 ends.</p>
-            <h2 id="faq-help-title">How do I get help?</h2>
-            <p>For product help and other questions, ask in your chat with Support: or email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
+            <h2 id="faq-title">How do I get help?</h2>
+            <p>After you install Fleetly, type support: in your Fleetly chat. Before that, email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
+            <p>Price, refunds, canceling and other questions are in the <a href="faq/">FAQ</a>.</p>
           </div>
         </div>
       </section>
@@ -563,8 +570,10 @@
     <footer>
       <div class="wrap"><span>ONE BRAIN, FOUR HORSEMEN.</span><span><a href="https://fleetlybots.com/waitlist" style="color:inherit;font-size:13px">JOIN THE WAITLIST</a></span><span><a href="mailto:support@fleetlybots.com">SUPPORT@FLEETLYBOTS.COM</a></span></div>
       <div class="wrap links">
+        <a href="./">Home</a>
+        <a href="faq/">FAQ</a>
+        <a href="terms/">Terms</a>
         <a href="https://fleetlybots.com/privacy">Privacy</a>
-        <a href="https://fleetlybots.com/terms">Terms</a>
         <a href="https://x.com/FleetlyBots">X @FleetlyBots</a>
       </div>
     </footer>
