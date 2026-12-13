@@ -48,6 +48,14 @@
   footer p { margin: .25rem 0; }
   footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
   footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; }
+  .setup-notice {
+    margin: 0 0 1.75rem;
+    padding: 1rem 1.1rem;
+    border-radius: .75rem;
+    background: var(--orange-soft);
+    border: 1px solid var(--orange);
+    color: var(--ink);
+  }
   @media (max-width: 620px) {
     .btn { display: block; text-align: center; }
   }
@@ -55,6 +63,7 @@
 </head>
 <body>
 <main>
+  <p class="setup-notice"><strong>Setup is getting simpler. New steps, with no Notion needed, are coming soon.</strong> Until then, the steps below are the current guide.</p>
   <p class="kicker">Fleetly</p>
   <h1>Setup guide</h1>
   <p class="sub">Duplicate the Fleetly Notion Template, fill in the onboarding form (including your Fleetly key), then paste the setup block into the Fleetly bot. The bot writes the key to Settings. You do not paste the key into Notion yourself.</p>
