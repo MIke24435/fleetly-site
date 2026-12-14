@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <!-- og:image is a placeholder path. Swap in the real 1200x630 still before launch. -->
+  <title>Free AI Plan Index: free plan limits, side by side | Fleetly</title>
+  <meta name="description" content="A dated comparison of free AI plans: limits, reset windows, included models and tips, each figure linked to the vendor page. Last checked Dec 14, 2026." />
+  <link rel="canonical" href="https://fleetlybots.com/limits/" />
+  <meta property="og:title" content="Free AI Plan Index: free plan limits, side by side | Fleetly" />
+  <meta property="og:description" content="A dated comparison of free AI plans: limits, reset windows, included models and tips, each figure linked to the vendor page. Last checked Dec 14, 2026." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fleetlybots.com/limits/" />
+  <meta property="og:image" content="https://fleetlybots.com/limits/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Free AI Plan Index: free plan limits, side by side" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free AI Plan Index: free plan limits, side by side | Fleetly" />
+  <meta name="twitter:description" content="A dated comparison of free AI plans: limits, reset windows, included models and tips, each figure linked to the vendor page. Last checked Dec 14, 2026." />
+  <meta name="twitter:image" content="https://fleetlybots.com/limits/og.png" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      color-scheme: light dark;
+      --paper: #f7f8f3;
+      --paper-2: #edf0e8;
+      --ink: #11130f;
+      --muted: #555d54;
+      --line: #c9cec3;
+      --soft-line: #dde1d7;
+      --panel: #ffffff;
+      --orange: #ef654c;
+      --blue: #3f79dc;
+      --link: #2457b3;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0e100e;
+        --paper-2: #171b17;
+        --ink: #f3f5ef;
+        --muted: #aab2a7;
+        --line: #3a4137;
+        --soft-line: #2a3028;
+        --panel: #151815;
+        --orange: #ff7b64;
+        --blue: #77a6ff;
+        --link: #77a6ff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      transform: translateY(-150%);
+      z-index: 5;
+      padding: 8px 12px;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip:focus { transform: none; }
+
+    .wrap { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .brand {
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: underline; }
+
+    main { padding: 36px 0 64px; }
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font: 500 12px/1.4 "DM Mono", ui-monospace, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .kicker::before {
+      content: "";
+      display: inline-block;
+      width: 32px;
+      height: 2px;
+      margin: 0 12px 3px 0;
+      background: var(--orange);
+    }
+    h1 {
+      max-width: 16em;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.15rem);
+      line-height: 1.02;
+      letter-spacing: -.05em;
+      font-weight: 800;
+    }
+    h2 {
+      margin: 2.5rem 0 .6rem;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+    h3 { margin: 1.25rem 0 .25rem; font-size: 1.05rem; letter-spacing: -.02em; }
+    .intro { max-width: 68ch; margin: 18px 0 0; font-size: 1.05rem; }
+    .checked {
+      margin: 18px 0 0;
+      font: 500 14px/1.45 "DM Mono", ui-monospace, monospace;
+    }
+    .scroll-hint { margin: 14px 0 10px; color: var(--muted); font-size: .95rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      overflow-y: clip;
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--panel);
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      min-width: 68rem;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--panel);
+    }
+    .table-intro {
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+    caption.visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+    thead th {
+      background: var(--paper-2);
+      font: 600 13px/1.35 "DM Mono", ui-monospace, monospace;
+      letter-spacing: .01em;
+    }
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--paper-2);
+    }
+    tbody th[scope="row"] {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      min-width: 9.5rem;
+      background: var(--panel);
+      box-shadow: 1px 0 0 var(--line);
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    td { min-width: 14rem; }
+    td.date, thead th:last-child { min-width: 11rem; }
+    tbody tr { scroll-margin-top: 12px; }
+    tr:target { background: var(--paper-2); }
+    tr:target th[scope="row"] { background: var(--paper-2); }
+    .ai-name { display: block; }
+    .row-label {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font: 500 11px/1.3 "DM Mono", ui-monospace, monospace;
+      letter-spacing: .04em;
+    }
+    .not-published { color: var(--muted); }
+    .sources a { display: inline; }
+    .sources a + a { margin-left: .35rem; }
+    td time { font: 500 13px/1.4 "DM Mono", ui-monospace, monospace; white-space: nowrap; }
+
+    .prose { max-width: 68ch; }
+    .prose ol { margin: .4rem 0 0; padding-left: 1.25rem; }
+    .prose li { margin: .45rem 0; }
+    .trademarks { margin: 1rem 0 0; font-weight: 700; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 calc(28px + env(safe-area-inset-bottom));
+      color: var(--muted);
+      text-align: center;
+    }
+    footer p { margin: .35rem 0; }
+    footer a { color: inherit; }
+    footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 18px;
+      margin-top: 10px;
+    }
+    footer .footer-links a {
+      padding: 8px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 28px, 1180px); }
+      main { padding-top: 28px; }
+      th, td { padding: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#plan-table">Skip to the comparison table</a>
+  <header class="site-header">
+    <div class="wrap"><a class="brand" href="https://fleetlybots.com/">Fleetly</a></div>
+  </header>
+  <main>
+    <div class="wrap">
+      <p class="kicker">Free plan limits</p>
+      <h1>Free AI Plan Index: free plan limits, side by side</h1>
+      <p class="intro">Free AI plans run out at different speeds and reset on different clocks. This page lists what each vendor publishes about its free plan: the limit, when it resets, the models and features included, and the habits that stretch it. Every figure links to the vendor page it came from, with the date we checked. Where a vendor publishes no number, we say "Not published" instead of guessing.</p>
+      <p class="checked">Last checked: <time datetime="2026-12-14">Dec 14, 2026</time> (ET).</p>
+      <p class="scroll-hint">Scroll sideways inside the table to read every column. The rest of the page stays still.</p>
+    </div>
+
+    <div class="wrap">
+      <p class="table-intro">Free plan limits for nine assistants, as of <time datetime="2026-12-14">Dec 14, 2026</time>.</p>
+      <div class="table-scroll" id="plan-table" role="region" aria-label="Free AI plan comparison" tabindex="0">
+        <table>
+          <caption class="visually-hidden">Free plan limits for nine assistants, as of Dec 14, 2026.</caption>
+          <thead>
+            <tr>
+              <th scope="col">AI</th>
+              <th scope="col">Free plan name</th>
+              <th scope="col">Free limit</th>
+              <th scope="col">Reset window</th>
+              <th scope="col">Models included</th>
+              <th scope="col">Best tips</th>
+              <th scope="col">Source link</th>
+              <th scope="col">As-of date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="grok">
+              <th scope="row"><span class="ai-name">Grok</span><span class="row-label">Published</span></th>
+              <td>Free</td>
+              <td>"Limited" chat requests; limited Grok Build agent requests; image generation "Limited"; video not included. No number published.</td>
+              <td><span class="not-published">Not published</span>. Vendor says free-tier Chat and Voice limits are separate from the paid weekly pool and "reset on their own schedule".</td>
+              <td><span class="not-published">Not published</span> for Free chat. Free includes Grok Build core features (Agent, Chat, Tab) with Grok and Composer models.</td>
+              <td>Keep chats short and start a new chat per topic; save image requests for when you need them; check Settings &gt; Usage on the web or mobile app.</td>
+              <td class="sources">
+                <a href="https://grok.com/pricing" rel="noopener noreferrer" target="_blank">Grok pricing page</a>
+                <a href="https://grok.com/help/usage-and-limits/what-happens-when-i-reach-my-weekly-limit" rel="noopener noreferrer" target="_blank">Grok Help: What happens when I reach my weekly limit?</a>
+                <a href="https://grok.com/help/account-and-billing/pricing" rel="noopener noreferrer" target="_blank">Grok Help: Pricing and plans</a>
+              </td>
+              <td class="date"><time datetime="2026-12-14">Dec 14, 2026</time></td>
+            </tr>
+            <tr id="claude">
+              <th scope="row"><span class="ai-name">Claude</span><span class="row-label">Published</span></th>
+              <td>Free</td>
+              <td>"Limited usage every 5 hours and every week". Message count varies with demand; no number published.</td>
+              <td>Session limit resets every 5 hours (free plan article). Weekly limits reset at a fixed time assigned to the account (limits article, stated for weekly limits generally); reset time visible in Settings &gt; Usage on plans that show it.</td>
+              <td>Free-plan model not named on pages read. Free includes chat on web/desktop/mobile, web search, file creation, code execution, memory, connectors, Artifacts, Claude Design/Slides/Docs.</td>
+              <td>Batch related questions into one message; keep long files in a Project so cached content counts less; turn off tools, extended thinking or search you don't need.</td>
+              <td class="sources">
+                <a href="https://claude.com/pricing" rel="noopener noreferrer" target="_blank">Claude pricing page</a>
+                <a href="https://support.claude.com/en/articles/8114491-get-started-with-claude" rel="noopener noreferrer" target="_blank">Claude Help Center: Get started with Claude</a>
+                <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work" rel="noopener noreferrer" target="_blank">Claude Help Center: How do usage and length limits work?</a>
+                <a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices" rel="noopener noreferrer" target="_blank">Claude Help Center: Usage limit best practices</a>
+              </td>
+              <td class="date"><time datetime="2026-12-14">Dec 14, 2026</time></td>
+            </tr>
+            <tr id="chatgpt">
+              <th scope="row"><span class="ai-name">ChatGPT</span><span class="row-label">Published</span></th>
+              <td>Free</td>
+              <td><a href="https://help.openai.com/en/articles/9275245-using-chatgpt-s-free-tier-faq" rel="noopener noreferrer" target="_blank">OpenAI Help Center</a>: "unlimited everyday text messages, subject to safeguards against abuse". <a href="https://chatgpt.com/pricing" rel="noopener noreferrer" target="_blank">ChatGPT pricing page</a>: "Unlimited text chats with GPT-6". Separate, unnumbered limits on data analysis, file and image uploads, and image creation. Pricing page also lists limited voice, deep research, memory/context, Codex.</td>
+              <td><span class="not-published">Not published</span>. ChatGPT shows when you can try again after a tool limit. A full chat is a context limit, not a timer: start a new chat.</td>
+              <td>GPT-6 (pricing page); Help Center says GPT-5.6 Luna. Sources: <a href="https://chatgpt.com/pricing" rel="noopener noreferrer" target="_blank">ChatGPT pricing page</a>, "Unlimited text chats with GPT-6"; <a href="https://help.openai.com/en/articles/9275245-using-chatgpt-s-free-tier-faq" rel="noopener noreferrer" target="_blank">OpenAI Help Center</a>, "Free users have access to GPT-5.6 Luna." Both re-checked Dec 14, 2026 (ET), browser check about 2:42 AM ET. Pricing page also shows "GPT Instant total context window: 27K" and the note "*Usage must be reasonable and comply with our policies". Also: web search, data analysis, uploads, image creation, Library (512 MB), Think mode.</td>
+              <td>Start a new chat when the context-full notice appears or the topic changes; paste only the passage you need; spend limited tools (images, uploads) on the final version.</td>
+              <td class="sources">
+                <a href="https://help.openai.com/en/articles/9275245-using-chatgpt-s-free-tier-faq" rel="noopener noreferrer" target="_blank">OpenAI Help Center: ChatGPT Free Tier FAQ</a>
+                <a href="https://chatgpt.com/pricing" rel="noopener noreferrer" target="_blank">ChatGPT pricing page</a>
+              </td>
+              <td class="date"><time datetime="2026-12-14">Dec 14, 2026</time></td>
+            </tr>
+            <tr id="gemini">
+              <th scope="row"><span class="ai-name">Gemini</span><span class="row-label">Published</span></th>
+              <td>Without an AI plan (Free)</td>
+              <td>"Standard limits" (compute-based, no count published). Context window 32k tokens without an AI plan. Plus is 2x and Pro 4x the standard limits (vendor-stated multiples).</td>
+              <td>Refreshes every 5 hours until you reach a weekly limit. Gemini shows when your limit refreshes; see Settings &gt; Usage Limits.</td>
+              <td>Free model names not listed on the limits page. Features that need more compute, like Deep Research, may be unavailable at busy times for users without a plan. Per-feature availability table did not render in our fetch.</td>
+              <td>Start a new chat for each topic (Google's own tip); long chats, big files, Deep Research and video cost the most; check Settings &gt; Usage Limits before big jobs.</td>
+              <td class="sources">
+                <a href="https://support.google.com/gemini/answer/16275805" rel="noopener noreferrer" target="_blank">Gemini Apps Help: limits and feature availability</a>
+                <a href="https://gemini.google/subscriptions/" rel="noopener noreferrer" target="_blank">Google Gemini subscriptions page</a>
+              </td>
+              <td class="date"><time datetime="2026-12-14">Dec 14, 2026</time></td>
+            </tr>
+            <tr id="mistral">
+              <th scope="row"><span class="ai-name">Mistral</span><span class="row-label">Published</span></th>
+              <td>Free (Vibe, formerly Le Chat)</td>
+              <td>"Limited messages and web searches", "limited coding sessions", basic image generation and editing. Up to 5 scheduled tasks, 2 project folders, limited library/document upload. No message number published. Pro is "up to 6x" Free messages, 5x web searches, 40x images.</td>
+              <td><span class="not-published">Not published</span>.</td>
+              <td>Vendor FAQ says Free gives limited access to Vibe including Mistral's latest models; recommends Mistral Large 4 for most tasks. Also Mistral Studio access and 100+ connectors.</td>
+              <td>Use the fast mode for quick questions and think mode only when needed; keep web searches for questions that need fresh facts; batch image edits.</td>
+              <td class="sources">
+                <a href="https://mistral.ai/pricing/" rel="noopener noreferrer" target="_blank">Mistral pricing page</a>
+                <a href="https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe" rel="noopener noreferrer" target="_blank">Mistral Help Center: Le Chat is now Vibe</a>
+                <a href="https://docs.mistral.ai/vibe/overview" rel="noopener noreferrer" target="_blank">Mistral docs: Vibe overview</a>
+              </td>
+              <td class="date"><time datetime="2026-12-14">Dec 14, 2026</time></td>
+            </tr>
+            <tr id="muse">
+              <th scope="row"><span class="ai-name">Muse</span><span class="row-label">Published</span></th>
+              <td>Free</td>
+              <td>"Available for free with a usage limit"; a free weekly usage limit measured in Muse tokens. Size <span class="not-published">Not published</span>. (Paid plans publish tokens per week; free does not.)</td>
+              <td>Weekly (Meta: "free weekly usage limit", "wait until your free usage limit refreshes"). Reset day/time <span class="not-published">Not published</span>.</td>
+              <td>Same Muse agent; free usage covers chat, research, files/artifacts per Meta get-started page. Model names <span class="not-published">Not published</span>. Availability varies by region; in limited testing.</td>
+              <td>Check the usage readout in Settings before big tasks; be specific so Muse needs fewer follow-ups; ask for the format you want up front.</td>
+              <td class="sources">
+                <a href="https://www.meta.com/help/subscriptions/1021145227643680/" rel="noopener noreferrer" target="_blank">Meta Help Center: About Muse subscriptions</a>
+                <a href="https://www.meta.com/help/subscriptions/28153473374286914/" rel="noopener noreferrer" target="_blank">Meta Help Center: How to buy additional Muse tokens</a>
+                <a href="https://www.meta.com/help/superintelligence/1331373868832401/" rel="noopener noreferrer" target="_blank">Meta Help Center: How to get started with Muse</a>
+              </td>
+              <td class="date"><time datetime="2026-12-14">Dec 14, 2026</time></td>
+            </tr>
+            <tr id="perplexity">
+              <th scope="row"><span class="ai-name">Perplexity</span><span class="row-label">Published</span></th>
+              <td>Standard (Free)</td>
+              <td>Basic searches: "Practically unlimited basic searches"; Pro Searches: 3/day ("Very limited amount of Pro Searches"); Research Queries: 1/month; File Uploads (sessions): Limited. Advanced models, image generation and file/app creation are not included. Source: <a href="https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you" rel="noopener noreferrer" target="_blank">Perplexity Help Center</a> (browser check Dec 14, 2026, about 2:42 AM ET).</td>
+              <td>Pro Searches: per day; Research Queries: per month. No other reset period is given on the page.</td>
+              <td>"Perplexity picks the best model for your query". Advanced models are not included on the free plan.</td>
+              <td>Use basic search for quick facts; save the 3 daily Pro Searches for multi-step questions; one Research query a month goes to your biggest question.</td>
+              <td class="sources">
+                <a href="https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you" rel="noopener noreferrer" target="_blank">Perplexity Help Center: Which Perplexity subscription plan is right for you?</a>
+              </td>
+              <td class="date"><time datetime="2026-12-14">Dec 14, 2026</time></td>
+            </tr>
+            <tr id="copilot">
+              <th scope="row"><span class="ai-name">Microsoft Copilot</span><span class="row-label">Published</span></th>
+              <td>Copilot app (free)</td>
+              <td>Chat, image creation and file upload are free "subject to available capacity and limits". No numbers published.</td>
+              <td><span class="not-published">Not published</span>. When you hit a limit you can upgrade or come back later.</td>
+              <td>Not named on the page read.</td>
+              <td>Use it at off-peak hours if capacity limits bite; reserve image creation for finals; keep uploads small.</td>
+              <td class="sources">
+                <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app" rel="noopener noreferrer" target="_blank">Microsoft Support: Copilot App updates</a>
+              </td>
+              <td class="date"><time datetime="2026-12-14">Dec 14, 2026</time></td>
+            </tr>
+            <tr id="deepseek">
+              <th scope="row"><span class="ai-name">DeepSeek</span><span class="row-label">Reported</span></th>
+              <td>Free web/app chat</td>
+              <td><span class="not-published">Not published</span> by DeepSeek. Not confirmed on an official page.</td>
+              <td><span class="not-published">Not published</span>.</td>
+              <td>Not confirmed from an official page.</td>
+              <td>Keep inputs short; start new chats rather than extending old ones.</td>
+              <td class="sources">
+                <a href="https://www.deepseek.com/en" rel="noopener noreferrer" target="_blank">DeepSeek official site</a>
+              </td>
+              <td class="date"><time datetime="2026-12-14">Dec 14, 2026</time></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="prose" aria-labelledby="method-title">
+        <h2 id="method-title">How we build this index</h2>
+        <ol>
+          <li>A number goes in only if a vendor help center or pricing page states it. We link that page and record the date we read it.</li>
+          <li>If a vendor does not publish a number, the cell says "Not published". We then time the limit ourselves on a fresh free account and label the result "Tested" with the date and method.</li>
+          <li>Third-party reports are leads, not sources. When we mention one, it is labeled "Reported" and unverified.</li>
+          <li>We plan to check the vendor pages every Monday and update the page when something changes. Limits can change without notice, so check the vendor page for the latest.</li>
+          <li>Names appear as plain text for factual comparison only. Nothing here implies endorsement by, or a partnership with, any vendor.</li>
+        </ol>
+        <p class="trademarks">Trademarks belong to their owners.</p>
+      </section>
+
+      <section class="prose" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions</h2>
+        <h3>Where do the numbers come from?</h3>
+        <p>From each vendor's own help center or pricing page. Each row links to its source and shows the date we read it.</p>
+        <h3>Why do some cells say "Not published"?</h3>
+        <p>Some vendors describe their free plan as "limited" without giving a figure. We don't fill the gap with guesses. We plan to measure those limits ourselves and will mark them "Tested" with the date.</p>
+        <h3>Why are limits measured in different units?</h3>
+        <p>Vendors count different things: messages, compute, tokens, or searches. Some vendors say a long chat or a large file uses more of the allowance than a short question, so the same chat can cost different amounts on different plans.</p>
+        <h3>How often is this updated?</h3>
+        <p>We plan to check the vendor pages on Mondays and update the table when something changes. When we find a change, we aim to post what changed the same day.</p>
+        <h3>Something looks wrong. How do I report it?</h3>
+        <p>Send us the vendor page link and what you see. We will review a reported error and, if it is confirmed, correct it and note it in the corrections log on this page.</p>
+      </section>
+
+      <section class="prose" aria-labelledby="corrections-title">
+        <h2 id="corrections-title">Corrections log</h2>
+        <p>No corrections yet.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p class="trademarks">Trademarks belong to their owners.</p>
+    <p><a href="https://fleetlybots.com/">Fleetly</a> · fleetlybots.com</p>
+    <p class="footer-links">
+      <a href="https://fleetlybots.com/privacy">Privacy</a>
+      <a href="https://fleetlybots.com/terms">Terms</a>
+      <a href="https://x.com/FleetlyBots">X @FleetlyBots</a>
+      <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>
+    </p>
+  </footer>
+</body>
+</html>
