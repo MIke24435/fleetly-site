@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="Your Grok Bots, plus the AIs you already use. Fleetly routes each task to the right AI and tracks it in one place." />
   <meta name="twitter:image" content="https://fleetlybots.com/assets/fleetly-og-1200x630.png" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
     :root {
       color-scheme: light dark;
@@ -476,6 +476,194 @@
       line-height: 1.2;
     }
 
+    .labs-section {
+      --labs-green: #2F7A52;
+      --labs-green-wash: #EEF6F1;
+      --labs-ink: #16181D;
+      --labs-graphite: #3A3F4B;
+      --labs-muted: #6B7180;
+      --labs-hairline: #E5E6E9;
+      --labs-sunk: #F6F7F9;
+      --labs-card: #ffffff;
+      background: var(--paper);
+    }
+    .labs-showcase {
+      overflow: hidden;
+      background: var(--labs-card);
+      border: 1px solid var(--labs-hairline);
+      border-radius: 14px;
+      color: var(--labs-graphite);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+    .labs-showcase-body { padding: 36px 32px 32px; }
+    .labs-badge {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 0 18px;
+      padding: 7px 12px;
+      border: 1px solid color-mix(in srgb, var(--labs-green) 22%, var(--labs-hairline));
+      border-radius: 999px;
+      background: var(--labs-green-wash);
+      color: var(--labs-green);
+      font: 500 11px/1.3 "IBM Plex Mono", ui-monospace, monospace;
+      letter-spacing: .08em;
+    }
+    .labs-section h2 {
+      max-width: 16em;
+      margin: 0;
+      color: var(--labs-ink);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: clamp(32px, 4.6vw, 52px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+    .labs-subhead {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: var(--labs-ink);
+      font-size: clamp(17px, 1.9vw, 21px);
+      line-height: 1.4;
+      letter-spacing: -.02em;
+      font-weight: 700;
+    }
+    .labs-intro {
+      max-width: 760px;
+      margin: 14px 0 0;
+      color: var(--labs-graphite);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+      align-items: stretch;
+    }
+    .labs-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--labs-card);
+      border: 1px solid var(--labs-hairline);
+      border-radius: 12px;
+      padding: 22px 20px 24px;
+    }
+    .labs-card .num {
+      margin: 0 0 12px;
+      color: var(--labs-green);
+      font: 500 12px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+      letter-spacing: .04em;
+    }
+    .labs-card h3 {
+      margin: 0;
+      color: var(--labs-ink);
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -.03em;
+    }
+    .labs-host {
+      min-height: 2.9em;
+      margin: 8px 0 0;
+      color: var(--labs-muted);
+      font: 400 12px/1.45 "IBM Plex Mono", ui-monospace, monospace;
+    }
+    .labs-stat {
+      margin: 20px 0 0;
+      color: var(--labs-ink);
+      font-size: clamp(32px, 3.4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    .labs-stat--compact {
+      font-size: clamp(20px, 2vw, 26px);
+      line-height: 1.2;
+      letter-spacing: -.03em;
+    }
+    .labs-stat-note {
+      margin: 8px 0 0;
+      color: var(--labs-muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .labs-card-copy {
+      margin: 14px 0 0;
+      color: var(--labs-graphite);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .labs-card-copy strong { color: var(--labs-ink); font-weight: 700; }
+    .labs-num { font-variant-numeric: tabular-nums; }
+    .labs-takeaways {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--labs-hairline);
+    }
+    .labs-takeaway strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--labs-ink);
+      font-size: 15px;
+      letter-spacing: -.02em;
+    }
+    .labs-takeaway p {
+      margin: 0;
+      color: var(--labs-graphite);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .labs-method {
+      margin: 0;
+      padding: 14px 32px;
+      border-top: 1px solid var(--labs-hairline);
+      background: var(--labs-sunk);
+      color: var(--labs-muted);
+      font: 400 11px/1.55 "IBM Plex Mono", ui-monospace, monospace;
+      letter-spacing: .01em;
+      overflow-wrap: anywhere;
+    }
+    .labs-disclaimer {
+      margin: 0;
+      padding: 12px 32px 18px;
+      border-top: 1px solid var(--labs-hairline);
+      background: var(--labs-sunk);
+      color: var(--labs-muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .labs-section {
+        --labs-green: #7CC59A;
+        --labs-green-wash: #1b2a22;
+        --labs-ink: #f3f5f7;
+        --labs-graphite: #c5c9d1;
+        --labs-muted: #9aa1ad;
+        --labs-hairline: #2c313a;
+        --labs-sunk: #12141a;
+        --labs-card: #16181D;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .labs-grid,
+      .labs-takeaways { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .labs-showcase-body { padding: 26px 18px 22px; }
+      .labs-grid { margin-top: 28px; }
+      .labs-card { padding: 20px 16px 22px; }
+      .labs-intro { font-size: 16px; }
+      .labs-host { min-height: 0; }
+      .labs-method,
+      .labs-disclaimer { padding-left: 18px; padding-right: 18px; }
+    }
+
   </style>
 </head>
 <body>
@@ -551,6 +739,62 @@
             <div class="ledger-row"><time>REUSE</time><div><strong>Open to the whole fleet</strong><span>Another connected AI can retrieve, compare, or extend it.</span></div></div>
             <div class="ledger-row"><time>RERUN</time><div><strong>Living result</strong><span>Scheduled refreshes keep durable documents current.</span></div></div>
           </div>
+        </div>
+      </section>
+
+      <section class="wrap section labs-section" id="labs" aria-labelledby="labs-title">
+        <div class="labs-showcase">
+          <div class="labs-showcase-body">
+            <p class="labs-badge">FLEETLYLABS · EXPERIMENT</p>
+            <h2 id="labs-title">Better answers. Almost zero Grok Bot tokens burned.</h2>
+            <p class="labs-subhead">An example from our Fleetly Labs experiments: "What is the probability of life elsewhere in our solar system?"</p>
+            <p class="labs-intro">Ask one AI a hard research question and you get one confident-sounding number—and burn your primary quota getting it. In this Fleetly Labs experiment, Grok Bot only coordinated while three separate AIs did <span class="labs-num">100%</span> of the modeling and synthesis in one shared queue:</p>
+
+            <div class="labs-grid">
+              <article class="labs-card">
+                <p class="num">01 · MODEL</p>
+                <h3>DeepSeek V4.1 Flash</h3>
+                <p class="labs-host">hosted on Cloudflare Workers AI</p>
+                <p class="labs-stat"><span class="labs-num">8%</span></p>
+                <p class="labs-stat-note"><span class="labs-num">~1 in 12</span> · <span class="labs-num">80%</span> range <span class="labs-num">2–25%</span></p>
+                <p class="labs-card-copy">Modeled independent origins only (excluding Earth–Mars panspermia), led by Mars (<span class="labs-num">2.96%</span>), Europa (<span class="labs-num">2.48%</span>), and Enceladus (<span class="labs-num">1.49%</span>).</p>
+              </article>
+              <article class="labs-card">
+                <p class="num">02 · MODEL</p>
+                <h3>GLM-5.3 (by Z.ai)</h3>
+                <p class="labs-host">hosted on Cloudflare Workers AI</p>
+                <p class="labs-stat"><span class="labs-num">~30%</span></p>
+                <p class="labs-stat-note">extant today · <span class="labs-num">15–50%</span> range · <span class="labs-num">~45%</span> ever</p>
+                <p class="labs-card-copy"><span class="labs-num">~30%</span> extant today (<span class="labs-num">15–50%</span> range) and <span class="labs-num">~45%</span> ever (including Earth–Mars panspermia), led by Europa (<span class="labs-num">15%</span>), Enceladus (<span class="labs-num">10%</span>), and Mars (<span class="labs-num">5%</span> extant / <span class="labs-num">23%</span> ever).</p>
+              </article>
+              <article class="labs-card">
+                <p class="num">03 · SYNTHESIS</p>
+                <h3>Muse</h3>
+                <p class="labs-host">PDF synthesis</p>
+                <p class="labs-stat labs-stat--compact">3-page comparative PDF synthesis</p>
+                <p class="labs-stat-note">Read both saved results and reconciled the gap</p>
+                <p class="labs-card-copy">Both models ranked the <strong>exact same <span class="labs-num">10</span> worlds in the exact same order</strong>. The <span class="labs-num">8%</span> vs. <span class="labs-num">30%</span>/<span class="labs-num">45%</span> spread came down to panspermia scope and the abiogenesis prior (DeepSeek V4.1 Flash's own sensitivity table hits <strong><span class="labs-num">29.4%</span></strong> at a higher prior, virtually matching GLM-5.3's <strong><span class="labs-num">30%</span></strong>). Combined takeaway: <strong><span class="labs-num">~10–30%</span></strong> for an independent origin beyond Earth, <strong><span class="labs-num">~30%</span></strong> for extant life today—with Mars best for past life and Europa + Enceladus holding <span class="labs-num">~80%</span> of the extant-life odds.</p>
+              </article>
+            </div>
+
+            <div class="labs-takeaways">
+              <div class="labs-takeaway">
+                <strong>Primary quota stays intact</strong>
+                <p>Grok Bot coordinated; the other AIs carried the heavy research, modeling, and PDF synthesis.</p>
+              </div>
+              <div class="labs-takeaway">
+                <strong>Triangulated &gt; single-model</strong>
+                <p>Seeing why two models diverge beats trusting one model's blind spot.</p>
+              </div>
+              <div class="labs-takeaway">
+                <strong>Zero copy-paste</strong>
+                <p>Fleetly routes each task to the right AI and tracks every answer in one place, ready to build on.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="labs-method">SOURCE: FleetlyLabs (Live Experiment · Tasks #308, #312, #313) · MODELS: DeepSeek V4.1 Flash, GLM-5.3 (Z.ai), Muse · COORDINATOR: Grok Bot · DATE: 2026-12-19</p>
+          <p class="labs-disclaimer">Note: FleetlyLabs showcases early experiments that may or may not be included in the production version of Fleetly.</p>
         </div>
       </section>
 
