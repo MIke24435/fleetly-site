@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>FleetlyBots Podcast Cover &amp; Artwork Spec</title>
+  <meta name="description" content="Official FleetlyBots podcast cover (3000 × 3000 px) and the exact pixel layout: colors, coordinates, radii, stroke widths, and margins." />
+  <link rel="canonical" href="https://fleetlybots.com/podcast/" />
+  <meta property="og:title" content="FleetlyBots Podcast Cover &amp; Artwork Spec" />
+  <meta property="og:description" content="Official FleetlyBots podcast cover (3000 × 3000 px) and the exact pixel layout: colors, coordinates, radii, stroke widths, and margins." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fleetlybots.com/podcast/" />
+  <meta property="og:image" content="https://fleetlybots.com/podcast/cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="3000" />
+  <meta property="og:image:height" content="3000" />
+  <meta property="og:image:alt" content="FleetlyBots podcast cover: dark ink square, sage rounded frame, FleetlyBots wordmark, and a green microphone." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="FleetlyBots Podcast Cover &amp; Artwork Spec" />
+  <meta name="twitter:description" content="Official FleetlyBots podcast cover (3000 × 3000 px) and the exact pixel layout: colors, coordinates, radii, stroke widths, and margins." />
+  <meta name="twitter:image" content="https://fleetlybots.com/podcast/cover.png" />
+  <meta name="twitter:image:alt" content="FleetlyBots podcast cover: dark ink square, sage rounded frame, FleetlyBots wordmark, and a green microphone." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      color-scheme: light dark;
+      --paper: #f7f8f3;
+      --paper-2: #edf0e8;
+      --ink: #11130f;
+      --muted: #555d54;
+      --line: #c9cec3;
+      --soft-line: #dde1d7;
+      --panel: #ffffff;
+      --orange: #ef654c;
+      --lime: #d5fa46;
+      --lime-ink: #172002;
+      --blue: #3f79dc;
+      --link: #2457b3;
+      --art-ink: #16181d;
+      --art-green: #58a678;
+      --art-sage: #7cc59a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0e100e;
+        --paper-2: #171b17;
+        --ink: #f3f5ef;
+        --muted: #aab2a7;
+        --line: #3a4137;
+        --soft-line: #2a3028;
+        --panel: #151815;
+        --orange: #ff7b64;
+        --lime: #d3f44a;
+        --lime-ink: #121802;
+        --blue: #77a6ff;
+        --link: #77a6ff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    code, .mono { font-family: "DM Mono", ui-monospace, monospace; }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      transform: translateY(-150%);
+      z-index: 5;
+      padding: 8px 12px;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip:focus { transform: none; }
+
+    .wrap { width: min(860px, calc(100% - 32px)); margin-inline: auto; }
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .brand {
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: underline; }
+
+    main { padding: 36px 0 64px; }
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font: 500 12px/1.4 "DM Mono", ui-monospace, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .kicker::before {
+      content: "";
+      display: inline-block;
+      width: 32px;
+      height: 2px;
+      margin: 0 12px 3px 0;
+      background: var(--orange);
+    }
+    h1 {
+      max-width: 16em;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.15rem);
+      line-height: 1.02;
+      letter-spacing: -.05em;
+      font-weight: 800;
+    }
+    h2 {
+      margin: 2.6rem 0 .6rem;
+      font-size: clamp(1.45rem, 3vw, 1.85rem);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+    .intro { max-width: 68ch; margin: 18px 0 0; font-size: 1.05rem; }
+    .prose { max-width: 68ch; }
+    .prose p { margin: .7rem 0 0; }
+
+    .cover { margin: 28px 0 0; }
+    .cover-frame img {
+      display: block;
+      width: min(100%, 560px);
+      height: auto;
+      margin-inline: auto;
+      background: var(--art-ink);
+      border: 1px solid var(--line);
+    }
+    figcaption {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 0;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 20px;
+      border: 1px solid var(--lime-ink);
+      border-radius: 3px;
+      background: var(--lime);
+      color: var(--lime-ink);
+      text-decoration: none;
+      font: 800 16px/1 Manrope, ui-sans-serif, system-ui, sans-serif;
+      cursor: pointer;
+      transition: transform .16s ease;
+    }
+    .button:hover { transform: translateY(-2px); text-decoration: none; }
+    .button.alt {
+      background: transparent;
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .button.alt:hover { background: var(--panel); }
+
+    .url-line {
+      margin: 14px 0 0;
+      font-size: .95rem;
+      overflow-wrap: anywhere;
+    }
+    .url-line a { font-weight: 700; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: minmax(9.5rem, 14rem) 1fr;
+      gap: 0;
+      margin: 16px 0 0;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+    .facts dt, .facts dd {
+      margin: 0;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .facts dt {
+      color: var(--muted);
+      font: 500 13px/1.4 "DM Mono", ui-monospace, monospace;
+      background: var(--paper-2);
+    }
+    .facts dd { font-weight: 600; }
+    .facts dt:last-of-type, .facts dd:last-of-type { border-bottom: 0; }
+    .facts code { font-size: .92em; overflow-wrap: anywhere; }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .swatches li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--panel);
+    }
+    .swatch {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+    }
+    .swatch-name { display: block; font-weight: 800; letter-spacing: -.02em; }
+    .swatch-use { display: block; color: var(--muted); font-size: .9rem; }
+    .swatch-hex { font: 500 13px/1.4 "DM Mono", ui-monospace, monospace; }
+
+    .spec-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      margin-top: 16px;
+    }
+    #copy-status {
+      margin: 0;
+      min-height: 1.4em;
+      color: var(--muted);
+      font: 500 13px/1.4 "DM Mono", ui-monospace, monospace;
+    }
+    pre {
+      margin: 12px 0 0;
+      padding: 18px 18px 20px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--panel);
+      color: var(--ink);
+      font: 400 13.5px/1.55 "DM Mono", ui-monospace, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    pre code { font: inherit; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 calc(28px + env(safe-area-inset-bottom));
+      color: var(--muted);
+      text-align: center;
+    }
+    footer p { margin: .35rem 0; }
+    footer a { color: inherit; }
+    footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 18px;
+      margin-top: 10px;
+    }
+    footer .footer-links a {
+      padding: 8px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 28px, 860px); }
+      main { padding-top: 28px; }
+      .facts { grid-template-columns: 1fr; }
+      .facts dt { border-bottom: 0; padding-bottom: 0; }
+      .facts dd { padding-top: 4px; }
+      .swatches { grid-template-columns: 1fr; }
+      .button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+      .button:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#artwork">Skip to the cover</a>
+  <header class="site-header">
+    <div class="wrap"><a class="brand" href="https://fleetlybots.com/">Fleetly</a></div>
+  </header>
+  <main>
+    <div class="wrap">
+      <p class="kicker">Podcast artwork</p>
+      <h1>FleetlyBots Podcast Cover &amp; Artwork Spec</h1>
+      <p class="intro">Official cover for the FleetlyBots podcast, and the exact layout a directory or design tool needs to reproduce it. Submit the PNG linked below. The specification lists every color, coordinate, radius, stroke width, and margin on the 3000 × 3000 px canvas.</p>
+
+      <figure class="cover" id="artwork">
+        <div class="cover-frame">
+          <img src="/podcast/cover.png" width="3000" height="3000" alt="FleetlyBots podcast cover. Dark ink square with a sage rounded frame, the FleetlyBots wordmark, a green microphone with a white cradle, and green signal arcs with sage nodes. No tagline." />
+        </div>
+        <figcaption>Preview of the file served at <a href="/podcast/cover.png">/podcast/cover.png</a>. The public address is below.</figcaption>
+      </figure>
+
+      <div class="actions">
+        <a class="button" href="/podcast/cover.png" download="fleetlybots-podcast-cover.png">Download cover.png</a>
+      </div>
+      <p class="url-line">Direct download: <a href="https://fleetlybots.com/podcast/cover.png">https://fleetlybots.com/podcast/cover.png</a></p>
+
+      <h2>File</h2>
+      <dl class="facts">
+        <dt>Public URL</dt>
+        <dd><a href="https://fleetlybots.com/podcast/cover.png">https://fleetlybots.com/podcast/cover.png</a></dd>
+        <dt>Dimensions</dt>
+        <dd>3000 × 3000 px</dd>
+        <dt>Format</dt>
+        <dd>8-bit RGB PNG, no alpha, non-interlaced</dd>
+        <dt>File size</dt>
+        <dd>180,945 bytes</dd>
+        <dt>SHA-256</dt>
+        <dd><code>f1c6a0001bcc2ac53225ccf62bb747d8896445163adcd8e3630c022a65394a19</code></dd>
+      </dl>
+
+      <h2>Colors</h2>
+      <p class="prose">These four values are the only colors in the artwork. Site chrome on this page uses a different ink; the cover itself uses the values below.</p>
+      <ul class="swatches">
+        <li>
+          <span class="swatch" style="background:#16181D"></span>
+          <span>
+            <span class="swatch-name">Ink <span class="swatch-hex">#16181D</span></span>
+            <span class="swatch-use">Canvas fill, blob eyes, grille strokes</span>
+          </span>
+        </li>
+        <li>
+          <span class="swatch" style="background:#58A678"></span>
+          <span>
+            <span class="swatch-name">Frame green <span class="swatch-hex">#58A678</span></span>
+            <span class="swatch-use">Outer frame, capsule fill, signal arcs</span>
+          </span>
+        </li>
+        <li>
+          <span class="swatch" style="background:#7CC59A"></span>
+          <span>
+            <span class="swatch-name">Sage <span class="swatch-hex">#7CC59A</span></span>
+            <span class="swatch-use">“Bots” word, signal nodes</span>
+          </span>
+        </li>
+        <li>
+          <span class="swatch" style="background:#FFFFFF"></span>
+          <span>
+            <span class="swatch-name">White <span class="swatch-hex">#FFFFFF</span></span>
+            <span class="swatch-use">Blob mark, “Fleetly”, cradle, stem, and base</span>
+          </span>
+        </li>
+      </ul>
+
+      <h2 id="layout-spec-title">Exact Layout &amp; Pixel Specification (3000 × 3000 px Canvas)</h2>
+      <p class="prose">Copy this block into a design ticket or artwork brief. Coordinates are pixels on a 3000 × 3000 canvas. The origin is the top-left corner. X increases to the right. Y increases downward.</p>
+      <div class="spec-bar">
+        <button type="button" class="button alt" id="copy-spec">Copy specification</button>
+        <p id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+      <pre id="layout-spec" tabindex="0" aria-labelledby="layout-spec-title"><code>Exact Layout &amp; Pixel Specification (3000 × 3000 px Canvas)
+
+Canvas
+Size: 3000 × 3000 px
+Format: 8-bit RGB PNG, no alpha
+Background fill: solid Ink #16181D
+
+Outer Rounded Frame
+Shape: rectangle
+Position: x = 36 px, y = 36 px
+Size: width = 2928 px, height = 2928 px
+Corner radius: rx = 250 px
+Stroke: #58A678
+Stroke width: 30 px
+Fill: none
+Margin: 36 px from all four canvas edges
+Inner frame edge: 51 px from each canvas edge
+
+Top FleetlyBots Brand Lockup
+Asset: official dark lockup
+Aspect ratio: 2400 × 630
+Position: left = 219.3 px, top = 310 px
+Size: width = 2561.5 px, height = 672.4 px
+Right edge: 2780.8 px
+Bottom edge: 982.4 px
+Alignment: horizontally centered, with a 219.3 px left and right margin
+Fleetly blob mark: #FFFFFF
+Blob eyes: Ink #16181D
+Word "Fleetly": #FFFFFF
+Word "Bots": sage green #7CC59A
+
+Center Microphone Capsule
+Shape: pill rectangle, centered on x = 1500 px
+Position: x = 1200 px, y = 1260 px
+Size: width = 600 px, height = 920 px
+Corner radius: rx = 300 px
+Vertical span: y = 1260 px to y = 2180 px
+Fill: solid #58A678
+
+Grille slots
+Count: five horizontal slots inside the capsule
+Stroke: #16181D
+Stroke width: 32 px
+Line caps: rounded
+Slot 1: y = 1440 px, x = 1330 px to x = 1670 px (340 px wide)
+Slot 2: y = 1545 px, x = 1295 px to x = 1705 px (410 px wide)
+Slot 3: y = 1650 px, x = 1295 px to x = 1705 px (410 px wide)
+Slot 4: y = 1755 px, x = 1295 px to x = 1705 px (410 px wide)
+Slot 5: y = 1860 px, x = 1330 px to x = 1670 px (340 px wide)
+
+Microphone U-cradle, stem, and base
+Stroke: #FFFFFF
+Stroke width: 58 px
+Line caps: rounded
+Center axis: x = 1500 px
+U-cradle left arm: (1050, 1890) to (1050, 2030)
+U-cradle right arm: (1950, 1890) to (1950, 2030)
+U-cradle bottom: semicircular arc of radius 450 px, bottoming at (1500, 2480)
+Vertical stem: x = 1500 px, from y = 2480 px to y = 2640 px (160 px tall)
+Horizontal base bar: y = 2660 px, from x = 1210 px to x = 1790 px (580 px wide)
+Lowest rendered pixel: y = 2689 px
+Clearance below the base to the inner green frame: about 260 px
+Top clearance from the inner green frame to the lockup at y = 310 px: 259 px
+
+Left and right orbital signal arcs and 4 nodes
+Symmetry: mirrored around x = 1500 px
+Arc stroke: #58A678
+Arc stroke width: 26 px
+Arc line caps: rounded
+Left arc, quadratic Bézier: M 470,1860 Q 520,1540 760,1440 Q 900,1380 1060,1370
+Right arc, mirror: M 2530,1860 Q 2480,1540 2240,1440 Q 2100,1380 1940,1370
+Node fill: solid #7CC59A
+Outer lower nodes, radius 62 px: left (470, 1860), right (2530, 1860)
+Mid-arc nodes, radius 50 px: left (760, 1440), right (2240, 1440)
+
+Bottom
+No bottom tagline. Deliberately clean, with zero text below the microphone.
+</code></pre>
+    </div>
+  </main>
+  <footer>
+    <p><a href="https://fleetlybots.com/">Fleetly</a> · fleetlybots.com</p>
+    <p class="footer-links">
+      <a href="https://fleetlybots.com/privacy">Privacy</a>
+      <a href="https://fleetlybots.com/terms">Terms</a>
+      <a href="https://x.com/FleetlyBots">X @FleetlyBots</a>
+      <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>
+    </p>
+  </footer>
+  <script>
+    (function () {
+      var button = document.getElementById("copy-spec");
+      var spec = document.getElementById("layout-spec");
+      var status = document.getElementById("copy-status");
+      if (!button || !spec || !status) return;
+
+      function selectSpec() {
+        var range = document.createRange();
+        range.selectNodeContents(spec);
+        var selection = window.getSelection();
+        if (!selection) return;
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+
+      button.addEventListener("click", function () {
+        var text = (spec.textContent || "").replace(/^\n/, "").replace(/\s+$/, "") + "\n";
+        function show(message) { status.textContent = message; }
+        function fallback() {
+          selectSpec();
+          show("Specification selected. Copy it from the page.");
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          var settled = false;
+          var timer = window.setTimeout(function () {
+            if (!settled) fallback();
+          }, 800);
+          navigator.clipboard.writeText(text).then(function () {
+            settled = true;
+            window.clearTimeout(timer);
+            show("Specification copied.");
+          }, function () {
+            settled = true;
+            window.clearTimeout(timer);
+            fallback();
+          });
+          return;
+        }
+        fallback();
+      });
+    }());
+  </script>
+</body>
+</html>
