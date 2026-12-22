@@ -91,7 +91,7 @@
   <h2>Step 1 — Add FleetlyBots as a custom MCP connector</h2>
   <p>In your AI, add a custom MCP connector with this server URL:</p>
   <p class="url-box"><strong>Server URL: <a href="https://mcp.fleetlybots.com/mcp">https://mcp.fleetlybots.com/mcp</a></strong></p>
-  <p>Then authenticate with your FleetlyBots license key (from your purchase email). How you enter the key depends on your AI: some show a FleetlyBots sign-in screen where you type the key; others have a key field where you enter it as a Bearer token. The per-AI cards below show exactly which one yours uses.</p>
+  <p>Then authenticate with your FleetlyBots license key (from your purchase email). How you enter the key depends on your AI: some show a FleetlyBots sign-in screen where you type the key; others have a key field where you enter your FleetlyBots license key. The per-AI cards below show exactly which one yours uses.</p>
 
   <h2>Step 2 — Say hello</h2>
   <p>Open a fresh chat in that AI and type:</p>
@@ -121,7 +121,7 @@
           <th scope="row">Codex (OpenAI)</th>
           <td>Left sidebar Plugins &gt; top-right Add dropdown &gt; Add custom MCP server</td>
           <td>FleetlyBots sign-in screen — enter your license key there</td>
-          <td>Connect in Codex only — ChatGPT does not support the FleetlyBots connector yet</td>
+          <td>Connect in Codex only — ChatGPT does not support the FleetlyBots connector yet. Scroll to the bottom to reach Create.</td>
         </tr>
         <tr>
           <th scope="row">Gemini</th>
@@ -132,13 +132,13 @@
         <tr>
           <th scope="row">Grok Bot</th>
           <td>Bottom-left Apps/Plugins grid-plus icon &gt; scroll to the very bottom &gt; Add a custom connector</td>
-          <td>Bearer token field — Key: Authorization, Value: Bearer + your license key</td>
+          <td>Key field — Key: X-Fleetly-Key, Value: your license key</td>
           <td>Button is at the very bottom of the list; shares its usage pool with its included Grok Chat on a paid Grok Bot plan</td>
         </tr>
         <tr>
           <th scope="row">Grok Chat</th>
           <td>Bottom-left profile menu &gt; Settings &gt; Connect Apps &gt; scroll to the very bottom &gt; Add a custom connector</td>
-          <td>Bearer token field — Key: Authorization, Value: Bearer + your license key</td>
+          <td>Key field — Key: X-Fleetly-Key, Value: your license key</td>
           <td>Button is at the very bottom of the list; a free Grok Chat account has its own separate usage pool</td>
         </tr>
         <tr>
@@ -150,7 +150,7 @@
         <tr>
           <th scope="row">Vibe (Mistral)</th>
           <td>Switch the mode toggle to Code first, then left sidebar Context &gt; Connectors &gt; top-right New connector dropdown &gt; + Add custom connector</td>
-          <td>Bearer token field — Custom auth, Header name: Authorization, Value: Bearer + your license key</td>
+          <td>Key field — Custom auth, Header name: X-Fleetly-Key, Value: your license key</td>
           <td>Custom connectors only run in Code mode, not Work mode</td>
         </tr>
       </tbody>
@@ -184,6 +184,7 @@
       <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
     </ol>
     <p>Connect in Codex only — ChatGPT does not support the custom FleetlyBots connector yet.</p>
+    <p>Scroll to the bottom to reach Create.</p>
   </article>
 
   <article class="ai-card" id="gemini">
@@ -209,7 +210,7 @@
       <li>Fill in Name: FleetlyBots.</li>
       <li>Keep Type set to Remote HTTPS.</li>
       <li>Enter Server URL: <code>https://mcp.fleetlybots.com/mcp</code></li>
-      <li>Under HTTP headers, enter Key: Authorization and Value: Bearer followed by your FleetlyBots license key.</li>
+      <li>Under HTTP headers, enter Key: X-Fleetly-Key and Value: your FleetlyBots license key.</li>
       <li>Leave Client ID blank.</li>
       <li>Click Add plugin.</li>
       <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
@@ -224,7 +225,7 @@
     <ol>
       <li>In "Add MCP Server", enter Name: FleetlyBots.</li>
       <li>Enter Server URL: <code>https://mcp.fleetlybots.com/mcp</code></li>
-      <li>Under Headers, enter Key: Authorization and Value: Bearer followed by your FleetlyBots license key.</li>
+      <li>Under Headers, enter Key: X-Fleetly-Key and Value: your FleetlyBots license key.</li>
       <li>Click Add MCP.</li>
       <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
     </ol>
@@ -251,7 +252,7 @@
       <li>Fill in Server: <code>https://mcp.fleetlybots.com/mcp</code></li>
       <li>Fill in Title: FleetlyBots.</li>
       <li>Under Authentication, choose Authentication Method: Custom.</li>
-      <li>Set Header name to Authorization and Authorization header value to Bearer followed by your FleetlyBots license key.</li>
+      <li>Set Header name to X-Fleetly-Key. Vibe fills in Authorization by default, so replace it. Then enter your FleetlyBots license key in the Value field.</li>
       <li>Click Add connector.</li>
       <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
     </ol>
