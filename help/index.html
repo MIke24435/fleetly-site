@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>FleetlyBots — Help</title>
+<meta name="description" content="Help guides for FleetlyBots, including automatic polling on Mac.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+  :root {
+    color-scheme: light dark;
+    --paper: #f7f8f3; --panel: #ffffff; --ink: #11130f; --muted: #555d54;
+    --line: #c9cec3; --orange: #ef654c; --orange-soft: #fde9e4; --blue: #3f79dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0e100e; --panel: #151815; --ink: #f3f5ef; --muted: #aab2a7;
+      --line: #3a4137; --orange: #ff7b64; --orange-soft: #3a1d17; --blue: #77a6ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+         font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .kicker { font: 500 12px/1.4 "DM Mono", monospace; letter-spacing: .08em;
+            text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
+  .kicker::before { content: ""; display: inline-block; width: 28px; height: 2px;
+                    margin: 0 10px 3px 0; background: var(--orange); vertical-align: middle; }
+  h1 { font-size: clamp(1.7rem, 6vw, 2.1rem); letter-spacing: -.03em; margin: 0 0 .4rem; font-weight: 800; }
+  .sub { color: var(--muted); margin: 0 0 1.5rem; }
+  a { color: var(--blue); }
+  .help-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .help-list a.card { display: block; background: var(--panel); border: 1px solid var(--line);
+                     border-radius: .75rem; padding: .95rem 1rem; text-decoration: none; color: inherit; }
+  .help-list a.card:hover { border-color: var(--orange); }
+  .help-list strong { display: block; margin-bottom: .2rem; color: var(--ink); }
+  .help-list span { color: var(--muted); }
+  footer { margin-top: 3rem; font-size: .9rem; color: var(--muted); text-align: center; }
+  footer p { margin: .25rem 0; }
+  footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+  footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Fleetly</p>
+  <h1>Help</h1>
+  <p class="sub">Guides for using FleetlyBots. Start with setup, or open a topic below.</p>
+
+  <ul class="help-list">
+    <li>
+      <a class="card" href="/setup/">
+        <strong>Set up FleetlyBots</strong>
+        <span>Two steps, about five minutes: add the custom MCP connector, then type onboard.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="/help/mac-auto-polling/">
+        <strong>How to Set Up Automatic FleetlyBots Polling on Mac</strong>
+        <span>A lightweight background check that pings your FleetlyBots queue every 2–3 minutes.</span>
+      </a>
+    </li>
+  </ul>
+
+  <footer>
+    <p><a href="https://fleetlybots.com">Fleetly</a> · fleetlybots.com</p>
+    <p class="footer-links">
+      <a href="https://fleetlybots.com/privacy">Privacy</a>
+      <a href="https://fleetlybots.com/terms">Terms</a>
+      <a href="https://x.com/FleetlyBots">X @FleetlyBots</a>
+      <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>
+    </p>
+  </footer>
+</main>
+</body>
+</html>
