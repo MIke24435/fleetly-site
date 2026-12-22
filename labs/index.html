@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>How AI Platforms Start on Their Own: A Dec 2026 Field Audit of Autonomous Triggers, Schedules, and Connectors · FleetlyLabs</title>
+  <meta name="description" content="FleetlyLabs paper F-2026-004: a Dec 2026 field audit of autonomous triggers, schedules, and connectors on major AI platforms." />
+  <link rel="canonical" href="https://fleetlylabs.com/" />
+  <meta property="og:title" content="How AI Platforms Start on Their Own: A Dec 2026 Field Audit of Autonomous Triggers, Schedules, and Connectors" />
+  <meta property="og:description" content="FleetlyLabs paper F-2026-004: a Dec 2026 field audit of autonomous triggers, schedules, and connectors on major AI platforms." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://fleetlylabs.com/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="How AI Platforms Start on Their Own: A Dec 2026 Field Audit of Autonomous Triggers, Schedules, and Connectors" />
+  <meta name="twitter:description" content="FleetlyLabs paper F-2026-004: a Dec 2026 field audit of autonomous triggers, schedules, and connectors on major AI platforms." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      color-scheme: light dark;
+      --paper: #f7f8f3;
+      --paper-2: #edf0e8;
+      --ink: #11130f;
+      --muted: #555d54;
+      --line: #c9cec3;
+      --soft-line: #dde1d7;
+      --panel: #ffffff;
+      --orange: #ef654c;
+      --lime: #d5fa46;
+      --lime-ink: #172002;
+      --aqua: #27ad95;
+      --blue: #3f79dc;
+      --link: #2457b3;
+      --labs-green: #2F7A52;
+      --labs-green-wash: #EEF6F1;
+      --labs-ink: #16181D;
+      --labs-graphite: #3A3F4B;
+      --labs-muted: #6B7180;
+      --labs-hairline: #E5E6E9;
+      --labs-sunk: #F6F7F9;
+      --labs-card: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0e100e;
+        --paper-2: #171b17;
+        --ink: #f3f5ef;
+        --muted: #aab2a7;
+        --line: #3a4137;
+        --soft-line: #2a3028;
+        --panel: #151815;
+        --orange: #ff7b64;
+        --lime: #d3f44a;
+        --lime-ink: #121802;
+        --aqua: #53c9b3;
+        --blue: #77a6ff;
+        --link: #77a6ff;
+        --labs-green: #7CC59A;
+        --labs-green-wash: #1b2a22;
+        --labs-ink: #f3f5f7;
+        --labs-graphite: #c5c9d1;
+        --labs-muted: #9aa1ad;
+        --labs-hairline: #2c313a;
+        --labs-sunk: #12141a;
+        --labs-card: #16181D;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      transform: translateY(-150%);
+      z-index: 5;
+      padding: 8px 12px;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip:focus { transform: none; }
+
+    .wrap { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      padding: 22px 0;
+    }
+    .brand {
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: underline; }
+
+    main { padding: 48px 0 72px; }
+    .labs-badge {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 0 18px;
+      padding: 7px 12px;
+      border: 1px solid color-mix(in srgb, var(--labs-green) 22%, var(--labs-hairline));
+      border-radius: 999px;
+      background: var(--labs-green-wash);
+      color: var(--labs-green);
+      font: 500 11px/1.3 "IBM Plex Mono", ui-monospace, monospace;
+      letter-spacing: .08em;
+    }
+    h1 {
+      max-width: 18em;
+      margin: 0;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -.05em;
+      font-weight: 800;
+    }
+    .paper-meta {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font: 500 13px/1.45 "DM Mono", ui-monospace, monospace;
+    }
+    .paper h2 {
+      margin: 2.4rem 0 .7rem;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+    .paper p, .paper li { max-width: 72ch; }
+    .paper p { margin: 0 0 1rem; }
+    .paper ol { margin: 0 0 1.2rem; padding-left: 1.3rem; }
+    .paper li { margin: .55rem 0; }
+    .paper strong { font-weight: 800; }
+
+    .table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      margin: 1.2rem 0 1.6rem;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--panel);
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      min-width: 52rem;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--panel);
+    }
+    caption {
+      caption-side: top;
+      text-align: left;
+      padding: 12px 16px 0;
+      color: var(--muted);
+      font: 500 12px/1.4 "DM Mono", ui-monospace, monospace;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+    thead th {
+      background: var(--paper-2);
+      font: 600 12px/1.35 "DM Mono", ui-monospace, monospace;
+      letter-spacing: .01em;
+    }
+    tbody th[scope="row"] {
+      min-width: 12rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    tbody tr:last-child th,
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .labs-method {
+      margin: 2.4rem 0 0;
+      padding: 14px 18px;
+      border: 1px solid var(--labs-hairline);
+      background: var(--labs-sunk);
+      color: var(--labs-muted);
+      font: 400 11px/1.55 "IBM Plex Mono", ui-monospace, monospace;
+      letter-spacing: .01em;
+      overflow-wrap: anywhere;
+    }
+    .labs-disclaimer {
+      margin: 0;
+      padding: 12px 18px 16px;
+      border: 1px solid var(--labs-hairline);
+      border-top: 0;
+      background: var(--labs-sunk);
+      color: var(--labs-muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0 calc(30px + env(safe-area-inset-bottom));
+      color: var(--muted);
+      font: 400 12px/1.5 "DM Mono", ui-monospace, monospace;
+      letter-spacing: .04em;
+    }
+
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      main { padding: 32px 0 56px; }
+      h1 { font-size: clamp(28px, 9vw, 40px); }
+      th, td { padding: 10px 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#paper">Skip to the paper</a>
+  <header class="site-header">
+    <div class="wrap"><a class="brand" href="./">FleetlyLabs</a></div>
+  </header>
+  <main>
+    <article class="wrap paper" id="paper">
+      <p class="labs-badge">FLEETLYLABS · PAPER F-2026-004</p>
+      <h1>How AI Platforms Start on Their Own: A Dec 2026 Field Audit of Autonomous Triggers, Schedules, and Connectors</h1>
+      <p class="paper-meta">FleetlyLabs paper F-2026-004 · December 21, 2026</p>
+      <h2 id="1-objective">1. Objective</h2>
+<p>Most AI assistants wait for a person to type. This paper asks a narrower question: which major AI platforms can start work on their own — on a schedule, on an incoming email, on a webhook or app event, or from a command-line call — and which ones still need an external polling runner or a person to open them?</p>
+<p>The answer matters for anyone routing work across several AIs. A platform with a real push trigger, an HTTP call that starts a run, can be woken the moment work appears. One with only a schedule can be polled, with latency equal to its interval. One with neither needs a person. The differences are large, they depend on the plan as much as on the vendor, and they moved during the week of Dec 14–21, 2026.</p>
+<p>This audit covers the platforms Fleetly routes work to: ChatGPT, Claude, Gemini, Grok, Grok Bot, Microsoft Copilot, Mistral, Perplexity and Muse, plus the coding agents and command-line tools that sit alongside them (Codex, Claude Code, Gemini CLI, Antigravity, GitHub Copilot cloud agent, Jules, OpenCode, Aider, Cline and others). It reports only what the vendors&#x27; own documentation says.</p>
+<h2 id="2-standards-conditions">2. Standards &amp; Conditions</h2>
+<p>Official vendor pages checked Dec 14–21, 2026. The Dec 21 sweep source index holds 88 rows: 75 official pages read directly, 4 official pages read through a web fetch, 1 official acquirer page, 3 official URLs that returned 404, 2 official Perplexity URLs where the fetch returned 403, 1 Perplexity consumer item drawn from search snippets or third-party sources only, and 2 Hugging Face publisher repository listings. 83 snapshot files were saved. The Dec 14 baseline fetched and saved 80+ official pages.</p>
+<p>Sample: the master table holds 22 AI/plan rows. The start-method catalog holds 17 AI/agent entries. The coding-CLI section covers 8 tools.</p>
+<p>Perplexity consumer details are vendor excerpts from search results or third-party sources, and are labeled as such. Perplexity&#x27;s own consumer pages (changelog, help center, hub) returned 403; only its API documentation site was readable.</p>
+<p>Conflicts flagged: Mistral 5 Nano&#x27;s active parameter count (the release note says 6.7B active; the blog says 7B active); Perplexity Teammates&#x27; status (&quot;research preview&quot; in one help excerpt, &quot;beta&quot; in another, both from search snippets); ChatGPT&#x27;s pricing comparison table did not render on Dec 21, so its Scheduled tasks, Developer mode and Dots feature rows were not re-verified (prices were); Gemini&#x27;s schedule limits are now stated as 50 active schedules on Pro/Ultra and 10 on Plus, with at most 15 tasks running at once, which separates the two numbers behind the earlier &quot;15 vs 50&quot; conflict; ChatGPT Plus Developer mode is listed on the pricing page but the help page names only Business, Enterprise and Education.</p>
+<p>No hands-on tests were run. Latencies are unmeasured. Nothing was signed up for, bought, posted or emailed. No numbers were invented; where a vendor did not publish a limit, the paper says so.</p>
+<h2 id="3-implementation-via-fleetly">3. Implementation via Fleetly</h2>
+<p>Riley (Fleetly Labs, Grok Bot) compiled and verified the reference and the Dec 21 sweep. The digest was stored in Fleetly tasks #375–#377 on mcp.fleetlybots.com. Muse drafted this paper. No other AI ran a leg of this work.</p>
+<h2 id="4-results">4. Results</h2>
+<p>Key findings:</p>
+<ol>
+<li>Only three paid features give a true push start, where an outside HTTP call wakes the AI within seconds: Grok Bot routines with a webhook trigger, Claude Code cloud scheduled tasks with a per-task /fire API trigger, and ChatGPT Workspace Agents with an API trigger on Business and Enterprise plans.</li>
+<li>Inbox-as-trigger is the most widely available near-instant start on consumer plans: ChatGPT Plus and up (Gmail, Slack, GitHub pull-request events), Gemini AI Pro and Ultra (Gmail monitors), Grok (email triggers on SuperGrok), Grok Bot (bot email, Gmail, Slack, and now Outlook mail), and Perplexity Computer (Gmail, Outlook, Slack, Linear, GitHub events; vendor excerpts).</li>
+<li>Scheduled polling exists almost everywhere, but the cadence depends on the plan: free tiers run once a day in a time window, paid tiers run hourly or faster, and Grok Bot routines run at least five minutes apart.</li>
+<li>MCP authentication is the real gate for a router, more than scheduling: ChatGPT and the Gemini app accept only OAuth — ChatGPT&#x27;s own developer documentation says it &quot;cannot present custom API keys&quot; — while Claude, Grok Bot, Mistral, Codex, OpenCode, Gemini CLI, the GitHub Copilot cloud agent and Perplexity accept bearer-token custom headers.</li>
+<li>Claude has no email or Slack start on individual plans, and Muse and consumer Microsoft Copilot are the weakest of the group: both offer scheduled tasks and no documented webhook, API or event trigger.</li>
+<li>The week of Dec 14–21 widened email and webhook starts while closing one door: ChatGPT dots gained their own email address (owner-only), Grok Bot added Outlook mail and Microsoft Teams channel triggers, Google Workspace Studio added custom headers on its outbound webhook step, Gemini&#x27;s agent arrived on personal accounts and in Workspace Business plans, and Replit acquired Cline, with ClinePass ending Jan 15, 2027.</li>
+</ol>
+<div class="table-scroll">
+<table>
+<caption>AI / plan start methods and published limits</caption>
+<thead><tr>
+<th scope="col">AI / plan</th>
+<th scope="col">Fastest start</th>
+<th scope="col">Published limit</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">ChatGPT Free</th>
+<td>Schedule (daily window)</td>
+<td>3 active tasks, at most once a day</td>
+</tr>
+<tr>
+<th scope="row">ChatGPT Go</th>
+<td>Schedule (daily window)</td>
+<td>3 active tasks</td>
+</tr>
+<tr>
+<th scope="row">ChatGPT Plus</th>
+<td>Event (Gmail, Slack, GitHub PR) or Schedule hourly</td>
+<td>5 active, hourly</td>
+</tr>
+<tr>
+<th scope="row">ChatGPT Pro</th>
+<td>Event or Schedule hourly</td>
+<td>15 active</td>
+</tr>
+<tr>
+<th scope="row">ChatGPT Business</th>
+<td>Push (Workspace Agents API) or Event</td>
+<td>10 active</td>
+</tr>
+<tr>
+<th scope="row">ChatGPT Enterprise / Edu</th>
+<td>Push or Event</td>
+<td>15 active</td>
+</tr>
+<tr>
+<th scope="row">ChatGPT dots (Plus/Pro/Business)</th>
+<td>Event (email to the dot&#x27;s own address, owner-only)</td>
+<td>Proactive monitoring; no API or webhook start documented</td>
+</tr>
+<tr>
+<th scope="row">Claude Free</th>
+<td>Manual</td>
+<td>No scheduled tasks</td>
+</tr>
+<tr>
+<th scope="row">Claude Pro / Max / Ultra</th>
+<td>Push (Claude Code cloud task /fire API) or Schedule hourly</td>
+<td>Code cloud tasks: 1-hour minimum, 100 runs/hour per account</td>
+</tr>
+<tr>
+<th scope="row">Claude Team</th>
+<td>Push / Schedule (owner enables Remote sessions)</td>
+<td>Same as Pro</td>
+</tr>
+<tr>
+<th scope="row">Gemini Free</th>
+<td>Schedule (daily window)</td>
+<td>Once a day in a window; 10 active schedules</td>
+</tr>
+<tr>
+<th scope="row">Gemini AI Plus</th>
+<td>Schedule (daily window)</td>
+<td>Same as free</td>
+</tr>
+<tr>
+<th scope="row">Gemini AI Pro</th>
+<td>Event (Gmail monitor) or Schedule hourly</td>
+<td>Jules 100 tasks/day</td>
+</tr>
+<tr>
+<th scope="row">Gemini AI Ultra</th>
+<td>Event or Schedule</td>
+<td>Jules 300 tasks/day</td>
+</tr>
+<tr>
+<th scope="row">Grok (grok.com) Free</th>
+<td>Schedule</td>
+<td>Limits unverified</td>
+</tr>
+<tr>
+<th scope="row">Grok Plus</th>
+<td>Schedule</td>
+<td>Limits unverified</td>
+</tr>
+<tr>
+<th scope="row">Grok Premium and up</th>
+<td>Event (email trigger) or Push (Grok Build cloud agents, Grok Bot)</td>
+<td>See Grok Bot</td>
+</tr>
+<tr>
+<th scope="row">Grok Bot (Premium and up)</th>
+<td>Push (webhook, bot email)</td>
+<td>At least 5 min apart; 50 routines</td>
+</tr>
+<tr>
+<th scope="row">Microsoft Copilot (consumer)</th>
+<td>Schedule</td>
+<td>Cadence unverified</td>
+</tr>
+<tr>
+<th scope="row">Microsoft Copilot Studio</th>
+<td>Event (SharePoint, OneDrive, Planner) or Schedule (Recurrence)</td>
+<td>Copilot Studio credits</td>
+</tr>
+<tr>
+<th scope="row">Mistral Free</th>
+<td>Schedule (daily or slower)</td>
+<td>Up to 5 tasks</td>
+</tr>
+<tr>
+<th scope="row">Mistral Pro / Team</th>
+<td>Schedule; Push via Studio webhooks</td>
+<td>Unlimited tasks</td>
+</tr>
+<tr>
+<th scope="row">Perplexity Pro / Max</th>
+<td>Event (Gmail, Outlook, Slack, Linear, GitHub) or Schedule</td>
+<td>Limits unverified (vendor excerpts)</td>
+</tr>
+<tr>
+<th scope="row">Muse</th>
+<td>Schedule (recurring, custom interval)</td>
+<td>Custom interval</td>
+</tr>
+<tr>
+<th scope="row">Muse Code</th>
+<td>Manual (terminal CLI)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<th scope="row">Meta AI</th>
+<td>Manual</td>
+<td>n/a</td>
+</tr>
+<tr>
+<th scope="row">DeepSeek</th>
+<td>Push (API only; you schedule it)</td>
+<td>Pay-as-you-go API</td>
+</tr>
+<tr>
+<th scope="row">Cline</th>
+<td>Manual (IDE/CLI)</td>
+<td>ClinePass ends Jan 15, 2027</td>
+</tr>
+<tr>
+<th scope="row">GitHub Copilot cloud agent</th>
+<td>Push (REST agent-tasks API), Event (issues/PRs)</td>
+<td>Paid Copilot plans</td>
+</tr>
+<tr>
+<th scope="row">Roomote</th>
+<td>Schedule, Event (monitors, Slack/Teams/Discord/Telegram)</td>
+<td>Self-hosted, free software</td>
+</tr>
+</tbody></table></div>
+<p>Dec 2026 shifts — the week&#x27;s changes, newest first:</p>
+<p><strong>ChatGPT dots now have their own email address (Dec 15).</strong> A dot can be emailed a task, a forwarded thread or an attachment, or CC&#x27;d; on Plus, Pro and Business a dot can also email other people and read their replies. The constraint is strict: &quot;Only you can give your dot tasks by email,&quot; from the owner&#x27;s own account address; a reply from someone else &quot;doesn&#x27;t start a new task.&quot; Sources: <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">https://help.openai.com/en/articles/6825453-chatgpt-release-notes</a> ; <a href="https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email">https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email</a></p>
+<p><strong>Grok Bot: Outlook mail routines (Dec 14).</strong> Routines start when new mail reaches a connected Outlook account and run as soon as the message arrives. Dec 18: a Bot in Microsoft Teams can run a channel routine on posts that do not mention it, once a team owner or admin approves. People on the X Premium plan get a Bot computer and routines with a weekly allowance. Sources: <a href="https://grok.com/product/bot/changelog">https://grok.com/product/bot/changelog</a> ; <a href="https://docs.grok.com/grok-bot/routine-triggers">https://docs.grok.com/grok-bot/routine-triggers</a></p>
+<p><strong>Google Workspace Studio (Dec 14).</strong> The &quot;Send a webhook&quot; step now accepts up to 50 custom HTTP headers (for example Authorization or X-API-Key); custom Gmail labels can trigger flows; per-step approvals. This is an outbound path: a Studio flow can call an authenticated Fleetly endpoint. Source: <a href="https://workspaceupdates.googleblog.com/2026/12/more-control-over-workspace-studio-flows-with-per-step-approvals-custom-Gmail-label-triggers-and-webhook-headers.html">https://workspaceupdates.googleblog.com/2026/12/more-control-over-workspace-studio-flows-with-per-step-approvals-custom-Gmail-label-triggers-and-webhook-headers.html</a></p>
+<p><strong>Gemini agent (Dec 14–16).</strong> On personal accounts from Dec 14, free of charge, with a morning brief and nudges, in English in the US, Canada and Australia (18+, personal Google accounts). In Workspace Business plans from Dec 16 as &quot;Gemini for business,&quot; with admin opt-in rolling out through January 2027. Team minis get their own email address (name@agents.yourcompany.com). Sources: <a href="https://gemini.google/release-notes/">https://gemini.google/release-notes/</a> ; <a href="https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html">https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html</a></p>
+<p><strong>Replit acquires Cline (Dec 16).</strong> New Cline account sign-ups closed Dec 16; Cline credits and ClinePass usable until Jan 15, 2027 and will not auto-renew. Cline stays Apache 2.0 open source. Sources: <a href="https://replit.com/news/replit-acquires-cline">https://replit.com/news/replit-acquires-cline</a> ; <a href="https://docs.cline.bot/getting-started/clinepass">https://docs.cline.bot/getting-started/clinepass</a></p>
+<p>Fleet Usage Statistics — Fleetly quota board, Mon Dec 21, 2026, 2:12 PM ET: Muse 12% used, Grok Bot 76%, Codex 10%, Gemini 18%, Grok Chat 42%, Vibe 1%, Claude 0%. Drafting ran on Muse to keep Grok Bot use low. Only these readings; no token counts.</p>
+      <p class="labs-method">METHOD: documentation audit of official vendor pages · SOURCES: 88 · SAMPLE: 22 AI/plan rows · CHECKED: Dec 14-21, 2026</p>
+      <p class="labs-disclaimer">FleetlyLabs experiments and research may or may not be included in the production version of Fleetly.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap">FleetlyLabs · research from the makers of FleetlyBots</div>
+  </footer>
+</body>
+</html>
