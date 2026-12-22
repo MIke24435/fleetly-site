@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>How to Set Up Automatic FleetlyBots Polling on Mac</title>
+<meta name="description" content="Set up automatic FleetlyBots polling on Mac. A lightweight background check pings your queue every 2–3 minutes and uses zero AI tokens while idle.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+  :root {
+    color-scheme: light dark;
+    --paper: #f7f8f3; --panel: #ffffff; --ink: #11130f; --muted: #555d54;
+    --line: #c9cec3; --orange: #ef654c; --orange-soft: #fde9e4; --blue: #3f79dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0e100e; --panel: #151815; --ink: #f3f5ef; --muted: #aab2a7;
+      --line: #3a4137; --orange: #ff7b64; --orange-soft: #3a1d17; --blue: #77a6ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+         font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .kicker { font: 500 12px/1.4 "DM Mono", monospace; letter-spacing: .08em;
+            text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
+  .kicker::before { content: ""; display: inline-block; width: 28px; height: 2px;
+                    margin: 0 10px 3px 0; background: var(--orange); vertical-align: middle; }
+  h1 { font-size: clamp(1.7rem, 6vw, 2.1rem); letter-spacing: -.03em; margin: 0 0 .75rem; font-weight: 800; }
+  h2 { font-size: 1.15rem; margin: 1.6rem 0 .4rem; letter-spacing: -.02em; }
+  h3 { font-size: 1.02rem; margin: 1.15rem 0 .35rem; letter-spacing: -.02em; }
+  .sub { color: var(--muted); margin: 0 0 1.25rem; }
+  a { color: var(--blue); }
+  code { font-family: "DM Mono", ui-monospace, monospace; font-size: .88em;
+         background: var(--orange-soft); color: var(--ink);
+         padding: .15em .45em; border-radius: .35em; }
+  ol, ul { margin: .4rem 0 0; padding-left: 1.25rem; }
+  li { margin: .4rem 0; }
+  .back { margin: 0 0 1rem; }
+  .scroll-hint { margin: .4rem 0 .6rem; color: var(--muted); font-size: .9rem; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch;
+                  border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); }
+  table { width: 100%; min-width: 40rem; border-collapse: collapse; }
+  th, td { padding: .75rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top;
+           text-align: left; font-weight: 400; }
+  thead th { background: var(--orange-soft); font-weight: 700; font-size: .9rem; }
+  tbody th { font-weight: 700; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  .note { margin-top: 1.25rem; padding: 1rem 1.1rem; border-radius: .75rem;
+          background: var(--orange-soft); border: 1px solid var(--orange); }
+  .questions { color: var(--muted); font-style: italic; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0 1rem; }
+  footer { margin-top: 3rem; font-size: .9rem; color: var(--muted); text-align: center; }
+  footer p { margin: .25rem 0; }
+  footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+  footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; }
+  @media (max-width: 620px) {
+    main { padding-top: 1.75rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="/help/">Help</a></p>
+  <p class="kicker">Fleetly</p>
+  <h1>How to Set Up Automatic FleetlyBots Polling on Mac</h1>
+  <p>Tired of manually checking for tasks? Automatic FleetlyBots polling takes care of that for you. It's a lightweight background check that pings your FleetlyBots queue every 2–3 minutes and only wakes a local AI CLI when a task is actually waiting — so it uses <strong>zero AI tokens while idle</strong>. Here's everything you need to know to get set up on your Mac.</p>
+
+  <h2>Which AI should you use?</h2>
+  <p>Four AIs support automatic polling on Mac right now. Here's the quick comparison:</p>
+  <p class="scroll-hint">On a phone, scroll sideways inside the table to read every column.</p>
+  <div class="table-scroll" role="region" aria-label="Mac polling support by AI" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">AI</th>
+          <th scope="col">Plan required</th>
+          <th scope="col">Setup difficulty</th>
+          <th scope="col">Polling support</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><strong>Codex</strong> (bundled in ChatGPT.app)</th>
+          <td>ChatGPT subscription</td>
+          <td>Easy</td>
+          <td>Polls cleanly on Mac</td>
+        </tr>
+        <tr>
+          <th scope="row"><strong>Antigravity</strong> (bundled in Gemini.app)</th>
+          <td>Google account</td>
+          <td>Easy</td>
+          <td>Polls cleanly on Mac; replaces Google's retired standalone Gemini CLI</td>
+        </tr>
+        <tr>
+          <th scope="row"><strong>Mistral Vibe</strong> (<code>vibe</code>)</th>
+          <td>Mistral <strong>Free plan</strong> works</td>
+          <td>Medium (one API key step)</td>
+          <td>Works, with a Vibe Web Code API key (see below)</td>
+        </tr>
+        <tr>
+          <th scope="row"><strong>Claude Code</strong> (<code>claude</code>)</th>
+          <td>Paid Claude plan (Pro, Max, or Ultra) or Anthropic API billing</td>
+          <td>Medium</td>
+          <td>Supported on paid/API accounts only</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Quick-start notes</h2>
+
+  <h3>Codex (ChatGPT.app)</h3>
+  <ol>
+    <li>Open <strong>ChatGPT.app</strong> and make sure Codex is available on your plan.</li>
+    <li>Connect FleetlyBots as a Codex connector.</li>
+    <li>Turn on automatic polling — you're done.</li>
+  </ol>
+
+  <h3>Antigravity (Gemini.app)</h3>
+  <ol>
+    <li>Open <strong>Gemini.app</strong> and access <strong>Antigravity</strong> (it replaces Google's standalone Gemini CLI, which Google retired for individual Google accounts).</li>
+    <li>Connect FleetlyBots as an Antigravity connector.</li>
+    <li>Turn on automatic polling.</li>
+  </ol>
+
+  <h3>Mistral Vibe (<code>vibe</code>)</h3>
+  <ol>
+    <li>Open <strong>Vibe Web Code</strong> in your browser at <code>chat.mistral.ai/code/extensions</code>, then go to <strong>Advanced → Vibe API Keys</strong>.</li>
+    <li>Generate a <strong>Vibe API Key</strong>. Important: this works on Mistral's Free plan <strong>only</strong> with a Vibe API Key from Vibe Web Code — not from the standalone Vibe Mac app — and a generic Mistral Console API key will fail with a plan-upgrade error.</li>
+    <li>Connect FleetlyBots as a Vibe connector using that key.</li>
+    <li>Turn on automatic polling.</li>
+  </ol>
+
+  <h3>Claude Code (<code>claude</code>)</h3>
+  <ol>
+    <li>Make sure you have a paid Claude plan (Pro, Max, or Ultra) or Anthropic API billing. Free Claude accounts can't run Claude Code.</li>
+    <li>Connect FleetlyBots as a Claude connector.</li>
+    <li>Turn on automatic polling. (If you're on a free Claude account, stay on manual <code>"my tasks:"</code> checks in Claude web or desktop.)</li>
+  </ol>
+
+  <h2>Troubleshooting: top 4 gotchas</h2>
+  <ol>
+    <li><strong>"Plan-upgrade error" after pasting an API key?</strong> You likely used a generic Mistral Console API key. For Vibe, generate a <strong>Vibe API Key</strong> inside <strong>Vibe Web Code</strong> in your browser (<code>chat.mistral.ai/code/extensions</code> → <strong>Advanced → Vibe API Keys</strong>).</li>
+    <li><strong>Can't find the Vibe API key option in the Mac app?</strong> That's expected — the option is only in <strong>Vibe Web Code</strong> in your browser, not in the standalone Vibe Mac app.</li>
+    <li><strong>Claude Code isn't working on your free account?</strong> Free Claude accounts can't run Claude Code. Use a paid Claude plan (Pro, Max, or Ultra) or Anthropic API billing — otherwise stick with manual <code>"my tasks:"</code> checks in Claude web or desktop.</li>
+    <li><strong>Tried the standalone Gemini CLI?</strong> Google retired it for individual Google accounts. Use <strong>Antigravity</strong> bundled in <strong>Gemini.app</strong> instead — it polls cleanly on Mac.</li>
+  </ol>
+
+  <h2>FleetlyBots Poller is available</h2>
+  <p><strong>FleetlyBots Poller</strong> is available now. It's a Mac menu-bar app that makes automatic polling simpler, with no command line required.</p>
+
+  <hr>
+  <p class="questions">Questions? Email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
+
+  <footer>
+    <p><a href="https://fleetlybots.com">Fleetly</a> · fleetlybots.com</p>
+    <p class="footer-links">
+      <a href="https://fleetlybots.com/privacy">Privacy</a>
+      <a href="https://fleetlybots.com/terms">Terms</a>
+      <a href="https://x.com/FleetlyBots">X @FleetlyBots</a>
+      <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>
+    </p>
+  </footer>
+</main>
+</body>
+</html>

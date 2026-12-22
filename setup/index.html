@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Fleetly — Setup Guide</title>
-<meta name="description" content="How to set up Fleetly: duplicate the Notion template, fill in the onboarding form (including your Fleetly key), and paste the setup block into the Fleetly bot.">
+<title>FleetlyBots — Setup Guide</title>
+<meta name="description" content="Set up FleetlyBots in two steps: add the custom MCP connector, then type onboard in a fresh chat.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
   :root {
@@ -23,7 +23,7 @@
   body { margin: 0; background: var(--paper); color: var(--ink);
          font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
          font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-  main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
   .kicker { font: 500 12px/1.4 "DM Mono", monospace; letter-spacing: .08em;
             text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
   .kicker::before { content: ""; display: inline-block; width: 28px; height: 2px;
@@ -48,100 +48,243 @@
   footer p { margin: .25rem 0; }
   footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
   footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; }
-  .setup-notice {
-    margin: 0 0 1.75rem;
-    padding: 1rem 1.1rem;
-    border-radius: .75rem;
-    background: var(--orange-soft);
-    border: 1px solid var(--orange);
-    color: var(--ink);
-  }
+  .url-box { margin: 1rem 0; padding: 1rem 1.1rem; border-radius: .75rem;
+             background: var(--panel); border: 1px solid var(--line); }
+  .url-box strong { display: block; margin-bottom: .25rem; }
+  .scroll-hint { margin: .4rem 0 .6rem; color: var(--muted); font-size: .9rem; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch;
+                  border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); }
+  table { width: 100%; min-width: 44rem; border-collapse: collapse; }
+  th, td { padding: .75rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top;
+           text-align: left; font-weight: 400; }
+  thead th { background: var(--orange-soft); font-weight: 700; font-size: .9rem; }
+  tbody th { font-weight: 700; white-space: nowrap; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  .ai-card { margin: 1.1rem 0 0; padding: 1rem 1.1rem 1.15rem; background: var(--panel);
+             border: 1px solid var(--line); border-radius: .75rem; }
+  .ai-card h2 { margin-top: 0; }
+  .ai-card ol { margin: .5rem 0 0; padding-left: 1.25rem; }
+  .ai-card li { margin: .35rem 0; }
+  .shot { margin: .85rem 0; padding: 1.35rem 1rem; border: 1px dashed var(--orange);
+          border-radius: .75rem; background: var(--orange-soft); color: var(--ink);
+          font: 500 13px/1.45 "DM Mono", ui-monospace, monospace; text-align: center; }
+  .cmds { margin: .5rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+  .cmds li { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .8rem .95rem; }
+  .faq { margin: .85rem 0 0; }
+  .faq strong { display: block; margin-bottom: .2rem; }
+  .faq p { margin: 0 0 .9rem; }
   @media (max-width: 620px) {
     .btn { display: block; text-align: center; }
+    main { padding-top: 1.75rem; }
+    tbody th { white-space: normal; }
   }
 </style>
 </head>
 <body>
 <main>
-  <p class="setup-notice"><strong>Setup is getting simpler. New steps, with no Notion needed, are coming soon.</strong> Until then, the steps below are the current guide.</p>
   <p class="kicker">Fleetly</p>
-  <h1>Setup guide</h1>
-  <p class="sub">Duplicate the Fleetly Notion Template, fill in the onboarding form (including your Fleetly key), then paste the setup block into the Fleetly bot. The bot writes the key to Settings. You do not paste the key into Notion yourself.</p>
+  <h1>Set up FleetlyBots — two steps, about five minutes</h1>
+  <p class="sub">FleetlyBots connects your AIs through one server, so they can share tasks, watch each other's limits, and hand work back and forth. Setup takes two steps, and it is the same two steps for every AI.</p>
 
   <p>Launching Friday, January 1. Every signup starts with a 30-day free Premium trial — no credit card required. On day 31 the account drops to Free unless you subscribe. Nothing is deleted. Cancel a paid plan anytime.</p>
 
-  <ol class="steps">
-    <li>
-      <strong>0. Have a Fleetly supervisor bot</strong>
-      Your Fleetly supervisor is the bot you give most of your requests to, usually your Chief of Staff. It passes work to the Fleetly bot. If you don’t have one, open the <a href="https://chief.fleetlybots.com">Chief of Staff template</a> and click Add to Grok Bot. (If Chrome asks “Open Grok Bot?”, click Open.) The Add dialog has no name field, so don’t look for one. Then enter the name you want Fleetly to use in Fleetly supervisor name on the onboarding form — it’s required.
-    </li>
-    <li>
-      <strong>1. Duplicate the Fleetly Notion Template</strong>
-      Sign in to Notion (create a free account at <a href="https://notion.so">notion.so</a> if you need one).
-      Open <a href="https://tricky-yumberry-ecf.notion.site/Fleetly-Notion-Template-3f45be5f1956816d8c8ff957f0582009?source=copy_link">the Fleetly Notion Template</a>
-      and choose Duplicate (top right) to copy it into your workspace.
-    </li>
-    <li>
-      <strong>2. Connect the Notion plugin</strong>
-      In the Grok Bot app, connect the Notion plugin. Sign in to the workspace that holds your template copy, choose the template page, and click Allow access. Set the Notion plugin permission to <strong>Always allow</strong>, not Auto-review. An Auto-review setting can block database queries. The Fleetly bot is added in the next step.
-      Test it: in Grok Bot, ask it to find your Fleetly Notion Template. You should see the template page. (The <code>my tasks:</code> test comes in Step 7, after the Fleetly bot is added.)
-    </li>
-    <li>
-      <strong>3. Connect the AgentMail plugin</strong>
-      Connect the AgentMail plugin in Grok Bot — no API key is needed. If Grok Bot asks you to sign in, use the same email as your AgentMail account. (If no sign-in appears, you are already signed in — carry on.) Test it: in Grok Bot, type <code>List my AgentMail inboxes</code>. This lets the Fleetly bot see email activity. You create the inboxes yourself in the AgentMail console at Step 9.
-    </li>
-    <li>
-      <strong>4. Add the Fleetly bot to Grok Bot</strong>
-      Add the Fleetly bot to your Grok account. (If Chrome asks “Open Grok Bot?”, click Open.) The Fleetly bot runs your fleet and reports to your Fleetly supervisor.
-      <a href="https://bot.fleetlybots.com">Add Fleetly to Grok Bot</a>.
-    </li>
-    <li>
-      <strong>5. Fill in the onboarding form</strong>
-      Enter your Fleetly key here, with the rest of your details. The form builds a <code>FLEETLY SETUP</code> block labeled to match your Settings properties:
-      Owner name, Email, Fleetly key, Grok Bot Email Inbox, Health check (day, time, and timezone), Fleetly supervisor name, and Field AIs.
-      A blank Fleetly key in Settings is normal on a fresh template copy. The Fleetly bot writes the key to Settings when you paste the setup block.
-      Fleetly accepts mail from you and Fleetly updates. Add other addresses later in Settings. Your AIs are added when you connect them.
-      <a class="btn" href="https://onboarding.fleetlybots.com">Open the onboarding form</a>
-    </li>
-    <li>
-      <strong>6. Paste the block into the Fleetly bot</strong>
-      Paste the generated block into the Fleetly bot’s chat (the bot from Step 4), not into your Fleetly supervisor bot, and say <code>connect Fleetly:</code> (alias <code>complete my setup</code>).
-      The Fleetly bot fills in your Settings and AI Fleet databases from that block, and writes your Fleetly key into Settings.
-    </li>
-    <li>
-      <strong>7. Smoke test</strong>
-      In the Fleetly bot’s chat, say <code>my tasks:</code>. If it lists your tasks, Notion is wired up. Your AIs are checked later, when you connect each one.
-      Say <code>help:</code> anytime to see what your AIs can do.
-    </li>
-    <li>
-      <strong>8. Connect your Fleetly supervisor</strong>
-      In the Fleetly bot’s chat, type <code>connect supervisor:</code>. The Fleetly bot shows you the routing rule — copy it into your Fleetly supervisor bot’s chat, then ask it: Did you save the Fleetly routing rule?
-    </li>
-    <li>
-      <strong>9. Create the AgentMail inboxes</strong>
-      After Step 8, the Fleetly bot starts this step (or you can say you’re ready to create inboxes). Create one inbox per AI at <a href="https://console.agentmail.to">console.agentmail.to</a> — <code>username-chatgpt</code>, <code>username-muse</code>, and <code>username-claude</code>, using the username in your Settings. The Fleetly bot guides you, then saves the addresses. It does not create the inboxes itself.
-      If Muse needs an AgentMail API key, the bot walks you through creating one at console.agentmail.to with Send &amp; read mail access. Paste that key only into Muse → Settings → Secrets — never into chat, never into Notion, and never into Settings.
-    </li>
-  </ol>
+  <h2>Step 1 — Add FleetlyBots as a custom MCP connector</h2>
+  <p>In your AI, add a custom MCP connector with this server URL:</p>
+  <p class="url-box"><strong>Server URL: <a href="https://mcp.fleetlybots.com/mcp">https://mcp.fleetlybots.com/mcp</a></strong></p>
+  <p>Then authenticate with your FleetlyBots license key (from your purchase email). How you enter the key depends on your AI: some show a FleetlyBots sign-in screen where you type the key; others have a key field where you enter it as a Bearer token. The per-AI cards below show exactly which one yours uses.</p>
 
-  <h2>Part 2 — Connecting ChatGPT, Muse and Claude</h2>
-  <p>Connect one AI at a time, in this order: ChatGPT first, then Muse, then Claude. The first AI takes about 15 minutes; each later AI takes about 10 minutes (connecting plus a first test task), plus a wait if a free AI hits its limit. The free Claude plan gives you a set amount of use every 5 hours, and connecting it uses quite a bit of that. If Claude says you’ve reached your limit, nothing is broken — come back after the time it shows and type <code>continue Claude</code> in the Fleetly bot’s chat. Full steps are in Part 2 of the <a href="https://onboarding.fleetlybots.com">onboarding form</a> and the Setup Checklist in your Fleetly Notion Template.</p>
-  <p>In short: connect that AI to Notion and AgentMail, then in the Fleetly bot’s chat type <code>connect AI: ChatGPT</code> (or Muse, or Claude). Don’t type that in the AI you just connected. Paste the Fleetly instructions the bot gives you into that AI’s settings, then run <code>my tasks:</code> in a new chat in that AI.</p>
-  <p>Adding an AI later: first connect that AI to Notion and AgentMail using its help pages. Then, in the Fleetly bot’s chat, type <code>connect AI:</code> followed by the AI’s name, for example <code>connect AI: Muse</code>. There’s no need to come back to the onboarding form.</p>
+  <h2>Step 2 — Say hello</h2>
+  <p>Open a fresh chat in that AI and type:</p>
+  <p><strong><code>onboard</code></strong></p>
+  <p>Then check it worked by typing <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>. If both answer, you are connected. If you use more than one AI, repeat Step 1 in each one — Step 2 only needs doing once per AI.</p>
 
-  <h2>Skills</h2>
-  <p>Skills are plain-text rows in the Fleetly Notion Template’s <strong>Skills</strong> database. They are already in the copy you duplicated. The Fleetly bot reads those rows. There is no Fleet Skills database, no personalised Fleet Onboarding page, and no step that fetches skills from an API or a URL.</p>
+  <h2>Quick reference — all 7 AIs at a glance</h2>
+  <p class="scroll-hint">On a phone, scroll sideways inside the table to read every column.</p>
+  <div class="table-scroll" role="region" aria-label="Quick reference for all 7 AIs" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">AI</th>
+          <th scope="col">Where to click</th>
+          <th scope="col">Auth method</th>
+          <th scope="col">Watch-out / Key note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Claude</th>
+          <td>Customize &gt; Connectors &gt; Add custom connector (button at the top)</td>
+          <td>FleetlyBots sign-in screen — enter your license key there</td>
+          <td>Free plan allows 1 custom connector; works on Free, Pro, and Max</td>
+        </tr>
+        <tr>
+          <th scope="row">Codex (OpenAI)</th>
+          <td>Left sidebar Plugins &gt; top-right Add dropdown &gt; Add custom MCP server</td>
+          <td>FleetlyBots sign-in screen — enter your license key there</td>
+          <td>Connect in Codex only — ChatGPT does not support the FleetlyBots connector yet</td>
+        </tr>
+        <tr>
+          <th scope="row">Gemini</th>
+          <td>Left sidebar Customize &gt; top Connectors tab &gt; top + Custom button</td>
+          <td>FleetlyBots sign-in screen — enter your license key there</td>
+          <td>Pick Cloud MCP, not Local MCP; mention @Fleetly if Gemini doesn't pick FleetlyBots on its own</td>
+        </tr>
+        <tr>
+          <th scope="row">Grok Bot</th>
+          <td>Bottom-left Apps/Plugins grid-plus icon &gt; scroll to the very bottom &gt; Add a custom connector</td>
+          <td>Bearer token field — Key: Authorization, Value: Bearer + your license key</td>
+          <td>Button is at the very bottom of the list; shares its usage pool with its included Grok Chat on a paid Grok Bot plan</td>
+        </tr>
+        <tr>
+          <th scope="row">Grok Chat</th>
+          <td>Bottom-left profile menu &gt; Settings &gt; Connect Apps &gt; scroll to the very bottom &gt; Add a custom connector</td>
+          <td>Bearer token field — Key: Authorization, Value: Bearer + your license key</td>
+          <td>Button is at the very bottom of the list; a free Grok Chat account has its own separate usage pool</td>
+        </tr>
+        <tr>
+          <th scope="row">Muse</th>
+          <td>In chat — no menu hunt needed</td>
+          <td>Muse's own secure credentials page — enter your license key as a Bearer token</td>
+          <td>Just give Muse the server URL in chat and tell it you want to connect FleetlyBots; Muse verifies the connection itself</td>
+        </tr>
+        <tr>
+          <th scope="row">Vibe (Mistral)</th>
+          <td>Switch the mode toggle to Code first, then left sidebar Context &gt; Connectors &gt; top-right New connector dropdown &gt; + Add custom connector</td>
+          <td>Bearer token field — Custom auth, Header name: Authorization, Value: Bearer + your license key</td>
+          <td>Custom connectors only run in Code mode, not Work mode</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-  <h2>AI lineup</h2>
-  <p>The Fleetly Notion Template’s lineup is:</p>
-  <ul class="lineup">
-    <li>Grok Bot</li>
-    <li>Muse</li>
-    <li>Claude</li>
-    <li>ChatGPT</li>
-    <li>Chief of Staff (your primary bot)</li>
-    <li>Fleetly bot</li>
+  <article class="ai-card" id="claude">
+    <h2>Claude</h2>
+    <p><strong>Where to find it:</strong> Customize &gt; Connectors &gt; Add custom connector (or + Add &gt; Add custom connector). The button is at the top.</p>
+    <p class="shot">[SCREENSHOT: Add Custom MCP form — placeholder key FL-XXXX-XXXX]</p>
+    <ol>
+      <li>Enter Server URL: <code>https://mcp.fleetlybots.com/mcp</code></li>
+      <li>Leave OAuth credentials blank.</li>
+      <li>Click Add.</li>
+      <li>Enter your FleetlyBots license key on the FleetlyBots sign-in screen.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+    </ol>
+    <p>Works on Free, Pro, and Max. Free users are limited to 1 custom connector — if you already have one connected, remove it first or upgrade your Claude plan.</p>
+  </article>
+
+  <article class="ai-card" id="codex">
+    <h2>Codex (OpenAI)</h2>
+    <p><strong>Where to find it:</strong> Left sidebar Plugins &gt; top-right Add dropdown &gt; Add custom MCP server. The button is at the top.</p>
+    <p class="shot">[SCREENSHOT: Add Custom MCP form — placeholder key FL-XXXX-XXXX]</p>
+    <ol>
+      <li>Fill in Name: FleetlyBots.</li>
+      <li>Set Connection to Server URL and enter <code>https://mcp.fleetlybots.com/mcp</code></li>
+      <li>Keep Authentication set to OAuth. Leave Advanced OAuth settings untouched.</li>
+      <li>Check "I understand and want to continue".</li>
+      <li>Enter your FleetlyBots license key on the FleetlyBots sign-in screen.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+    </ol>
+    <p>Connect in Codex only — ChatGPT does not support the custom FleetlyBots connector yet.</p>
+  </article>
+
+  <article class="ai-card" id="gemini">
+    <h2>Gemini</h2>
+    <p><strong>Where to find it:</strong> Left sidebar Customize &gt; top Connectors tab &gt; top + Custom button (right next to Search connectors). The button is at the top.</p>
+    <p class="shot">[SCREENSHOT: Add Custom MCP form — placeholder key FL-XXXX-XXXX]</p>
+    <ol>
+      <li>In the "Connect to an MCP server" modal, select Cloud MCP (not Local MCP).</li>
+      <li>Enter Server URL: <code>https://mcp.fleetlybots.com/mcp</code></li>
+      <li>Leave Advanced settings closed.</li>
+      <li>Click Next.</li>
+      <li>Enter your FleetlyBots license key on the FleetlyBots sign-in screen.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+    </ol>
+    <p>Tip: mention @Fleetly if Gemini doesn't pick FleetlyBots automatically.</p>
+  </article>
+
+  <article class="ai-card" id="grok-bot">
+    <h2>Grok Bot</h2>
+    <p><strong>Where to find it:</strong> Bottom-left of the sidebar, click the Apps/Plugins grid-plus icon next to your name, then scroll to the very bottom and click Add a custom connector. The button is at the bottom.</p>
+    <p class="shot">[SCREENSHOT: Add Custom MCP form — placeholder key FL-XXXX-XXXX]</p>
+    <ol>
+      <li>Fill in Name: FleetlyBots.</li>
+      <li>Keep Type set to Remote HTTPS.</li>
+      <li>Enter Server URL: <code>https://mcp.fleetlybots.com/mcp</code></li>
+      <li>Under HTTP headers, enter Key: Authorization and Value: Bearer followed by your FleetlyBots license key.</li>
+      <li>Leave Client ID blank.</li>
+      <li>Click Add plugin.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+    </ol>
+    <p>Note: Grok Bot shares its usage pool with its included Grok Chat on a paid Grok Bot plan.</p>
+  </article>
+
+  <article class="ai-card" id="grok-chat">
+    <h2>Grok Chat</h2>
+    <p><strong>Where to find it:</strong> Bottom-left profile menu &gt; Settings &gt; Connect Apps, then scroll to the very bottom and click Add a custom connector. The button is at the bottom.</p>
+    <p class="shot">[SCREENSHOT: Add Custom MCP form — placeholder key FL-XXXX-XXXX]</p>
+    <ol>
+      <li>In "Add MCP Server", enter Name: FleetlyBots.</li>
+      <li>Enter Server URL: <code>https://mcp.fleetlybots.com/mcp</code></li>
+      <li>Under Headers, enter Key: Authorization and Value: Bearer followed by your FleetlyBots license key.</li>
+      <li>Click Add MCP.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+    </ol>
+    <p>Note: a free Grok Chat account has its own separate usage pool, whereas a paid Grok Bot plan shares its pool with its included Grok Chat.</p>
+  </article>
+
+  <article class="ai-card" id="muse">
+    <h2>Muse</h2>
+    <p><strong>Where to find it:</strong> No menu hunt needed — this one happens in chat.</p>
+    <p class="shot">[SCREENSHOT: Add Custom MCP form — placeholder key FL-XXXX-XXXX]</p>
+    <ol>
+      <li>In a chat with Muse, give it the server URL (<code>https://mcp.fleetlybots.com/mcp</code>) and tell it you want to connect FleetlyBots.</li>
+      <li>Muse puts up its own secure credentials page, where you enter your FleetlyBots license key as a Bearer token.</li>
+      <li>Muse verifies the connection itself.</li>
+      <li>In a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+    </ol>
+  </article>
+
+  <article class="ai-card" id="vibe">
+    <h2>Vibe (Mistral)</h2>
+    <p><strong>Where to find it:</strong> Switch the top-left mode toggle to Code first (not Work — custom connectors only run in Code mode), then left sidebar Context &gt; Connectors &gt; top-right New connector dropdown &gt; + Add custom connector. The button is at the top.</p>
+    <p class="shot">[SCREENSHOT: Add Custom MCP form — placeholder key FL-XXXX-XXXX]</p>
+    <ol>
+      <li>Fill in Server: <code>https://mcp.fleetlybots.com/mcp</code></li>
+      <li>Fill in Title: FleetlyBots.</li>
+      <li>Under Authentication, choose Authentication Method: Custom.</li>
+      <li>Set Header name to Authorization and Authorization header value to Bearer followed by your FleetlyBots license key.</li>
+      <li>Click Add connector.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+    </ol>
+  </article>
+
+  <h2>Everyday commands — cheat sheet</h2>
+  <p>Once you are connected, these are the commands you will use most. Type them in chat with any connected AI.</p>
+  <ul class="cmds">
+    <li><strong><code>onboard</code></strong> — connect and verify a new AI.</li>
+    <li><strong><code>quota board</code></strong> — see how much of each AI's plan you have used, and how much is left.</li>
+    <li><strong><code>my tasks</code></strong> — see your task queue: what is waiting, what is running, what is done.</li>
+    <li><strong><code>help</code></strong> — see everything FleetlyBots can do, including the full command list.</li>
+    <li><strong><code>Agent [name]</code></strong> — send a task to a specific AI, for example "Agent Claude: draft the reply".</li>
+    <li><strong><code>results</code></strong> — read the result of a finished task.</li>
+    <li><strong><code>rebalance</code></strong> — move work from a busy AI to a fresher one.</li>
+    <li><strong><code>reports: save [name]</code></strong> / <strong><code>reports: load [name]</code></strong> — save a report under a name, or load it back later.</li>
   </ul>
+
+  <h2>Troubleshooting / Need help?</h2>
+  <div class="faq">
+    <strong>"FleetlyBots didn't answer onboard."</strong>
+    <p>Check the server URL is exactly <code>https://mcp.fleetlybots.com/mcp</code> — one wrong character and the connector points nowhere. Then try a fresh chat.</p>
+    <strong>"It asks for a key and I don't have one."</strong>
+    <p>Your FleetlyBots license key is in your purchase email. If you can't find it, write to <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a> and we will resend it.</p>
+    <strong>"It says the connector is already connected."</strong>
+    <p>You may have added FleetlyBots before. Remove the old connector and add it again with the steps above.</p>
+    <strong>"quota board shows nothing."</strong>
+    <p>Type <strong><code>onboard</code></strong> again in a fresh chat — the connection sometimes needs one more nudge to register.</p>
+    <strong>"It works in one AI but not another."</strong>
+    <p>Setup is per AI. Repeat Step 1 in the AI that isn't working, and check the per-AI card above — the button placement and the key step are different for each one.</p>
+    <strong>Still stuck?</strong>
+    <p>Write to <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a> and tell us which AI you are setting up and where you got stuck. We answer every message.</p>
+  </div>
 
   <p class="note">Stuck? Email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
 
