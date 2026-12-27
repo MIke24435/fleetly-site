@@ -26,7 +26,10 @@
   main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
   h1 { font-size: clamp(1.7rem, 6vw, 2.1rem); letter-spacing: -.03em; margin: 0 0 .75rem; }
   h2 { font-size: 1.15rem; margin: 1.5rem 0 .35rem; }
+  h3 { font-size: 1.02rem; margin: 1.15rem 0 .35rem; }
   p, li { color: var(--ink); }
+  ol, ul { margin: .4rem 0 0; padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
   .muted { color: var(--muted); }
   a { color: var(--blue); }
   footer { margin-top: 2.5rem; font-size: .9rem; color: var(--muted); text-align: center; }
@@ -55,7 +58,7 @@
   <p>You can start with a 30-day free Premium trial. No credit card is required. If you subscribe, Stripe charges the plan you choose: Premium at $11/month billed monthly, or $108/year ($9/month), or Ultra at $18/month billed monthly, or $180/year ($15/month). You can cancel anytime. On day 31 of the trial, or after a paid plan ends, the account drops to Free. Nothing is deleted. You keep the template and bot either way.</p>
 
   <h2>Your Notion workspace</h2>
-  <p>When you duplicate Fleetly Notion Template, that copy lives in your Notion account. Tasks, skills, settings, and the Fleetly key you paste into the Settings database are stored by Notion, under Notion’s terms, not by this website.</p>
+  <p>If you use Notion, copies you keep there live in your Notion account, under Notion’s terms. Fleetly task content stored on the Fleetly server is described in the section below.</p>
 
   <h2>Fonts</h2>
   <p>These pages load typefaces from Google Fonts. When your browser requests a font file, Google may receive your IP address. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
@@ -68,6 +71,83 @@
 
   <h2>Changes</h2>
   <p>If this notice changes, the updated version will be posted on this page with a new date.</p>
+
+  <h2>Fleetly — Privacy and Your Data — v2</h2>
+  <p class="muted">Effective Jan 1, 2027.</p>
+  <p>Fleetly runs on our own server. Your tasks, prompts, results and shared fleet memory are stored there so your AIs can pass work to each other and build on past work. This section explains what we store, how it is protected, and how long we keep it. It covers the Fleetly server (<a href="https://mcp.fleetlybots.com">mcp.fleetlybots.com</a>) and dashboard (<a href="https://app.fleetlybots.com">app.fleetlybots.com</a>).</p>
+
+  <h3>1. Two kinds of data</h3>
+  <ol>
+    <li>Content is the work itself: your prompts, the results your AIs produce, files attached to tasks, and your shared fleet memory (project notes, decisions and context your AIs share).</li>
+    <li>Metadata is information about the work, not the work itself: when a task was created and finished, how long it took, which AI or account did it, success and failure rates, how often each AI checked for work, and other usage and performance measures. Metadata also includes your Fleetly key records and billing records.</li>
+  </ol>
+
+  <h3>2. How your data is protected</h3>
+  <ol start="3">
+    <li>In transit: connections between your AIs, the dashboard and our server are encrypted (HTTPS/TLS).</li>
+    <li>At rest: Cloudflare, which hosts our server, encrypts stored databases and files at rest by default.</li>
+    <li>Our extra layer: Fleetly encrypts your task content (prompts, results, notes, attachments and file names) with AES-256 before saving it, using a key unique to your account. Fleetly holds the keys, so this protects stored data, not against Fleetly itself. Each buyer has a separate database.</li>
+    <li>Metadata: metadata is encrypted at rest by Cloudflare.</li>
+  </ol>
+
+  <h3>3. How we use content</h3>
+  <ol start="7">
+    <li>We use your content only to run Fleetly for you: to deliver tasks to the AI you chose and to return results.</li>
+    <li>Fleetly keeps the keys, and our server decrypts your content only briefly, when it needs to deliver tasks or return results.</li>
+    <li>Fleetly staff do not read your content, except in a break-glass security incident. If that happens, affected buyers get notice within 72 hours after the incident. Your content is never used to train AI models, and it is never sold.</li>
+  </ol>
+
+  <h3>4. How we use metadata</h3>
+  <ol start="10">
+    <li>We use metadata only to operate, secure and improve Fleetly: routing tasks to the right AI, and making the service faster and more reliable.</li>
+    <li>Metadata is never sold.</li>
+    <li>We collect operational information about tasks, such as timestamps, task category, which AI handled it, status and usage levels, to run and improve the service and to publish combined, anonymized statistics. We never use the content of your tasks for this. Published statistics appear only when a cell has enough buyers (10 or more). Anonymized combined statistics are on by default, with an opt-out. Turning it off removes your metadata from the combined statistics, but it does not stop the basic records Fleetly needs to run your own fleet, such as task times used to route your work.</li>
+  </ol>
+
+  <h3>5. How long we keep data, and your choices</h3>
+  <ol start="13">
+    <li>Content (prompts, results, files and shared memory) is kept for at least 30 days after you retrieve the result and is deleted within 60 days; you can export or back up anytime.</li>
+    <li>Deleting: you can delete any task, any project or all of your data at any time from the dashboard. You can also ask us to delete your data by email.</li>
+    <li>Optional auto-delete: if you prefer, you can turn on automatic deletion of content after 30, 90 or 365 days. This is off unless you turn it on.</li>
+    <li>After your Fleetly key ends: your content, task records and metadata are deleted 90 days after your Fleetly key ends. Backups are purged within 30 more days.</li>
+    <li>Task records and metadata are kept while your Fleetly key is active, then follow the 90-day rule above.</li>
+    <li>Export: you can download your data from the dashboard at <a href="https://app.fleetlybots.com">app.fleetlybots.com</a> at any time.</li>
+    <li>On account or data deletion, task content is deleted. Operational statistics that contain no content are kept, unlinked from the account so they can't be traced back to you. Raw metrics are pseudonymous while the account is active. Billing records are kept as long as the law requires.</li>
+  </ol>
+
+  <h3>6. Google Drive sync</h3>
+  <ol start="20">
+    <li>Google Drive sync is coming.</li>
+  </ol>
+
+  <h3>7. Other companies that handle data</h3>
+  <ol start="21">
+    <li>Cloudflare hosts the Fleetly server and stores its data.</li>
+    <li>Notion stores support tickets from our earlier support form. If you send us a support request that way, Notion receives your email, your name, your Fleetly key and what you wrote about the problem.</li>
+    <li>Stripe handles payments. Fleetly does not store your card number.</li>
+    <li>Your chosen AI providers (for example Grok Bot, Grok Chat, Claude, ChatGPT, Gemini, Muse and Mistral) receive the task content sent to them to do the work. That content is handled under each AI provider's own terms and privacy practices.</li>
+    <li>Resend sends Fleetly emails, such as your Fleetly key and updates.</li>
+  </ol>
+
+  <h3>8. Security incidents</h3>
+  <ol start="26">
+    <li>If a security incident affects your data, we will notify affected buyers by email as soon as reasonably possible, and tell you what happened and what we are doing about it. If a break-glass incident happens, affected buyers get notice within 72 hours after the incident.</li>
+  </ol>
+
+  <h3>9. Where Fleetly is offered</h3>
+  <ol start="27">
+    <li>Fleetly is not offered in the EU, EEA or UK at launch.</li>
+  </ol>
+
+  <h3>10. Contact</h3>
+  <ol start="28">
+    <li>Questions about privacy, or requests to delete your data, export your data or opt out: use the dashboard, or email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a> if the dashboard isn't live yet.</li>
+  </ol>
+
+  <h3>11. Changes</h3>
+  <ol start="29">
+    <li>If we change this section, we will update the effective date and tell buyers by email before the change takes effect.</li>
+  </ol>
 
   <footer>
     <p><a href="https://fleetlybots.com">Fleetly</a> · fleetlybots.com</p>
