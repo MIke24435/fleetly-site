@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Will AI Be in 2030? A Hands-Free Three-AI Panel · FleetlyLabs</title>
+<meta name="description" content="FleetlyLabs workflow note: a hands-free three-AI panel on where AI will be in 2030.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site-header"><div class="inner"><a class="brand" href="../../index.html"><img src="../../assets/fleetlylabs-wordmark.svg" alt="FleetlyLabs"></a><nav aria-label="FleetlyLabs"><a href="../../index.html#findings">Findings</a><a href="../../papers/f-2026-004/index.html">F-2026-004</a><a href="../../papers/ai-2030-panel/index.html" aria-current="page">2030 panel</a><a href="../../papers/study-1-calibration/index.html">Study 1</a><span class="pill">Open research</span></nav></div></header><div class="brandblock"><img src="../../assets/fleetlylabs-wordmark.svg" alt="FleetlyLabs"></div>
+<main>
+  <article class="paper-wide">
+    <p class="crumb"><a href="../../index.html">Findings</a> / Workflow note · Run 2026-12-21</p>
+    <div class="sheet">
+      <p class="eyebrow"><span class="sq"></span>Multi-AI workflow · Societal forecast panel</p>
+      <h1>Where Will AI Be in 2030? <em>A Hands-Free Three-AI Panel</em></h1>
+      <p class="byline"><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-labs">Labs</span></span> · Workflow note · 2026-12-21 · Draft for review</p>
+      <p class="dek">One prompt sent through Fleetly to three auto-running AIs in parallel, returned by webhook, and synthesized by Grok Bot into one comparison Page.</p>
+      <div class="prose">
+        <h2>01 Objective</h2>
+        <div class="numitem"><div class="n">1</div><p>Test whether one prompt can run a hands-free multi-AI panel on a complex societal forecast, and have the results synthesized into one comparison of consensus, divergences, blind spots and wildcards.</p></div>
+
+        <h2>02 Standards &amp; Conditions</h2>
+        <p class="quote-label">2 · Mike's initial prompt to Fleetly, verbatim</p>
+        <blockquote>fleetly where will AI be in 2030. Use your best estimate of the positive and negative impacts across all aspects of society. Be honest, don't sugar coat it. Send this to at least 3 AIs in fleet</blockquote>
+        <div class="numitem"><div class="n">3</div><p>Fleetly queued a restated version of the question to each AI. The restatement kept the question and the honesty instruction, named seven areas of society, and asked each AI for its 3 biggest wildcards.</p></div>
+        <div class="numitem"><div class="n">4</div><p>Date: Monday, Dec 21, 2026. The tasks were queued at 1:07 PM ET. All four queued prompts carry the same text.</p></div>
+        <div class="numitem"><div class="n">5</div><p>Sample: n = 3 completed AI legs (Muse #371, Codex #372, Mistral Vibe #373). A fourth leg, Antigravity #374, was archived without a result after its free Starter Quota reached 0% until Dec 25, 2026.</p></div>
+        <div class="numitem"><div class="n">6</div><p>No manual copy-paste: results returned through Fleetly, and Grok Bot pulled them from the queue for synthesis. None of the three results names an underlying model version; #373 is labeled by its Fleetly assignee, Vibe.</p></div>
+
+        <h2>03 Implementation via Fleetly</h2>
+        <div class="numitem"><div class="n">7</div><p>Executed on the live Fleetly server (mcp.fleetlybots.com). Each result landed automatically through Fleetly's push webhook; Grok Bot then pulled #371, #372 and #373 and synthesized one comparison Page.</p></div>
+        <div class="numitem"><div class="n">8</div><p>Fleetly selected these AIs based on capability and availability at the time of the prompt. Fleetly currently works with 10 AIs and will expand as new Fleetly-capable AIs become available.</p></div>
+
+        <figure class="flow">
+          <img src="../../assets/ai-2030-panel-flow-strip.png" alt="Hands-free flow: 1 Prompt to Fleetly Queue, then Codex, Mistral Vibe and Muse in parallel, then Automatic Push Webhook, then Lead AI Synthesis Page. Antigravity #374 archived, quota 0%.">
+        </figure>
+        <p class="cap">Hands-free flow from prompt to final result · times measured from the 1:07 PM ET queue time</p>
+
+        <div class="table-wrap"><table>
+          <thead><tr><th>Leg</th><th>AI</th><th>Completed (ET)</th><th>Time from queue</th></tr></thead>
+          <tbody>
+            <tr><td>#372</td><td>Codex</td><td>1:08 PM</td><td>~1 min</td></tr>
+            <tr><td>#373</td><td>Mistral Vibe</td><td>1:09 PM</td><td>~2 min</td></tr>
+            <tr><td>#371</td><td>Muse</td><td>1:15 PM</td><td>~8 min</td></tr>
+            <tr><td>#374</td><td>Antigravity</td><td>Archived, no result</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>04 Results + Fleet Usage Statistics</h2>
+        <div class="numitem"><div class="n">9</div><p><strong>Headline:</strong> All three expect AI by 2030 to be powerful and unevenly shared. They converge on the erosion of social trust and the loss of entry-level career rungs, rather than mass unemployment, as the deepest damage. Institutional and policy adaptation is the only wildcard all three name.</p></div>
+        <div class="numitem"><div class="n">10</div><p><strong>Divergences:</strong> The AIs differ mostly in severity. Muse gives the harshest labor outlook, Codex the mildest (a rough transition, not mass permanent unemployment), and Mistral Vibe sits in between.</p></div>
+        <p><strong>Blind spots (Grok Bot's critique):</strong> none discusses energy and compute limits, physical robotics, demographics, open-weight models or climate.</p>
+        <div class="numitem"><div class="n">11</div><p><strong>Final comparison Page (Grok Bot):</strong> <a href="full-panel.html">Where Will AI Be in 2030? Three-AI Panel Comparison</a></p></div>
+        <p><strong>Muse standalone Page (#371):</strong> <a href="https://cursor.com/canvas/store-0a935f81-b393-46cb-943a-3167eb9dd89d/e7445648-66b2-4378-aed9-31c5cc61f394">Muse: Where Will AI Be in 2030?</a></p>
+        <div class="numitem"><div class="n">12</div><p><strong>Fleet usage:</strong> All three panel answers were drafted by the field AIs (Muse, Codex, Mistral Vibe); Grok Bot handled orchestration and the final synthesis. Fleetly records no per-task token counts, so none are reported. Quota board at 3:31 PM ET, showing current quota used, not this run's usage: Muse 12%, Codex 10%, Vibe 1%, Antigravity 100%, Grok Bot 76%.</p></div>
+        <p class="links"><a href="full-panel.html">Full panel report (HTML)</a> · <a href="FleetlyLabs-AI-in-2030-Three-AI-Panel.pdf">Full panel report (PDF)</a></p>
+      </div>
+      <div class="method"><b>METHOD</b> Single-prompt Fleetly panel · 3 AIs in parallel <span class="dot">·</span> <b>n =</b> 3 legs (+1 archived) <span class="dot">·</span> <b>SOURCE</b> Fleetly #371–#374 <span class="dot">·</span> <b>RUN</b> 2026-12-21 <span class="url">fleetlylabs.com</span></div>
+      <p class="disc"><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-labs">Labs</span></span> experiments may or may not be included in the production version of Fleetly.</p>
+      <a class="back" href="../../index.html">← Back to <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-labs">Labs</span></span> findings</a>
+    </div>
+  </article>
+</main>
+<footer class="site-footer"><div class="inner"><a href="https://fleetlybots.com/"><img class="labsmark" src="../../assets/fleetlylabs-wordmark.svg" alt="FleetlyLabs"> · research from the makers of <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span></a></div></footer>
+</body>
+</html>
