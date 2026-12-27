@@ -3,3 +3,5 @@ wrangler.json
 wrangler.jsonc
 .dev.vars
 .dev.vars.*
+labs
+labs/**
