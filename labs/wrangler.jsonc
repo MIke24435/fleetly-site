@@ -8,5 +8,11 @@
   "assets": {
     "directory": "."
   },
+  "routes": [
+    {
+      "pattern": "fleetlylabs.com",
+      "custom_domain": true
+    }
+  ],
   "previews": {}
 }
