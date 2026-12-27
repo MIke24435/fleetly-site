@@ -703,6 +703,34 @@ a {
 .brandname { font-family: "Inter", system-ui, sans-serif; font-size: inherit; font-weight: inherit; font-style: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; }
 .brandname .bn-fleetly { color: #16181D; }
 .brandname .bn-labs, .brandname .bn-bots { color: #2F7A52; }
+
+/* Appearance: follow the system/browser light or dark setting (Mike, Dec 27, 2026). Light above is unchanged.
+   The workflow figure keeps its own light drawing, so its card stays white. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #12141A;
+    --ink: #F2F3F5;
+    --body: #D0D4DC;
+    --slate: #A8AEBB;
+    --labs: #7CC59A;
+    --green: #7CC59A;
+    --border: #343944;
+    --tint: #1B2A22;
+    --sunk: #1A1D24;
+  }
+  .brandname .bn-fleetly { color: #FFFFFF; }
+  .brandname .bn-labs, .brandname .bn-bots { color: #7CC59A; }
+  .masthead img { content: url("../../assets/fleetlylabs-wordmark-dark-transparent.svg"); }
+  .kpi-box, .callout, .num-badge, .appendix-panel-head { border-color: #345844; }
+  .callout, .appendix-panel-head { border-left-color: var(--labs); }
+  .prompt-quote, .voice-card, .num-item, .unique-card { background: #1C1F26; }
+  table.data-table th { border-bottom-color: #345844; }
+  table.data-table tbody tr:nth-child(even) td, .bs-item { background: #181B22; }
+  .status-pill { color: #C9CDD6; background: #23272F; border-color: #3A404C; }
+  .figure-cap { color: #525866; }
+  .status-pill.done { color: var(--labs); background: var(--tint); border-color: #345844; }
+}
 </style>
 </head>
 <body>
