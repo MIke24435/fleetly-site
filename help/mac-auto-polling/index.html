@@ -59,14 +59,46 @@
   @media (max-width: 620px) {
     main { padding-top: 1.75rem; }
   }
+
+  /* Dec 27 brand name colors. Added in this corrected copy only. */
+  @font-face { font-family: "Inter"; src: url("../../assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  .brandname { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: inherit; font-weight: inherit; font-style: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; }
+  .brandname .bn-fleetly { color: #16181D; }
+  .brandname .bn-bots, .brandname .bn-labs { color: #2F7A52; }
+  @media (prefers-color-scheme: dark) {
+    .brandname .bn-fleetly { color: #FFFFFF; }
+    .brandname .bn-bots, .brandname .bn-labs { color: #7CC59A; }
+  }
+  .only-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .only-light { display: none; }
+    .only-dark { display: block; }
+  }
+  .brand-header { margin: 0 0 1.1rem; }
+  .brand-header img, header .brand img { display: block; height: 40px; width: auto; }
+  header .brand { text-decoration: none; }
+  footer .footer-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  footer .footer-brand a { display: inline-flex; line-height: 0; }
+  footer .footer-brand img { display: block; height: 32px; width: auto; }
+  a .brandname { text-decoration: inherit; }
+
+
+  /* Keep the unused lockup colorway hidden. The size rules above set display:block and would otherwise show both. */
+  header .brand img.only-dark, .brand-header img.only-dark, footer .footer-brand img.only-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    header .brand img.only-light, .brand-header img.only-light, footer .footer-brand img.only-light { display: none; }
+    header .brand img.only-dark, .brand-header img.only-dark, footer .footer-brand img.only-dark { display: block; }
+  }
+
 </style>
 </head>
 <body>
+<p style="margin:0;padding:10px 16px;background:#FFF4E5;color:#7A4B00;text-align:center;font:700 14px Inter,Arial,sans-serif;border-bottom:1px solid #F0D7B0">Production draft, Dec 28, 2026. For review only. Not published.</p>
 <main>
   <p class="back"><a href="/help/">Help</a></p>
-  <p class="kicker">Fleetly</p>
-  <h1>How to Set Up Automatic FleetlyBots Polling on Mac</h1>
-  <p>Tired of manually checking for tasks? Automatic FleetlyBots polling takes care of that for you. It's a lightweight background check that pings your FleetlyBots queue every 2–3 minutes and only wakes a local AI CLI when a task is actually waiting — so it uses <strong>zero AI tokens while idle</strong>. Here's everything you need to know to get set up on your Mac.</p>
+  <p class="kicker"><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span></p>
+  <h1>How to Set Up Automatic <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> Polling on Mac</h1>
+  <p>Tired of manually checking for tasks? Automatic <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> polling takes care of that for you. It's a lightweight background check that pings your <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> queue every 2–3 minutes and only wakes a local AI CLI when a task is actually waiting — so it uses <strong>zero AI tokens while idle</strong>. Here's everything you need to know to get set up on your Mac.</p>
 
   <h2>Which AI should you use?</h2>
   <p>Four AIs support automatic polling on Mac right now. Here's the quick comparison:</p>
@@ -115,30 +147,30 @@
   <h3>Codex (ChatGPT.app)</h3>
   <ol>
     <li>Open <strong>ChatGPT.app</strong> and make sure Codex is available on your plan.</li>
-    <li>Connect FleetlyBots as a Codex connector.</li>
-    <li>Turn on automatic polling — you're done.</li>
+    <li>Connect <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> as a Codex connector.</li>
+    <li>Automatic polling for Codex is set up in the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> Poller Mac app. The Poller and Muse setup guide is not published yet. Until you have the Poller running, type <code>my tasks:</code> in Codex to have it pick up its tasks.</li>
   </ol>
 
   <h3>Antigravity (Gemini.app)</h3>
   <ol>
     <li>Open <strong>Gemini.app</strong> and access <strong>Antigravity</strong> (it replaces Google's standalone Gemini CLI, which Google retired for individual Google accounts).</li>
-    <li>Connect FleetlyBots as an Antigravity connector.</li>
-    <li>Turn on automatic polling.</li>
+    <li>Connect <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> as an Antigravity connector.</li>
+    <li>Automatic polling for Antigravity is set up in the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> Poller Mac app. The Poller and Muse setup guide is not published yet. Until you have the Poller running, type <code>my tasks:</code> in Antigravity to have it pick up its tasks.</li>
   </ol>
 
   <h3>Mistral Vibe (<code>vibe</code>)</h3>
   <ol>
     <li>Open <strong>Vibe Web Code</strong> in your browser at <code>chat.mistral.ai/code/extensions</code>, then go to <strong>Advanced → Vibe API Keys</strong>.</li>
     <li>Generate a <strong>Vibe API Key</strong>. Important: this works on Mistral's Free plan <strong>only</strong> with a Vibe API Key from Vibe Web Code — not from the standalone Vibe Mac app — and a generic Mistral Console API key will fail with a plan-upgrade error.</li>
-    <li>Connect FleetlyBots as a Vibe connector using that key.</li>
-    <li>Turn on automatic polling.</li>
+    <li>Connect <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> as a Vibe connector using that key.</li>
+    <li>Automatic polling for Mistral Vibe is set up in the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> Poller Mac app. The Poller and Muse setup guide is not published yet. Until you have the Poller running, type <code>my tasks:</code> in Vibe to have it pick up its tasks.</li>
   </ol>
 
   <h3>Claude Code (<code>claude</code>)</h3>
   <ol>
     <li>Make sure you have a paid Claude plan (Pro, Max, or Ultra) or Anthropic API billing. Free Claude accounts can't run Claude Code.</li>
-    <li>Connect FleetlyBots as a Claude connector.</li>
-    <li>Turn on automatic polling. (If you're on a free Claude account, stay on manual <code>"my tasks:"</code> checks in Claude web or desktop.)</li>
+    <li>Connect <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> as a Claude connector.</li>
+    <li>Until automatic polling for Claude Code is confirmed, type <code>my tasks:</code> in Claude to have it pick up its tasks. (If you're on a free Claude account, stay on manual <code>"my tasks:"</code> checks in Claude web or desktop.)</li>
   </ol>
 
   <h2>Troubleshooting: top 4 gotchas</h2>
@@ -149,14 +181,14 @@
     <li><strong>Tried the standalone Gemini CLI?</strong> Google retired it for individual Google accounts. Use <strong>Antigravity</strong> bundled in <strong>Gemini.app</strong> instead — it polls cleanly on Mac.</li>
   </ol>
 
-  <h2>FleetlyBots Poller is available</h2>
-  <p><strong>FleetlyBots Poller</strong> is available now. It's a Mac menu-bar app that makes automatic polling simpler, with no command line required.</p>
+  <h2><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> Poller</h2>
+  <p><strong><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> Poller</strong> is a Mac menu-bar app that makes automatic polling simpler, with no command line required. A download for new customers is not available yet. The Poller and Muse setup guide is not published yet.</p>
 
   <hr>
   <p class="questions">Questions? Email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
 
   <footer>
-    <p><a href="https://fleetlybots.com">Fleetly</a> · fleetlybots.com</p>
+    <p class="footer-brand"><a href="https://fleetlybots.com" aria-label="FleetlyBots home"><img class="only-light" src="../../assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228"><img class="only-dark" src="../../assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228"></a><span>· fleetlybots.com</span></p>
     <p class="footer-links">
       <a href="https://fleetlybots.com/privacy">Privacy</a>
       <a href="https://fleetlybots.com/terms">Terms</a>

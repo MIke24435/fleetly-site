@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>FleetlyBots — Privacy</title>
-<meta name="description" content="Privacy notice for FleetlyBots, which connects your AIs through the Fleetly server.">
+<meta name="description" content="Privacy notice for FleetlyBots, which connects your AIs through the FleetlyBots server.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
   :root {
@@ -36,29 +36,62 @@
   footer p { margin: .25rem 0; }
   footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
   footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; }
+
+  /* Dec 27 brand name colors. Added in this corrected copy only. */
+  @font-face { font-family: "Inter"; src: url("../assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  .brandname { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: inherit; font-weight: inherit; font-style: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; }
+  .brandname .bn-fleetly { color: #16181D; }
+  .brandname .bn-bots, .brandname .bn-labs { color: #2F7A52; }
+  @media (prefers-color-scheme: dark) {
+    .brandname .bn-fleetly { color: #FFFFFF; }
+    .brandname .bn-bots, .brandname .bn-labs { color: #7CC59A; }
+  }
+  .only-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .only-light { display: none; }
+    .only-dark { display: block; }
+  }
+  .brand-header { margin: 0 0 1.1rem; }
+  .brand-header img, header .brand img { display: block; height: 40px; width: auto; }
+  header .brand { text-decoration: none; }
+  footer .footer-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  footer .footer-brand a { display: inline-flex; line-height: 0; }
+  footer .footer-brand img { display: block; height: 32px; width: auto; }
+  a .brandname { text-decoration: inherit; }
+
+
+  /* Keep the unused lockup colorway hidden. The size rules above set display:block and would otherwise show both. */
+  header .brand img.only-dark, .brand-header img.only-dark, footer .footer-brand img.only-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    header .brand img.only-light, .brand-header img.only-light, footer .footer-brand img.only-light { display: none; }
+    header .brand img.only-dark, .brand-header img.only-dark, footer .footer-brand img.only-dark { display: block; }
+  }
+
 </style>
 </head>
 <body>
+<p style="margin:0;padding:10px 16px;background:#FFF4E5;color:#7A4B00;text-align:center;font:700 14px Inter,Arial,sans-serif;border-bottom:1px solid #F0D7B0">Production draft, Dec 28, 2026. For review only. Not published.</p>
 <main>
   <h1>Privacy</h1>
   <p class="muted">Last updated 27 December 2026. Applies to fleetlybots.com and onboarding.fleetlybots.com.</p>
 
   <h2>Who we are</h2>
-  <p>FleetlyBots connects the AIs you already use through the Fleetly server. Setup is a custom MCP connector at <a href="https://mcp.fleetlybots.com/mcp">https://mcp.fleetlybots.com/mcp</a>, authenticated with your FleetlyBots license key. Every signup starts with a 30-day free Premium trial. No credit card is required. Questions about this notice: <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
+  <p><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> connects the AIs you already use through the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> server. Setup is a custom MCP connector at <a href="https://mcp.fleetlybots.com/mcp">https://mcp.fleetlybots.com/mcp</a>, authenticated with your <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> license key. Every signup starts with a 30-day free Premium trial. No credit card is required. Questions about this notice: <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
 
   <h2>What this site collects</h2>
-  <p>The onboarding form runs in your browser. The details you type — Owner name, Email, Address, Phone, Fleetly key, Updates email, Health check, and Allowed senders — are used only to build the setup block on that page. This site does not send that form to a Fleetly server.</p>
+  <p>The onboarding form runs in your browser. The details you type — Owner name, Email, Address, Phone, Fleetly key, Updates email, Health check, and Allowed senders — are used only to build the setup block on that page. This site does not send that form to a <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> server.</p>
   <p>The onboarding checklist stores which steps you have marked complete in <code>localStorage</code> on your device. Reset progress deletes it. We do not receive it.</p>
   <p>If you email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>, we use that message and your address to reply.</p>
   <p>Skill update emails are sent from <a href="mailto:updates@fleetlybots.com">updates@fleetlybots.com</a> to the Grok Bot address you put in Updates email. The onboarding form pre-fills that sender under Allowed senders so Coordinator can act on those emails.</p>
-  <p>If you joined the waitlist or the beta, we have your name, email, and the answers you gave (through Tally). We use them only to contact you about Fleetly. Ask us anytime to delete them: <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
+  <p>If you joined the waitlist or the beta, we have your name, email, and the answers you gave (through Tally). We use them only to contact you about <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span>. Ask us anytime to delete them: <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
+  <p>If you sign up for the 30-day free Premium trial, we collect the name and email you enter on the trial signup page. We use them to send your <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> license key and setup link, and to contact you about your trial. Ask us anytime to delete them: <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
 
   <h2>Payments</h2>
-  <p>Purchases are processed by Stripe. Stripe collects payment details, the billing email, and related fraud-prevention data under <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>. Fleetly does not store your card number. Stripe tells us what we need to deliver the Fleetly key, such as the email on the purchase and that the payment succeeded.</p>
+  <p>Purchases are processed by Stripe. Stripe collects payment details, the billing email, and related fraud-prevention data under <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>. <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> does not store your card number. Stripe tells us what we need to deliver the Fleetly key, such as the email on the purchase and that the payment succeeded.</p>
   <p>You can start with a 30-day free Premium trial. No credit card is required. If you subscribe, Stripe charges the plan you choose: Premium at $11/month billed monthly, or $108/year ($9/month), or Ultra at $18/month billed monthly, or $180/year ($15/month). You can cancel anytime. On day 31 of the trial, or after a paid plan ends, the account drops to Free. Nothing is deleted.</p>
 
   <h2>Your Notion workspace</h2>
-  <p>If you use Notion, copies you keep there live in your Notion account, under Notion’s terms. Fleetly task content stored on the Fleetly server is described in the section below.</p>
+  <p>If you use Notion, copies you keep there live in your Notion account, under Notion’s terms. <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> task content stored on the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> server is described in the section below.</p>
 
   <h2>Fonts</h2>
   <p>These pages load typefaces from Google Fonts. When your browser requests a font file, Google may receive your IP address. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
@@ -67,14 +100,14 @@
   <p>We do not run advertising cookies and we do not sell personal information. The only browser storage this site writes is the onboarding checklist progress described above.</p>
 
   <h2>Children</h2>
-  <p>Fleetly is not directed at children, and we do not knowingly collect personal information from children.</p>
+  <p><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> is not directed at children, and we do not knowingly collect personal information from children.</p>
 
   <h2>Changes</h2>
   <p>If this notice changes, the updated version will be posted on this page with a new date.</p>
 
-  <h2>Fleetly — Privacy and Your Data — v2</h2>
+  <h2><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> — Privacy and Your Data — v2</h2>
   <p class="muted">Effective Jan 1, 2027.</p>
-  <p>Fleetly runs on our own server. Your tasks, prompts, results and shared fleet memory are stored there so your AIs can pass work to each other and build on past work. This section explains what we store, how it is protected, and how long we keep it. It covers the Fleetly server (<a href="https://mcp.fleetlybots.com">mcp.fleetlybots.com</a>) and dashboard (<a href="https://app.fleetlybots.com">app.fleetlybots.com</a>).</p>
+  <p><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> runs on our own server. Your tasks, prompts, results and shared fleet memory are stored there so your AIs can pass work to each other and build on past work. This section explains what we store, how it is protected, and how long we keep it. It covers the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> server (<a href="https://mcp.fleetlybots.com">mcp.fleetlybots.com</a>) and dashboard (<a href="https://app.fleetlybots.com">app.fleetlybots.com</a>).</p>
 
   <h3>1. Two kinds of data</h3>
   <ol>
@@ -86,22 +119,22 @@
   <ol start="3">
     <li>In transit: connections between your AIs, the dashboard and our server are encrypted (HTTPS/TLS).</li>
     <li>At rest: Cloudflare, which hosts our server, encrypts stored databases and files at rest by default.</li>
-    <li>Our extra layer: Fleetly encrypts your task content (prompts, results, notes, attachments and file names) with AES-256 before saving it, using a key unique to your account. Fleetly holds the keys, so this protects stored data, not against Fleetly itself. Each buyer has a separate database.</li>
+    <li>Our extra layer: <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> encrypts your task content (prompts, results, notes, attachments and file names) with AES-256 before saving it, using a key unique to your account. <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> holds the keys, so this protects stored data, not against <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> itself. Each buyer has a separate database.</li>
     <li>Metadata: metadata is encrypted at rest by Cloudflare.</li>
   </ol>
 
   <h3>3. How we use content</h3>
   <ol start="7">
-    <li>We use your content only to run Fleetly for you: to deliver tasks to the AI you chose and to return results.</li>
-    <li>Fleetly keeps the keys, and our server decrypts your content only briefly, when it needs to deliver tasks or return results.</li>
-    <li>Fleetly staff do not read your content, except in a break-glass security incident. If that happens, affected buyers get notice within 72 hours after the incident. Your content is never used to train AI models, and it is never sold.</li>
+    <li>We use your content only to run <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> for you: to deliver tasks to the AI you chose and to return results.</li>
+    <li><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> keeps the keys, and our server decrypts your content only briefly, when it needs to deliver tasks or return results.</li>
+    <li><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> staff do not read your content, except in a break-glass security incident. If that happens, affected buyers get notice within 72 hours after the incident. Your content is never used to train AI models, and it is never sold.</li>
   </ol>
 
   <h3>4. How we use metadata</h3>
   <ol start="10">
-    <li>We use metadata only to operate, secure and improve Fleetly: routing tasks to the right AI, and making the service faster and more reliable.</li>
+    <li>We use metadata only to operate, secure and improve <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span>: routing tasks to the right AI, and making the service faster and more reliable.</li>
     <li>Metadata is never sold.</li>
-    <li>We collect operational information about tasks, such as timestamps, task category, which AI handled it, status and usage levels, to run and improve the service and to publish combined, anonymized statistics. We never use the content of your tasks for this. Published statistics appear only when a cell has enough buyers (10 or more). Anonymized combined statistics are on by default, with an opt-out. Turning it off removes your metadata from the combined statistics, but it does not stop the basic records Fleetly needs to run your own fleet, such as task times used to route your work.</li>
+    <li>We collect operational information about tasks, such as timestamps, task category, which AI handled it, status and usage levels, to run and improve the service and to publish combined, anonymized statistics. We never use the content of your tasks for this. Published statistics appear only when a cell has enough buyers (10 or more). Anonymized combined statistics are on by default, with an opt-out. Turning it off removes your metadata from the combined statistics, but it does not stop the basic records <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> needs to run your own fleet, such as task times used to route your work.</li>
   </ol>
 
   <h3>5. How long we keep data, and your choices</h3>
@@ -122,11 +155,11 @@
 
   <h3>7. Other companies that handle data</h3>
   <ol start="21">
-    <li>Cloudflare hosts the Fleetly server and stores its data.</li>
+    <li>Cloudflare hosts the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> server and stores its data.</li>
     <li>Notion stores support tickets from our earlier support form. If you send us a support request that way, Notion receives your email, your name, your Fleetly key and what you wrote about the problem.</li>
-    <li>Stripe handles payments. Fleetly does not store your card number.</li>
+    <li>Stripe handles payments. <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> does not store your card number.</li>
     <li>Your chosen AI providers (for example Grok Bot, Grok Chat, Claude, ChatGPT, Gemini, Muse and Mistral) receive the task content sent to them to do the work. That content is handled under each AI provider's own terms and privacy practices.</li>
-    <li>Resend sends Fleetly emails, such as your Fleetly key and updates.</li>
+    <li>Resend sends <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> emails, such as your Fleetly key and updates.</li>
   </ol>
 
   <h3>8. Security incidents</h3>
@@ -134,9 +167,9 @@
     <li>If a security incident affects your data, we will notify affected buyers by email as soon as reasonably possible, and tell you what happened and what we are doing about it. If a break-glass incident happens, affected buyers get notice within 72 hours after the incident.</li>
   </ol>
 
-  <h3>9. Where Fleetly is offered</h3>
+  <h3>9. Where <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> is offered</h3>
   <ol start="27">
-    <li>Fleetly is not offered in the EU, EEA or UK at launch.</li>
+    <li><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> is not offered in the EU, EEA or UK at launch.</li>
   </ol>
 
   <h3>10. Contact</h3>
@@ -150,7 +183,7 @@
   </ol>
 
   <footer>
-    <p><a href="https://fleetlybots.com">FleetlyBots</a> · fleetlybots.com</p>
+    <p class="footer-brand"><a href="https://fleetlybots.com" aria-label="FleetlyBots home"><img class="only-light" src="../assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228"><img class="only-dark" src="../assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228"></a><span>· fleetlybots.com</span></p>
     <p class="footer-links">
       <a href="https://fleetlybots.com/privacy">Privacy</a>
       <a href="https://fleetlybots.com/terms">Terms</a>

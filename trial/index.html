@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FleetlyBots — Start 30 days of Premium free</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .draft-bar{background:#FFF4E5;color:#7A4B00;text-align:center;font-size:14px;font-weight:700;padding:10px 16px;border-bottom:1px solid #F0D7B0}
+    .signup{padding:72px 0 88px}
+    .signup-card{max-width:640px;margin:40px auto 0;padding:32px;text-align:left}
+    label{display:block;font-size:15px;font-weight:700;margin:18px 0 8px}
+    input{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1px solid var(--hair);border-radius:12px;background:var(--bg);color:var(--ink)}
+    .signup-card .btn{width:100%;margin-top:24px;cursor:pointer;white-space:normal;line-height:1.25;text-align:center;padding:16px 18px}
+    .confirm{display:none;margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--wash);color:var(--ink)}
+    .confirm.show{display:block}
+  </style>
+</head>
+<body>
+  <p class="draft-bar">Production draft, Dec 28, 2026. For review only. Not published. The form does not submit anywhere yet.</p>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="nav-logo" href="/" aria-label="FleetlyBots home">
+        <img class="only-light" src="../assets/fleetlybots-lockup-light.svg" alt="FleetlyBots">
+        <img class="only-dark" src="../assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots">
+      </a>
+    </div>
+  </header>
+  <main class="signup wrap center">
+    <p class="eyebrow"><span class="sq"></span>30-day free Premium trial</p>
+    <h1>Start 30 days of <em>Premium free.</em></h1>
+    <p class="lede">No card required. Enter your email now. We'll email your license key on Friday, January 1. Your 30 days start when that key is sent. After the trial, the account moves to the Free plan.</p>
+  <!--
+    Production draft. This form does not submit to a server.
+    No live signup endpoint is wired here, and none should be invented.
+    Submit only shows the on-page confirmation. Signups are not collected.
+  -->
+    <form class="card signup-card" id="trial-form">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button class="btn" type="submit">Start 30 days of Premium free, no card.</button>
+      <p class="fine">We'll only use this to send your license key and setup link. No card required.</p>
+      <p class="confirm" id="confirm">You're signed up. We'll email your license key on Friday, January 1. Your 30 days of free Premium start when that key is sent.</p>
+    </form>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <a class="foot-logo" href="/" aria-label="FleetlyBots home">
+        <img class="only-light" src="../assets/fleetlybots-lockup-light.svg" alt="FleetlyBots">
+        <img class="only-dark" src="../assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots">
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="https://fleetlylabs.com/">FleetlyLabs</a>
+        <a href="https://fleetlybots.com/privacy">Privacy</a>
+        <a href="https://fleetlybots.com/terms">Terms</a>
+        <a href="https://x.com/FleetlyBots">X @FleetlyBots</a>
+        <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("trial-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      // Form cannot submit: no server endpoint is configured for this draft.
+      document.getElementById("confirm").classList.add("show");
+    });
+  </script>
+</body>
+</html>
