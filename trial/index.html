@@ -34,19 +34,19 @@
     <h1>Start 30 days of <em>Premium free.</em></h1>
     <p class="lede">No card required. Enter your email now. We'll email your license key on Friday, January 1. Your 30 days start when that key is sent. After the trial, the account moves to the Free plan.</p>
   <!--
-    Production draft. The form is wired to POST name and email as JSON to /api/signup,
-    but the network submit stays disabled.
+    Production draft. The intended destination is
+    https://api.fleetlybots.com/api/signup, the endpoint prepared by unmerged
+    https://github.com/MIke24435/fleetly-api/pull/35. The relative path
+    /api/signup on fleetlybots.com returns 404 and is not the signup API.
 
-    Keep TRIAL_SIGNUP_SUBMIT_ENABLED false until the hold change in
-    https://github.com/MIke24435/fleetly-api/pull/35 is deployed and the
-    coordinated publish happens. Production signup still emails the license
-    key immediately and starts the 30-day clock. A Cloudflare preview of this
-    branch could be reachable, so this page must not call
-    https://api.fleetlybots.com/api/signup or
-    https://mcp.fleetlybots.com/api/signup.
+    Keep TRIAL_SIGNUP_SUBMIT_ENABLED false until that hold change is deployed
+    and the coordinated publish happens. Production signup still emails the
+    license key immediately and starts the 30-day clock. A Cloudflare preview
+    of this branch could be reachable.
 
-    While the flag is off, submit only shows the approved on-page confirmation.
-    Signups are not collected.
+    While the flag is off, no request may leave the browser, including no
+    request to api.fleetlybots.com or mcp.fleetlybots.com. Submit only shows
+    the approved on-page confirmation. Signups are not collected.
   -->
     <form class="card signup-card" id="trial-form" method="post" accept-charset="utf-8" onsubmit="return false;">
       <label for="name">Name</label>
@@ -78,7 +78,7 @@
     // Disabled by default. Do not turn this on until the hold change is
     // deployed and the coordinated publish happens.
     var TRIAL_SIGNUP_SUBMIT_ENABLED = false;
-    var TRIAL_SIGNUP_PATH = "/api/signup";
+    var TRIAL_SIGNUP_URL = "https://api.fleetlybots.com/api/signup";
 
     function showConfirm() {
       var confirm = document.getElementById("confirm");
@@ -97,7 +97,7 @@
     }
 
     function postSignup(name, email) {
-      return fetch(TRIAL_SIGNUP_PATH, {
+      return fetch(TRIAL_SIGNUP_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -118,7 +118,8 @@
       var email = document.getElementById("email").value.trim();
 
       // Network submit stays off. No request leaves the browser while this
-      // flag is false, including no call to the production signup hosts.
+      // flag is false, including no call to api.fleetlybots.com or
+      // mcp.fleetlybots.com.
       if (!TRIAL_SIGNUP_SUBMIT_ENABLED) {
         showConfirm();
         return;
