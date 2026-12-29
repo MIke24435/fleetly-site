@@ -7,20 +7,20 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../assets/site.css">
   <style>
-    .draft-bar{background:#FFF4E5;color:#7A4B00;text-align:center;font-size:14px;font-weight:700;padding:10px 16px;border-bottom:1px solid #F0D7B0}
     .signup{padding:72px 0 88px}
     .signup-card{max-width:640px;margin:40px auto 0;padding:32px;text-align:left}
     label{display:block;font-size:15px;font-weight:700;margin:18px 0 8px}
     input{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1px solid var(--hair);border-radius:12px;background:var(--bg);color:var(--ink)}
     .signup-card .btn{width:100%;margin-top:24px;cursor:pointer;white-space:normal;line-height:1.25;text-align:center;padding:16px 18px}
+    .signup-card .btn:disabled{cursor:not-allowed;opacity:.65}
     .confirm{display:none;margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--wash);color:var(--ink)}
     .confirm.show{display:block}
+    .signup-soon{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--wash);color:var(--ink)}
     .signup-error{display:none;margin-top:22px;padding:16px 18px;border-radius:14px;background:#FDECEC;color:#7A1F1F}
     .signup-error.show{display:block}
   </style>
 </head>
 <body>
-  <p class="draft-bar">Production draft, Dec 28, 2026. For review only. Not published. The form does not submit anywhere yet.</p>
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="nav-logo" href="/" aria-label="FleetlyBots home">
@@ -32,30 +32,30 @@
   <main class="signup wrap center">
     <p class="eyebrow"><span class="sq"></span>30-day free Premium trial</p>
     <h1>Start 30 days of <em>Premium free.</em></h1>
-    <p class="lede">No card required. Enter your email now. We'll email your license key on Friday, January 1. Your 30 days start when that key is sent. After the trial, the account moves to the Free plan.</p>
+    <p class="lede">No card required. Enter your email now. We'll email your license key when hands-free polling is ready, and no earlier than Friday, January 1. Your 30 days start when that key is sent. After the trial, the account moves to the Free plan.</p>
   <!--
-    Production draft. The intended destination is
-    https://api.fleetlybots.com/api/signup, the endpoint prepared by unmerged
-    https://github.com/MIke24435/fleetly-api/pull/35. The relative path
-    /api/signup on fleetlybots.com returns 404 and is not the signup API.
+    The intended destination is https://api.fleetlybots.com/api/signup.
+    The relative path /api/signup on fleetlybots.com returns 404.
 
-    Keep TRIAL_SIGNUP_SUBMIT_ENABLED false until that hold change is deployed
-    and the coordinated publish happens. Production signup still emails the
-    license key immediately and starts the 30-day clock. A Cloudflare preview
-    of this branch could be reachable.
+    Keep TRIAL_SIGNUP_SUBMIT_ENABLED false until fleetly-api PR 36 is live
+    in production. CORS preflight on /api/signup currently returns 500 in
+    prod. Production signup still emails the license key immediately and
+    starts the 30-day clock.
 
-    While the flag is off, no request may leave the browser, including no
-    request to api.fleetlybots.com or mcp.fleetlybots.com. Submit only shows
-    the approved on-page confirmation. Signups are not collected.
+    While the flag is off, the submit button stays disabled, the page shows
+    "Signups open soon", and no request may leave the browser, including no
+    request to api.fleetlybots.com or mcp.fleetlybots.com. Nothing is stored
+    or sent.
   -->
     <form class="card signup-card" id="trial-form" method="post" accept-charset="utf-8" onsubmit="return false;">
       <label for="name">Name</label>
       <input id="name" name="name" type="text" autocomplete="name" maxlength="200">
       <label for="email">Email</label>
       <input id="email" name="email" type="email" autocomplete="email" required>
-      <button class="btn" type="submit">Start 30 days of Premium free, no card.</button>
-      <p class="fine">We'll only use this to send your license key and setup link. No card required.</p>
-      <p class="confirm" id="confirm">You're signed up. We'll email your license key on Friday, January 1. Your 30 days of free Premium start when that key is sent.</p>
+      <button class="btn" id="trial-submit" type="submit" disabled>Start 30 days of Premium free, no card.</button>
+      <p class="fine">We use your email to send your key and FleetlyBots updates about your trial. <a href="/privacy/">Privacy</a>. No card required.</p>
+      <p class="signup-soon" id="signup-soon">Signups open soon.</p>
+      <p class="confirm" id="confirm">We'll email your license key when hands-free polling is ready, and no earlier than Friday, January 1. Your 30 days start when that key is sent.</p>
       <p class="signup-error" id="signup-error" hidden>Signup could not be completed. Please try again.</p>
     </form>
   </main>
@@ -67,7 +67,7 @@
       </a>
       <nav class="foot-links" aria-label="Footer">
         <a href="https://fleetlylabs.com/">FleetlyLabs</a>
-        <a href="https://fleetlybots.com/privacy">Privacy</a>
+        <a href="/privacy/">Privacy</a>
         <a href="https://fleetlybots.com/terms">Terms</a>
         <a href="https://x.com/FleetlyBots">X @FleetlyBots</a>
         <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>
@@ -75,16 +75,18 @@
     </div>
   </footer>
   <script>
-    // Disabled by default. Do not turn this on until the hold change is
-    // deployed and the coordinated publish happens.
+    // Disabled by default. Flip TRIAL_SIGNUP_SUBMIT_ENABLED only after
+    // fleetly-api PR 36 is live in production.
     var TRIAL_SIGNUP_SUBMIT_ENABLED = false;
     var TRIAL_SIGNUP_URL = "https://api.fleetlybots.com/api/signup";
 
     function showConfirm() {
       var confirm = document.getElementById("confirm");
       var error = document.getElementById("signup-error");
+      var soon = document.getElementById("signup-soon");
       error.classList.remove("show");
       error.hidden = true;
+      soon.hidden = true;
       confirm.classList.add("show");
     }
 
@@ -111,20 +113,24 @@
       });
     }
 
+    if (TRIAL_SIGNUP_SUBMIT_ENABLED) {
+      document.getElementById("trial-submit").disabled = false;
+      document.getElementById("signup-soon").hidden = true;
+    }
+
     document.getElementById("trial-form").addEventListener("submit", function (event) {
       event.preventDefault();
       event.stopPropagation();
-      var name = document.getElementById("name").value.trim();
-      var email = document.getElementById("email").value.trim();
 
       // Network submit stays off. No request leaves the browser while this
       // flag is false, including no call to api.fleetlybots.com or
-      // mcp.fleetlybots.com.
+      // mcp.fleetlybots.com. Nothing is stored or sent.
       if (!TRIAL_SIGNUP_SUBMIT_ENABLED) {
-        showConfirm();
         return;
       }
 
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
       postSignup(name, email).then(function (result) {
         if (result.ok) {
           showConfirm();
