@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FleetlyBots — Start 30 days of Premium free</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .signup{padding:72px 0 88px}
+    .signup-card{max-width:640px;margin:40px auto 0;padding:32px;text-align:left}
+    label{display:block;font-size:15px;font-weight:700;margin:18px 0 8px}
+    input{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1px solid var(--hair);border-radius:12px;background:var(--bg);color:var(--ink)}
+    .signup-card .btn{width:100%;margin-top:24px;cursor:pointer;white-space:normal;line-height:1.25;text-align:center;padding:16px 18px}
+    .signup-card .btn:disabled{cursor:not-allowed;opacity:.65}
+    .confirm{display:none;margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--wash);color:var(--ink)}
+    .confirm.show{display:block}
+    .signup-soon{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--wash);color:var(--ink)}
+    .signup-error{display:none;margin-top:22px;padding:16px 18px;border-radius:14px;background:#FDECEC;color:#7A1F1F}
+    .signup-error.show{display:block}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="nav-logo" href="/" aria-label="FleetlyBots home">
+        <img class="only-light" src="../assets/fleetlybots-lockup-light.svg" alt="FleetlyBots">
+        <img class="only-dark" src="../assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots">
+      </a>
+    </div>
+  </header>
+  <main class="signup wrap center">
+    <p class="eyebrow"><span class="sq"></span>30-day free Premium trial</p>
+    <h1>Start 30 days of <em>Premium free.</em></h1>
+    <p class="lede">No card required. Enter your email now. We'll email your license key when hands-free polling is ready, and no earlier than Friday, January 1. Your 30 days start when that key is sent. After the trial, the account moves to the Free plan.</p>
+  <!--
+    The intended destination is https://api.fleetlybots.com/api/signup.
+    The relative path /api/signup on fleetlybots.com returns 404.
+
+    Keep TRIAL_SIGNUP_SUBMIT_ENABLED false until fleetly-api PR 36 is live
+    in production. CORS preflight on /api/signup currently returns 500 in
+    prod. Production signup still emails the license key immediately and
+    starts the 30-day clock.
+
+    While the flag is off, the submit button stays disabled, the page shows
+    "Signups open soon", and no request may leave the browser, including no
+    request to api.fleetlybots.com or mcp.fleetlybots.com. Nothing is stored
+    or sent.
+  -->
+    <form class="card signup-card" id="trial-form" method="post" accept-charset="utf-8" onsubmit="return false;">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="200">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button class="btn" id="trial-submit" type="submit" disabled>Start 30 days of Premium free, no card.</button>
+      <p class="fine">We use your email to send your key and FleetlyBots updates about your trial. <a href="/privacy/">Privacy</a>. No card required.</p>
+      <p class="signup-soon" id="signup-soon">Signups open soon.</p>
+      <p class="confirm" id="confirm">We'll email your license key when hands-free polling is ready, and no earlier than Friday, January 1. Your 30 days start when that key is sent.</p>
+      <p class="signup-error" id="signup-error" hidden>Signup could not be completed. Please try again.</p>
+    </form>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <a class="foot-logo" href="/" aria-label="FleetlyBots home">
+        <img class="only-light" src="../assets/fleetlybots-lockup-light.svg" alt="FleetlyBots">
+        <img class="only-dark" src="../assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots">
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="https://fleetlylabs.com/">FleetlyLabs</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://fleetlybots.com/terms">Terms</a>
+        <a href="https://x.com/FleetlyBots">X @FleetlyBots</a>
+        <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    // Disabled by default. Flip TRIAL_SIGNUP_SUBMIT_ENABLED only after
+    // fleetly-api PR 36 is live in production.
+    var TRIAL_SIGNUP_SUBMIT_ENABLED = false;
+    var TRIAL_SIGNUP_URL = "https://api.fleetlybots.com/api/signup";
+
+    function showConfirm() {
+      var confirm = document.getElementById("confirm");
+      var error = document.getElementById("signup-error");
+      var soon = document.getElementById("signup-soon");
+      error.classList.remove("show");
+      error.hidden = true;
+      soon.hidden = true;
+      confirm.classList.add("show");
+    }
+
+    function showError() {
+      var confirm = document.getElementById("confirm");
+      var error = document.getElementById("signup-error");
+      confirm.classList.remove("show");
+      error.hidden = false;
+      error.classList.add("show");
+    }
+
+    function postSignup(name, email) {
+      return fetch(TRIAL_SIGNUP_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({ name: name, email: email })
+      }).then(function (response) {
+        return response.json().then(function (payload) {
+          return { ok: response.ok && payload && payload.ok === true, payload: payload };
+        });
+      });
+    }
+
+    if (TRIAL_SIGNUP_SUBMIT_ENABLED) {
+      document.getElementById("trial-submit").disabled = false;
+      document.getElementById("signup-soon").hidden = true;
+    }
+
+    document.getElementById("trial-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      // Network submit stays off. No request leaves the browser while this
+      // flag is false, including no call to api.fleetlybots.com or
+      // mcp.fleetlybots.com. Nothing is stored or sent.
+      if (!TRIAL_SIGNUP_SUBMIT_ENABLED) {
+        return;
+      }
+
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      postSignup(name, email).then(function (result) {
+        if (result.ok) {
+          showConfirm();
+          return;
+        }
+        showError();
+      }).catch(function () {
+        showError();
+      });
+    });
+  </script>
+</body>
+</html>
