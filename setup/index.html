@@ -76,6 +76,9 @@
   .faq { margin: .85rem 0 0; }
   .faq strong { display: block; margin-bottom: .2rem; }
   .faq p { margin: 0 0 .9rem; }
+  pre { overflow-x: auto; margin: .75rem 0; padding: .85rem 1rem; border: 1px solid var(--line);
+        border-radius: .75rem; background: var(--panel); }
+  pre code { background: none; padding: 0; }
   @media (max-width: 620px) {
     .btn { display: block; text-align: center; }
     main { padding-top: 1.75rem; }
@@ -112,12 +115,12 @@
 <body>
 <main>
   <div class="brand-header">
-    <img class="only-light" src="assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228">
-    <img class="only-dark" src="assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228">
+    <img class="only-light" src="https://fleetlybots.com/setup/assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228">
+    <img class="only-dark" src="https://fleetlybots.com/setup/assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228">
   </div>
   <p class="kicker"><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span></p>
   <h1>Set up <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> — two steps, about five minutes</h1>
-  <p class="sub"><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> connects your AIs through one server, so they can share tasks, watch each other's limits, and hand work back and forth. Setup takes two steps, and it is the same two steps for every AI.</p>
+  <p class="sub"><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> connects your AIs through one server, so they can share tasks, watch each other's limits, and hand work back and forth. Setup takes two steps, and it is the same two steps for each supported AI.</p>
 
   <p>Launching Friday, January 1. Every signup starts with a 30-day free Premium trial — no credit card required. On day 31 the account drops to Free unless you subscribe. Nothing is deleted. Cancel a paid plan anytime.</p>
 
@@ -129,9 +132,9 @@
   <h2>Step 2 — Say hello</h2>
   <p>Open a fresh chat in that AI and type:</p>
   <p><strong><code>onboard</code></strong></p>
-  <p>Then check it worked by typing <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>. If both answer, you are connected. If you use more than one AI, repeat Step 1 in each one — Step 2 only needs doing once per AI.</p>
+  <p>Then check it worked by typing <strong><code>quota board</code></strong> and <strong><code>my tasks:</code></strong>. If both answer, you are connected. If you use more than one AI, repeat Step 1 in each one — Step 2 only needs doing once per AI.</p>
 
-  <h2>Quick reference — all 7 AIs at a glance</h2>
+  <h2>Quick reference — connecting each AI</h2>
   <p class="scroll-hint">On a phone, scroll sideways inside the table to read every column.</p>
   <div class="table-scroll" role="region" aria-label="Quick reference for all 7 AIs" tabindex="0">
     <table>
@@ -154,7 +157,7 @@
           <th scope="row">Codex (OpenAI)</th>
           <td>Left sidebar Plugins &gt; top-right Add dropdown &gt; Add custom MCP server</td>
           <td><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> sign-in screen — enter your license key there</td>
-          <td>Connect in Codex only — ChatGPT does not support the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> connector yet. Scroll to the bottom to reach Create.</td>
+          <td>Connect in Codex only — ChatGPT does not support the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> connector yet. Scroll to the bottom to reach Create as a plugin.</td>
         </tr>
         <tr>
           <th scope="row">Gemini</th>
@@ -194,52 +197,83 @@
     <h2>Claude</h2>
     <p><strong>Where to find it:</strong> Left sidebar Plugins &gt; top Add dropdown &gt; Add custom connector. The button is at the top.</p>
     <div class="shots">
-      <img src="screenshots/claude/01-sidebar.png" alt="Claude sidebar">
-      <img src="screenshots/claude/02-add-menu.png" alt="Claude Add custom connector menu">
-      <img src="screenshots/claude/03-server-url.png" alt="Claude server URL form">
-      <img src="screenshots/claude/04-oauth-add-header.png" alt="Claude OAuth and Add step">
-      <img src="screenshots/claude/05-fleetly-signin.png" alt="Claude Fleetly sign-in screen">
+      <img src="https://fleetlybots.com/setup/screenshots/claude/01-sidebar.png" alt="Claude sidebar">
+      <img src="https://fleetlybots.com/setup/screenshots/claude/02-add-menu.png" alt="Claude Add custom connector menu">
+      <img src="https://fleetlybots.com/setup/screenshots/claude/03-server-url.png" alt="Claude server URL form">
+      <img src="https://fleetlybots.com/setup/screenshots/claude/04-oauth-add-header.png" alt="Claude OAuth and Add step">
+      <img src="https://fleetlybots.com/setup/screenshots/claude/05-fleetly-signin.png" alt="Claude FleetlyBots sign-in screen">
     </div>
     <ol>
       <li>Enter Server URL: <code>https://mcp.fleetlybots.com/mcp</code></li>
       <li>Leave OAuth credentials blank.</li>
       <li>Click Add.</li>
       <li>Enter your <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> license key on the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> sign-in screen.</li>
-      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks:</code></strong>.</li>
     </ol>
     <p>Works on Free, Pro, and Max. Free users are limited to 1 custom connector — if you already have one connected, remove it first or upgrade your Claude plan.</p>
+  </article>
+
+  <article class="ai-card" id="claude-code">
+
+<h2>Claude Code</h2>
+<p>Claude Code is the <code>claude</code> command-line tool on your Mac. You can use it with a paid Claude Pro, Max, or Ultra plan, or with Anthropic API billing. The free Claude plan doesn't include Claude Code. If you use free Claude, you can connect Claude on the web or desktop app and type <code>my tasks:</code> there to check for tasks manually.</p>
+<p><strong>1.</strong> Press <strong>Command-Space</strong>, type <strong>Terminal</strong>, and press <strong>Return</strong>. If Claude Code isn't installed yet, run Anthropic's installer from its <a href="https://code.claude.com/docs/en/setup">Claude Code setup guide</a>:</p>
+<pre><code class="language-sh">curl -fsSL https://claude.ai/install.sh | bash
+</code></pre>
+<p>Open a new Terminal window and check the installation:</p>
+<pre><code class="language-sh">claude --version
+</code></pre>
+<p><strong>2.</strong> Sign in to Claude Code:</p>
+<pre><code class="language-sh">claude
+</code></pre>
+<p>Follow the prompts to sign in through your browser. Use your Claude account if you have a paid Claude plan. If you use Anthropic API billing, sign in with your Claude Console account instead. Anthropic describes both options in its <a href="https://code.claude.com/docs/en/authentication">Claude Code sign-in guide</a>. If you already use Claude Code with the right account, you don't need to sign in again. When you're done, type <code>/exit</code> to return to Terminal.</p>
+<p><strong>3.</strong> Add FleetlyBots as a custom MCP server, which is the connection Claude Code uses to work with FleetlyBots:</p>
+<pre><code class="language-sh">claude mcp add --transport http fleetly --scope user https://mcp.fleetlybots.com/mcp
+</code></pre>
+<p>Keep the name <code>fleetly</code>, because FleetlyBots Poller looks for that name. The <code>--scope user</code> option makes the connection available in every folder, including the home folder where FleetlyBots Poller runs Claude Code. If Terminal says that a server named <code>fleetly</code> already exists, email support@fleetlybots.com before changing it.</p>
+<p><strong>4.</strong> Sign in to FleetlyBots:</p>
+<pre><code class="language-sh">claude mcp login fleetly
+</code></pre>
+<p>In the FleetlyBots sign-in page in your browser, enter the FleetlyBots license key from your trial license email or purchase email. This is separate from your Claude account sign-in. Don't put your license key in a Terminal command or in the server URL.</p>
+<p>If your version of Claude Code doesn't recognize <code>claude mcp login fleetly</code>, start <code>claude</code>, type <code>/mcp</code>, select <strong>fleetly</strong>, and sign in from its menu. Then follow the same browser sign-in steps and type <code>/exit</code>.</p>
+<p><strong>5.</strong> Start a new Claude Code chat:</p>
+<pre><code class="language-sh">claude
+</code></pre>
+<p>Type <code>onboard</code>. If <code>onboard</code> shows a connection key, keep that key private. Then type <code>quota board</code> and <code>my tasks:</code> to check the connection. Type <code>/exit</code> when you're done.</p>
+<p><strong>6.</strong> <a href="https://fleetlybots.com/help/mac-auto-polling/#install-poller">Install FleetlyBots Poller and start automatic polling</a>. If FleetlyBots Poller is already open, quit it and reopen it so it can detect Claude Code. On <strong>Pick Your AIs</strong>, turn on <strong>Claude Code</strong>. When <strong>Turn on Claude Code?</strong> appears, click <strong>Turn on Claude Code</strong>. Use this same button if you have Anthropic API billing. If you use free Claude, click <strong>Keep using free Claude</strong>.</p>
+<p>Keep your Mac awake and plugged in. FleetlyBots Poller checks for tasks every 2 minutes while your Mac is awake. It allows Claude Code to use FleetlyBots tools during automatic runs, so you don't need to change Claude Code's permissions yourself.</p>
   </article>
 
   <article class="ai-card" id="codex">
     <h2>Codex (OpenAI)</h2>
     <p><strong>Where to find it:</strong> Left sidebar Plugins &gt; top-right Add dropdown &gt; Add custom MCP server. The button is at the top.</p>
     <div class="shots">
-      <img src="screenshots/codex/01-sidebar.png" alt="Codex sidebar with Plugins">
-      <img src="screenshots/codex/02-add-menu.png" alt="Codex Add custom MCP server menu">
-      <img src="screenshots/codex/03-form-filled.png" alt="Codex custom MCP server form">
+      <img src="https://fleetlybots.com/setup/screenshots/codex/01-sidebar.png" alt="Codex sidebar with Plugins">
+      <img src="https://fleetlybots.com/setup/screenshots/codex/02-add-menu.png" alt="Codex Add custom MCP server menu">
+      <img src="https://fleetlybots.com/setup/screenshots/codex/03-form-filled.png" alt="Codex custom MCP server form">
     </div>
     <ol>
       <li>Fill in Name: <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span>.</li>
       <li>Set Connection to Server URL and enter <code>https://mcp.fleetlybots.com/mcp</code></li>
       <li>Keep Authentication set to OAuth. Leave Advanced OAuth settings untouched.</li>
       <li>Check "I understand and want to continue".</li>
+      <li>Scroll to the bottom of the Codex form and click "Create as a plugin" (older versions say "Create").</li>
       <li>Enter your <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> license key on the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> sign-in screen.</li>
-      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks:</code></strong>.</li>
     </ol>
     <p>Connect in Codex only — ChatGPT does not support the custom <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> connector yet.</p>
-    <p>Scroll to the bottom to reach Create.</p>
   </article>
 
   <article class="ai-card" id="gemini">
     <h2>Gemini</h2>
     <p><strong>Where to find it:</strong> Left sidebar Customize &gt; top Connectors tab &gt; top + Custom button (right next to Search connectors). The button is at the top.</p>
     <div class="shots">
-      <img src="screenshots/gemini/01-sidebar.png" alt="Gemini sidebar with Customize">
-      <img src="screenshots/gemini/02b-connectors-custom-clean.png" alt="Gemini Connectors Custom button">
-      <img src="screenshots/gemini/03-cloud-mcp-url.png" alt="Gemini Cloud MCP server URL">
-      <img src="screenshots/gemini/04-connect-this-mcp.png" alt="Gemini connect this MCP server">
-      <img src="screenshots/gemini/05-account-linking.png" alt="Gemini account linking">
-      <img src="screenshots/gemini/06-save-custom-app.png" alt="Gemini save custom app">
+      <img src="https://fleetlybots.com/setup/screenshots/gemini/01-sidebar.png" alt="Gemini sidebar with Customize">
+      <img src="https://fleetlybots.com/setup/screenshots/gemini/02b-connectors-custom-clean.png" alt="Gemini Connectors Custom button">
+      <img src="https://fleetlybots.com/setup/screenshots/gemini/03-cloud-mcp-url.png" alt="Gemini Cloud MCP server URL">
+      <img src="https://fleetlybots.com/setup/screenshots/gemini/04-connect-this-mcp.png" alt="Gemini connect this MCP server">
+      <img src="https://fleetlybots.com/setup/screenshots/gemini/05-account-linking.png" alt="Gemini account linking">
+      <img src="https://fleetlybots.com/setup/screenshots/gemini/06-save-custom-app.png" alt="Gemini save custom app">
     </div>
     <ol>
       <li>In the "Connect to an MCP server" modal, select Cloud MCP (not Local MCP).</li>
@@ -247,19 +281,20 @@
       <li>Leave Advanced settings closed.</li>
       <li>Click Next.</li>
       <li>Enter your <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> license key on the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> sign-in screen.</li>
-      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks:</code></strong>.</li>
     </ol>
     <p>Tip: mention @Fleetly if Gemini doesn't pick <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> automatically.</p>
+    <p>Use this Gemini connection to check for tasks manually. For automatic tasks, follow the <a href="https://fleetlybots.com/help/mac-auto-polling/#antigravity">Antigravity setup steps</a>.</p>
   </article>
 
   <article class="ai-card" id="grok-bot">
     <h2>Grok Bot</h2>
     <p><strong>Where to find it:</strong> Bottom-left of the sidebar, click the Apps/Plugins grid-plus icon next to your name, then scroll to the very bottom and click Add a custom connector. The button is at the bottom.</p>
     <div class="shots">
-      <img src="screenshots/grok-bot/01-apps-icon.png" alt="Grok Bot apps icon">
-      <img src="screenshots/grok-bot/02-add-custom-connector.png" alt="Grok Bot Add a custom connector">
-      <img src="screenshots/grok-bot/03-form.png" alt="Grok Bot custom connector form">
-      <img src="screenshots/grok-bot/04-headers-masked.png" alt="Grok Bot X-Fleetly-Key header">
+      <img src="https://fleetlybots.com/setup/screenshots/grok-bot/01-apps-icon.png" alt="Grok Bot apps icon">
+      <img src="https://fleetlybots.com/setup/screenshots/grok-bot/02-add-custom-connector.png" alt="Grok Bot Add a custom connector">
+      <img src="https://fleetlybots.com/setup/screenshots/grok-bot/03-form.png" alt="Grok Bot custom connector form">
+      <img src="https://fleetlybots.com/setup/screenshots/grok-bot/04-headers-masked.png" alt="Grok Bot X-Fleetly-Key header">
     </div>
     <ol>
       <li>Fill in Name: <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span>.</li>
@@ -268,7 +303,7 @@
       <li>Under HTTP headers, enter Key: X-Fleetly-Key and Value: your <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> license key.</li>
       <li>Leave Client ID blank.</li>
       <li>Click Add plugin.</li>
-      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks:</code></strong>.</li>
     </ol>
     <p>Note: Grok Bot shares its usage pool with its included Grok Chat on a paid Grok Bot plan.</p>
   </article>
@@ -277,17 +312,17 @@
     <h2>Grok Chat</h2>
     <p><strong>Where to find it:</strong> Bottom-left profile menu &gt; Settings &gt; Connect Apps, then scroll to the very bottom and click Add a custom connector. The button is at the bottom.</p>
     <div class="shots">
-      <img src="screenshots/grok-chat/01-settings.png" alt="Grok Chat Settings">
-      <img src="screenshots/grok-chat/02-connect-apps.png" alt="Grok Chat Connect Apps">
-      <img src="screenshots/grok-chat/03-add-custom-connector.png" alt="Grok Chat Add a custom connector">
-      <img src="screenshots/grok-chat/04-add-mcp-server.png" alt="Grok Chat Add MCP Server form">
+      <img src="https://fleetlybots.com/setup/screenshots/grok-chat/01-settings.png" alt="Grok Chat Settings">
+      <img src="https://fleetlybots.com/setup/screenshots/grok-chat/02-connect-apps.png" alt="Grok Chat Connect Apps">
+      <img src="https://fleetlybots.com/setup/screenshots/grok-chat/03-add-custom-connector.png" alt="Grok Chat Add a custom connector">
+      <img src="https://fleetlybots.com/setup/screenshots/grok-chat/04-add-mcp-server.png" alt="Grok Chat Add MCP Server form">
     </div>
     <ol>
       <li>In "Add MCP Server", enter Name: <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span>.</li>
       <li>Enter Server URL: <code>https://mcp.fleetlybots.com/mcp</code></li>
       <li>Under Headers, enter Key: X-Fleetly-Key and Value: your <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> license key.</li>
       <li>Click Add MCP.</li>
-      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks:</code></strong>.</li>
     </ol>
     <p>Note: a free Grok Chat account has its own separate usage pool, whereas a paid Grok Bot plan shares its pool with its included Grok Chat.</p>
   </article>
@@ -296,16 +331,16 @@
     <h2>Muse</h2>
     <p><strong>Where to find it:</strong> No menu hunt needed — this one happens in chat.</p>
     <div class="shots">
-      <img src="screenshots/muse/01-chat-connect.png" alt="Muse chat connect step">
-      <img src="screenshots/muse/02-custom-connector-continue.png" alt="Muse custom connector Continue">
-      <img src="screenshots/muse/03-api-key-empty.png" alt="Muse API key field">
-      <img src="screenshots/muse/04-connected-again.png" alt="Muse connected confirmation">
+      <img src="https://fleetlybots.com/setup/screenshots/muse/01-chat-connect.png" alt="Muse chat connect step">
+      <img src="https://fleetlybots.com/setup/screenshots/muse/02-custom-connector-continue.png" alt="Muse custom connector Continue">
+      <img src="https://fleetlybots.com/setup/screenshots/muse/03-api-key-empty.png" alt="Muse API key field">
+      <img src="https://fleetlybots.com/setup/screenshots/muse/04-connected-again.png" alt="Muse connected confirmation">
     </div>
     <ol>
       <li>In a chat with Muse, give it the server URL (<code>https://mcp.fleetlybots.com/mcp</code>) and tell it you want to connect <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span>.</li>
       <li>Muse puts up its own secure credentials page, where you enter your <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> license key as a Bearer token.</li>
       <li>Muse verifies the connection itself.</li>
-      <li>In a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+      <li>In a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks:</code></strong>.</li>
     </ol>
   </article>
 
@@ -313,12 +348,12 @@
     <h2>Vibe (Mistral)</h2>
     <p><strong>Where to find it:</strong> Switch the top-left mode toggle to Code first (not Work — custom connectors only run in Code mode), then left sidebar Context &gt; Connectors &gt; top-right New connector dropdown &gt; + Add custom connector. The button is at the top.</p>
     <div class="shots">
-      <img src="screenshots/vibe/01-code-context.png" alt="Vibe Code mode Context">
-      <img src="screenshots/vibe/02-new-connector-menu.png" alt="Vibe New connector menu">
-      <img src="screenshots/vibe/03-auth-method-dropdown.png" alt="Vibe Authentication Method dropdown">
-      <img src="screenshots/vibe/04-custom-x-fleetly-key.png" alt="Vibe Custom X-Fleetly-Key form">
-      <img src="screenshots/vibe/05-connector-valid.png" alt="Vibe connector Valid">
-      <img src="screenshots/vibe/06-tools-8.png" alt="Vibe 8 tools">
+      <img src="https://fleetlybots.com/setup/screenshots/vibe/01-code-context.png" alt="Vibe Code mode Context">
+      <img src="https://fleetlybots.com/setup/screenshots/vibe/02-new-connector-menu.png" alt="Vibe New connector menu">
+      <img src="https://fleetlybots.com/setup/screenshots/vibe/03-auth-method-dropdown.png" alt="Vibe Authentication Method dropdown">
+      <img src="https://fleetlybots.com/setup/screenshots/vibe/04-custom-x-fleetly-key.png" alt="Vibe Custom X-Fleetly-Key form">
+      <img src="https://fleetlybots.com/setup/screenshots/vibe/05-connector-valid.png" alt="Vibe connector Valid">
+      <img src="https://fleetlybots.com/setup/screenshots/vibe/06-tools-8.png" alt="Vibe 8 tools">
     </div>
     <ol>
       <li>Fill in Server: <code>https://mcp.fleetlybots.com/mcp</code></li>
@@ -326,16 +361,19 @@
       <li>Under Authentication, choose Authentication Method: Custom.</li>
       <li>Set Header name to X-Fleetly-Key. Vibe fills in Authorization by default, so replace it. Then enter your <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> license key in the Value field.</li>
       <li>Click Add connector.</li>
-      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks</code></strong>.</li>
+      <li>Open a fresh chat, type <strong><code>onboard</code></strong>, then check with <strong><code>quota board</code></strong> and <strong><code>my tasks:</code></strong>.</li>
     </ol>
   </article>
+
+  <h2>Turn on automatic polling</h2>
+  <p>After connecting your AIs, you can have Codex, Antigravity, Mistral Vibe, and Claude Code pick up tasks automatically on your Mac. Follow the guide to <a href="https://fleetlybots.com/help/mac-auto-polling/#install-poller">install FleetlyBots Poller and start automatic polling</a>, including the preparation steps for each AI.</p>
 
   <h2>Everyday commands — cheat sheet</h2>
   <p>Once you are connected, these are the commands you will use most. Type them in chat with any connected AI.</p>
   <ul class="cmds">
     <li><strong><code>onboard</code></strong> — connect and verify a new AI.</li>
     <li><strong><code>quota board</code></strong> — see how much of each AI's plan you have used, and how much is left.</li>
-    <li><strong><code>my tasks</code></strong> — see your task queue: what is waiting, what is running, what is done.</li>
+    <li><strong><code>my tasks:</code></strong> — see your task queue: what is waiting, what is running, what is done.</li>
     <li><strong><code>help</code></strong> — see everything <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> can do, including the full command list.</li>
     <li><strong><code>Agent [name]</code></strong> — send a task to a specific AI, for example "Agent Claude: draft the reply".</li>
     <li><strong><code>results</code></strong> — read the result of a finished task.</li>
@@ -362,7 +400,7 @@
   <p class="note">Stuck? Email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
 
   <footer>
-    <p class="footer-brand"><a href="https://fleetlybots.com" aria-label="FleetlyBots home"><img class="only-light" src="assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228"><img class="only-dark" src="assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228"></a><span>· fleetlybots.com</span></p>
+    <p class="footer-brand"><a href="https://fleetlybots.com" aria-label="FleetlyBots home"><img class="only-light" src="https://fleetlybots.com/setup/assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228"><img class="only-dark" src="https://fleetlybots.com/setup/assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228"></a><span>· fleetlybots.com</span></p>
     <p class="footer-links">
       <a href="https://fleetlybots.com/privacy">Privacy</a>
       <a href="https://fleetlybots.com/terms">Terms</a>

@@ -41,11 +41,20 @@
   footer p { margin: .25rem 0; }
   footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
   footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; }
+  @font-face { font-family: "Inter"; src: url("/assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  .brandname { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: inherit; font-weight: inherit; font-style: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; }
+  .brandname .bn-fleetly { color: #16181D; }
+  .brandname .bn-bots { color: #2F7A52; }
+  @media (prefers-color-scheme: dark) {
+    .brandname .bn-fleetly { color: #FFFFFF; }
+    .brandname .bn-bots { color: #7CC59A; }
+  }
+  .kicker .brandname { letter-spacing: inherit; }
 </style>
 </head>
 <body>
 <main>
-  <p class="kicker">Fleetly</p>
+  <p class="kicker"><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span></p>
   <h1>Help</h1>
   <p class="sub">Guides for using FleetlyBots. Start with setup, or open a topic below.</p>
 
@@ -57,15 +66,39 @@
       </a>
     </li>
     <li>
+      <a class="card" href="/help/setup-guide/">
+        <strong>FleetlyBots setup guide</strong>
+        <span>Connection steps for each AI, including Antigravity and Claude Code.</span>
+      </a>
+    </li>
+    <li>
       <a class="card" href="/help/mac-auto-polling/">
         <strong>How to Set Up Automatic FleetlyBots Polling on Mac</strong>
         <span>A lightweight background check that pings your FleetlyBots queue every 2–3 minutes.</span>
       </a>
     </li>
+    <li>
+      <a class="card" href="/help/poller-and-muse/">
+        <strong>FleetlyBots Poller and Muse: automatic tasks</strong>
+        <span>Install FleetlyBots Poller on a Mac and set up Muse to check for tasks.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="/help/dashboard/">
+        <strong>Set up the FleetlyBots dashboard</strong>
+        <span>Open app.fleetlybots.com and sign in with your license key.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="/help/hands-free/">
+        <strong>What each AI can do hands-free</strong>
+        <span>See which AIs pick up work on their own and which wait until you ask.</span>
+      </a>
+    </li>
   </ul>
 
   <footer>
-    <p><a href="https://fleetlybots.com">Fleetly</a> · fleetlybots.com</p>
+    <p><a href="https://fleetlybots.com">FleetlyBots</a> · fleetlybots.com</p>
     <p class="footer-links">
       <a href="https://fleetlybots.com/privacy">Privacy</a>
       <a href="https://fleetlybots.com/terms">Terms</a>

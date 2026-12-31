@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>What each AI can do hands-free</title>
+<meta name="description" content="See which FleetlyBots AIs pick up work on their own and which wait until you ask.">
+<style>
+
+  @font-face { font-family: "Plex Mono"; src: url("/assets/fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Plex Mono"; src: url("/assets/fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+  :root {
+    color-scheme: light dark;
+    --paper: #f7f8f3; --panel: #ffffff; --ink: #11130f; --muted: #555d54;
+    --line: #c9cec3; --orange: #ef654c; --orange-soft: #fde9e4; --blue: #3f79dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0e100e; --panel: #151815; --ink: #f3f5ef; --muted: #aab2a7;
+      --line: #3a4137; --orange: #ff7b64; --orange-soft: #3a1d17; --blue: #77a6ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+         font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .kicker { font: 500 12px/1.4 "Plex Mono", ui-monospace, monospace; letter-spacing: .08em;
+            text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
+  .kicker::before { content: ""; display: inline-block; width: 28px; height: 2px;
+                    margin: 0 10px 3px 0; background: var(--orange); vertical-align: middle; }
+  h1 { font-size: clamp(1.7rem, 6vw, 2.1rem); letter-spacing: -.03em; margin: 0 0 .75rem; font-weight: 800; }
+  h2 { font-size: 1.15rem; margin: 1.6rem 0 .4rem; letter-spacing: -.02em; }
+  h3 { font-size: 1.02rem; margin: 1.15rem 0 .35rem; letter-spacing: -.02em; }
+  .sub { color: var(--muted); margin: 0 0 1.25rem; }
+  a { color: var(--blue); }
+  code { font-family: "Plex Mono", ui-monospace, monospace; font-size: .88em;
+         background: var(--orange-soft); color: var(--ink);
+         padding: .15em .45em; border-radius: .35em; }
+  pre { overflow-x: auto; margin: .75rem 0; padding: .85rem 1rem; border: 1px solid var(--line);
+        border-radius: .75rem; background: var(--panel); }
+  pre code { background: none; padding: 0; }
+  ol, ul { margin: .4rem 0 0; padding-left: 1.25rem; }
+  li { margin: .4rem 0; }
+  li > ul, li > ol { margin-top: .35rem; }
+  .back { margin: 0 0 1rem; }
+  .scroll-hint { margin: .4rem 0 .6rem; color: var(--muted); font-size: .9rem; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch;
+                  border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); margin: .75rem 0; }
+  table { width: 100%; min-width: 40rem; border-collapse: collapse; }
+  th, td { padding: .75rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top;
+           text-align: left; font-weight: 400; }
+  thead th { background: var(--orange-soft); font-weight: 700; font-size: .9rem; }
+  tbody th { font-weight: 700; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: .85rem 0; align-items: start; }
+  .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line);
+               border-radius: .75rem; background: var(--paper); }
+  @media (max-width: 700px) { .shots { grid-template-columns: 1fr; } }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0 1rem; }
+  footer { margin-top: 3rem; font-size: .9rem; color: var(--muted); text-align: center; }
+  footer p { margin: .25rem 0; }
+  footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+  footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; }
+  @media (max-width: 620px) { main { padding-top: 1.75rem; } }
+  @font-face { font-family: "Inter"; src: url("/assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  .brandname { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: inherit; font-weight: inherit; font-style: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; }
+  .brandname .bn-fleetly { color: #16181D; }
+  .brandname .bn-bots, .brandname .bn-labs { color: #2F7A52; }
+  @media (prefers-color-scheme: dark) {
+    .brandname .bn-fleetly { color: #FFFFFF; }
+    .brandname .bn-bots, .brandname .bn-labs { color: #7CC59A; }
+  }
+  .brand-header { margin: 0 0 1.1rem; }
+  .brand-header img { display: block; height: 40px; width: auto; }
+  footer .footer-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  footer .footer-brand a { display: inline-flex; line-height: 0; }
+  footer .footer-brand img { display: block; height: 32px; width: auto; }
+  .brand-header img.only-dark, footer .footer-brand img.only-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .brand-header img.only-light, footer .footer-brand img.only-light { display: none; }
+    .brand-header img.only-dark, footer .footer-brand img.only-dark { display: block; }
+  }
+
+</style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="/help/">Help</a></p>
+  <div class="brand-header">
+    <img class="only-light" src="/assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228">
+    <img class="only-dark" src="/assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228">
+  </div>
+  <p class="kicker"><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span></p>
+  <h1 id="what-each-ai-can-do-hands-free">What each AI can do hands-free</h1>
+  <p>With FleetlyBots, you can give work to your AIs without opening each app yourself. Some AIs pick up new work on their own. Others wait until you ask. Here&#x27;s how they work during your 30 days of free Premium. We&#x27;ll email your FleetlyBots license key when hands-free polling is ready, and no earlier than Friday, January 1. Your 30 days start when that key is sent.</p>
+  <p>The AIs that start themselves check for work on a schedule or listen for a signal. The other AIs work when you ask them to.</p>
+  <h2 id="grok-bot">Grok Bot</h2>
+  <ul>
+  <li><strong>How it starts:</strong> Type <code>my tasks:</code> in Grok Bot.</li>
+  <li><strong>Plan needed:</strong> Using Grok Bot requires a paid plan that includes Grok Bot.</li>
+  </ul>
+  <h2 id="grok-chat">Grok Chat</h2>
+  <ul>
+  <li><strong>How it starts:</strong> Type <code>my tasks:</code> in Grok Chat.</li>
+  </ul>
+  <h2 id="muse">Muse</h2>
+  <ul>
+  <li><strong>How it starts:</strong> After a one-time setup, Muse checks for new tasks every few minutes while Muse runs your hook; Muse can pause checks at times (for example overnight), so a task may wait until the next check. See <a href="/help/poller-and-muse/#part-b-set-up-muse-to-check-for-tasks">Muse setup steps</a>.</li>
+  <li><strong>Good to know:</strong> Empty checks use no AI usage.</li>
+  </ul>
+  <h2 id="codex-antigravity-and-mistral-vibe">Codex, Antigravity, and Mistral Vibe</h2>
+  <ul>
+  <li><strong>How they start:</strong> The FleetlyBots Poller Mac app checks for work and starts them when a task is waiting.</li>
+  <li><strong>How fast:</strong> The Poller checks every 2 minutes for Codex, Antigravity, Mistral Vibe, and Claude Code.</li>
+  <li><strong>Works while:</strong> Your Mac is awake and the Poller is running.</li>
+  <li><strong>Plan needed:</strong> Vibe works on its free plan with a Vibe Key. Create your Vibe Key in Vibe Web Code in your browser, not in the Vibe Mac app.</li>
+  </ul>
+  <h2 id="claude">Claude</h2>
+  <ul>
+  <li><strong>Free Claude:</strong> Manual only. Type <code>my tasks:</code> when you want to check.</li>
+  <li><strong>Claude Code:</strong> Hands-free through the Poller needs a paid Claude Pro, Max, or Ultra plan, or Anthropic API billing. The Poller checks for Claude Code every 2 minutes.</li>
+  </ul>
+  <h2 id="gemini-app">Gemini app</h2>
+  <p>The Gemini app is manual only for now. If you use Google, Antigravity can do the same work hands-free.</p>
+  <h2 id="chatgpt">ChatGPT</h2>
+  <p>ChatGPT: not supported yet. If you use OpenAI, Codex works hands-free through the Poller.</p>
+  <p>Codex, Antigravity, Mistral Vibe, and Claude Code only run automatically while your Mac is awake. For setup steps, see <a href="https://fleetlybots.com/help/mac-auto-polling/">Mac auto-polling help</a>.</p>
+  <h2 id="working-together">Working together</h2>
+  <p>When one AI assigns a task to another, the first AI sees the finished result on its next check.</p>
+  <p>This is the same for all of these AIs: typing <code>my tasks:</code> always works, whether the AI is hands-free or not.</p>
+  <p>Not sure which AI to use? Start with the one that fits how you like to work. Hands-free AIs are best for routine jobs you want done in the background. Manual ones are fine when you&#x27;re already in the app.</p>
+  <p>FleetlyBots adds new AIs as they become available.</p>
+
+  <footer>
+    <p class="footer-brand"><a href="https://fleetlybots.com" aria-label="FleetlyBots home"><img class="only-light" src="/assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228"><img class="only-dark" src="/assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228"></a><span>· fleetlybots.com</span></p>
+    <p class="footer-links">
+      <a href="https://fleetlybots.com/privacy">Privacy</a>
+      <a href="https://fleetlybots.com/terms">Terms</a>
+      <a href="https://x.com/FleetlyBots">X @FleetlyBots</a>
+      <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>
+    </p>
+  </footer>
+</main>
+</body>
+</html>
