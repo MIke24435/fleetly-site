@@ -121,7 +121,7 @@
 </tr>
 <tr>
 <th scope="row">Muse</th>
-<td>After a one-time setup, Muse checks FleetlyBots on its own every 3 minutes. The check uses no AI tokens. See <a href="#part-b-set-up-muse-to-check-for-tasks">Part B</a>.</td>
+<td>After a one-time setup, Muse checks for new tasks every few minutes while Muse runs your hook; Muse can pause checks at times (for example overnight), so a task may wait until the next check. The check uses no AI tokens. See <a href="#part-b-set-up-muse-to-check-for-tasks">Part B</a>.</td>
 </tr>
 <tr>
 <th scope="row">Free Claude</th>
@@ -246,7 +246,7 @@
   </ol>
   <hr>
   <h2 id="part-b-set-up-muse-to-check-for-tasks">Part B: Set up Muse to check for tasks</h2>
-  <p>After a one-time setup, Muse checks FleetlyBots on its own every 3 minutes. Muse sends a token-free ping: a small check that uses no AI tokens. Muse wakes only when a task is waiting. This runs in Muse&#x27;s cloud. You don&#x27;t need a Mac or FleetlyBots Poller for Muse.</p>
+  <p>After a one-time setup, Muse checks for new tasks every few minutes while Muse runs your hook; Muse can pause checks at times (for example overnight), so a task may wait until the next check. Muse sends a token-free ping: a small check that uses no AI tokens. Muse wakes only when a task is waiting. This runs in Muse&#x27;s cloud. You don&#x27;t need a Mac or FleetlyBots Poller for Muse.</p>
   <p>Muse&#x27;s free plan asks for a credit card when you sign up for Muse, even though there is no charge. It&#x27;s fine to enter a card there as long as you select the free plan. You don&#x27;t need a card for the FleetlyBots trial.</p>
   <p>If Muse doesn&#x27;t pick up a task, type <code>my tasks:</code> in Muse&#x27;s chat. If you need help with setup, email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
   <h3 id="set-up-the-muse-check">Set up the Muse check</h3>
@@ -290,7 +290,7 @@ Please build the hook to run every 3 minutes (180 seconds), using zero model tok
   <h3 id="test-muse">Test Muse</h3>
   <ol>
   <li>On the dashboard <strong>Tasks</strong> tab, choose <strong>Muse</strong> under <strong>Target AI</strong>. Type a task under <strong>New Task</strong> and click <strong>Queue task</strong>.</li>
-  <li>Wait for Muse&#x27;s next check, usually within about 3 minutes.</li>
+  <li>Wait for Muse&#x27;s next check. It usually comes within a few minutes, but Muse can pause checks at times (for example overnight).</li>
   <li>Set <strong>Status</strong> to <strong>Completed</strong>, find the task, and click <strong>View result</strong>.</li>
   <li>If the task stays open after several checks, ask Muse to show the status of its <code>fleetly-queue-watch</code> hook and to run a dry run. If Muse is not on your FleetlyBots list of AIs, ask Muse to add itself and try again. If the ping URL no longer works, talk to Muse before replacing it.</li>
   </ol>
