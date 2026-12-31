@@ -8,7 +8,8 @@
 <meta name="description" content="Set up FleetlyBots in two steps: add the custom MCP connector, then type onboard in a fresh chat.">
 <style>
 
-  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+  @font-face { font-family: "Plex Mono"; src: url("/assets/fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Plex Mono"; src: url("/assets/fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
   :root {
     color-scheme: light dark;
     --paper: #f7f8f3; --panel: #ffffff; --ink: #11130f; --muted: #555d54;
@@ -22,10 +23,10 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink);
-         font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+         font-family: Inter, ui-sans-serif, system-ui, sans-serif;
          font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  .kicker { font: 500 12px/1.4 "DM Mono", monospace; letter-spacing: .08em;
+  .kicker { font: 500 12px/1.4 "Plex Mono", ui-monospace, monospace; letter-spacing: .08em;
             text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
   .kicker::before { content: ""; display: inline-block; width: 28px; height: 2px;
                     margin: 0 10px 3px 0; background: var(--orange); vertical-align: middle; }
@@ -34,7 +35,7 @@
   h3 { font-size: 1.02rem; margin: 1.15rem 0 .35rem; letter-spacing: -.02em; }
   .sub { color: var(--muted); margin: 0 0 1.25rem; }
   a { color: var(--blue); }
-  code { font-family: "DM Mono", ui-monospace, monospace; font-size: .88em;
+  code { font-family: "Plex Mono", ui-monospace, monospace; font-size: .88em;
          background: var(--orange-soft); color: var(--ink);
          padding: .15em .45em; border-radius: .35em; }
   pre { overflow-x: auto; margin: .75rem 0; padding: .85rem 1rem; border: 1px solid var(--line);
