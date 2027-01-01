@@ -5,3 +5,13 @@ wrangler.jsonc
 .dev.vars.*
 labs
 labs/**
+.git
+.git/**
+.wrangler
+.wrangler/**
+README.md
+GROK-REVIEW.md
+*.bak
+*.bak-*
+*.diff
+*.patch
