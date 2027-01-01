@@ -267,12 +267,12 @@
           <strong class="step-title"><span class="step-num">Step 5:</span> Basic Setup <span class="where">&middot; Where: This form</span></strong>
           <span class="desc">Your details for the Settings database. Generates the setup block you paste into the Fleetly bot&rsquo;s chat.</span>
           <form id="setup-form" novalidate>
-                <h3 class="basic-group">Fleetly key</h3>
-                  <label for="license">Your Fleetly key <span class="req">*</span></label>
+                <h3 class="basic-group">FleetlyBots license key</h3>
+                  <label for="license">Your FleetlyBots license key <span class="req">*</span></label>
                   <input type="text" id="license" name="license" autocomplete="off" spellcheck="false"
                          placeholder="FL-XXXXX-XXXXX" required>
                   <p class="license-hint">It is in your purchase receipt email and looks like FL- followed by two groups of 5 letters or numbers. The Fleetly bot copies this key into your Settings database.</p>
-                  <p class="field-err" id="license-err">That doesn&rsquo;t look like a Fleetly key. It should look like FL-XXXXX-XXXXX.</p>
+                  <p class="field-err" id="license-err">That doesn&rsquo;t look like a FleetlyBots license key. It should look like FL-XXXXX-XXXXX.</p>
                   <p class="field-ok" id="license-ok">&#10003; Key format looks good.</p>
 
                 <h3 class="basic-group">Contact info</h3>
@@ -813,7 +813,7 @@
       'Owner name: ' + val('name'),
       'Username: ' + usernameVal,
       'Email: ' + emailVal,
-      'Fleetly key: ' + key,
+      'FleetlyBots license key: ' + key,
       'Fleetly bot email: ' + otaEmail,
       'Health check: ' + val('health-day') + ' ' + val('health-time'),
       'Allowed senders: ' + allowed.join(', '),
