@@ -61,7 +61,7 @@
   }
 
   /* Dec 27 brand name colors. Added in this corrected copy only. */
-  @font-face { font-family: "Inter"; src: url("../../assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("/assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
   .brandname { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: inherit; font-weight: inherit; font-style: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; }
   .brandname .bn-fleetly { color: #16181D; }
   .brandname .bn-bots, .brandname .bn-labs { color: #2F7A52; }
@@ -145,32 +145,62 @@
 
   <h3>Codex (ChatGPT.app)</h3>
   <ol>
-    <li>Open <strong>ChatGPT.app</strong> and make sure Codex is available on your plan.</li>
-    <li>Connect <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> as a Codex connector.</li>
-    <li>Automatic polling for Codex is set up in the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> Poller Mac app. The Poller and Muse setup guide is not published yet. Until you have the Poller running, type <code>my tasks:</code> in Codex to have it pick up its tasks.</li>
+    <li>Put <strong>ChatGPT.app</strong> in your Mac's main <strong>Applications</strong> folder (<code>/Applications</code>), open it, sign in, and make sure Codex is available on your plan.</li>
+    <li>Connect <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> as a Codex connector using the <a href="/setup/#codex">Codex setup steps</a>.</li>
+    <li>Follow the steps under <a href="#install-poller">Install FleetlyBots Poller and start automatic polling</a>. Until then, type <code>my tasks:</code> in Codex to have it pick up its tasks.</li>
   </ol>
 
-  <h3>Antigravity (Gemini.app)</h3>
+  <h3 id="antigravity">Antigravity (Gemini.app)</h3>
   <ol>
-    <li>Open <strong>Gemini.app</strong> and access <strong>Antigravity</strong> (it replaces Google's standalone Gemini CLI, which Google retired for individual Google accounts).</li>
-    <li>Connect <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> as an Antigravity connector.</li>
-    <li>Automatic polling for Antigravity is set up in the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> Poller Mac app. The Poller and Muse setup guide is not published yet. Until you have the Poller running, type <code>my tasks:</code> in Antigravity to have it pick up its tasks.</li>
+    <li>Put <strong>Gemini.app</strong> in your Mac's main <strong>Applications</strong> folder (<code>/Applications</code>), open it, and sign in. Automatic Antigravity tasks use the command-line tool included in this app.</li>
+    <li>Open <strong>Antigravity</strong> from <strong>Applications</strong> and sign in. Open <strong>Plugins</strong>, select <strong>Installed</strong>, and scroll to <strong>MCP Servers</strong>. If you don't see this section, change <strong>Settings &gt; General &gt; Interface Layout</strong> to <strong>Software Engineering</strong>.</li>
+    <li>Click <strong>Add MCP Server (+)</strong>, then <strong>+ Custom</strong>. Enter <code>https://mcp.fleetlybots.com/mcp</code> as the Server URL and click <strong>Continue</strong>. Name the server <code>fleetly</code>. Click <strong>+ Add extra header</strong>, enter <code>X-Fleetly-Key</code> as the header name and your FleetlyBots license key as its value, then click <strong>Add</strong>. Connecting FleetlyBots in the Gemini app only sets up manual use in Gemini.</li>
+    <li>Allow automatic runs to use FleetlyBots. FleetlyBots Poller doesn't set this permission. Open <strong>Terminal</strong> and run the following command:
+      <pre><code>(
+  umask 077
+  mkdir -p &quot;$HOME/.gemini/antigravity-cli&quot;
+  if [ -e &quot;$HOME/.gemini/antigravity-cli/settings.json&quot; ] || [ -L &quot;$HOME/.gemini/antigravity-cli/settings.json&quot; ]; then
+    echo &quot;Existing settings were not changed. See the instructions for an existing permission file.&quot;
+  else
+    set -C
+    printf &#x27;%s\n&#x27; &#x27;{&quot;permissions&quot;:{&quot;allow&quot;:[&quot;mcp(fleetly/*)&quot;]}}&#x27; &gt; &quot;$HOME/.gemini/antigravity-cli/settings.json&quot; &amp;&amp; echo DONE
+  fi
+)</code></pre>
+      This allows only FleetlyBots tools to run without asking. If the file already exists, the command leaves it unchanged: open it with <code>open -e ~/.gemini/antigravity-cli/settings.json</code> and add <code>"mcp(fleetly/*)"</code> to the <code>permissions</code> <code>allow</code> list, keeping your other settings. If you need help editing it, email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a> without sending your license key.
+    </li>
+    <li>Quit Antigravity with <strong>Command-Q</strong>, reopen it, and type <code>onboard</code> in a new chat. Then type <code>quota board</code> to check that Antigravity appears.</li>
+    <li>Follow <a href="#install-poller">Install FleetlyBots Poller and start automatic polling</a> and turn on <strong>Antigravity</strong>. If FleetlyBots Poller is already open, quit it from its menu-bar icon (<strong>☰</strong>, then <strong>Quit</strong>) and reopen it from <strong>Applications</strong>.</li>
   </ol>
 
   <h3>Mistral Vibe (<code>vibe</code>)</h3>
   <ol>
     <li>Open <strong>Vibe Web Code</strong> in your browser at <code>chat.mistral.ai/code/extensions</code>, then go to <strong>Advanced → Vibe API Keys</strong>.</li>
     <li>Generate a <strong>Vibe API Key</strong>. Important: this works on Mistral's Free plan <strong>only</strong> with a Vibe API Key from Vibe Web Code — not from the standalone Vibe Mac app — and a generic Mistral Console API key will fail with a plan-upgrade error.</li>
-    <li>Connect <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> as a Vibe connector using that key.</li>
-    <li>Automatic polling for Mistral Vibe is set up in the <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> Poller Mac app. The Poller and Muse setup guide is not published yet. Until you have the Poller running, type <code>my tasks:</code> in Vibe to have it pick up its tasks.</li>
+    <li>Install the Vibe command-line tool on your Mac and sign in to it with your Vibe Key. Setting up only the Vibe website is not enough.</li>
+    <li>Connect <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> as a Vibe connector using your <strong>FleetlyBots license key</strong>, which is different from your Vibe Key. Follow the <a href="/setup/#vibe">Vibe setup steps</a>.</li>
+    <li>Follow the steps under <a href="#install-poller">Install FleetlyBots Poller and start automatic polling</a>. Until then, type <code>my tasks:</code> in Vibe to have it pick up its tasks.</li>
   </ol>
 
   <h3>Claude Code (<code>claude</code>)</h3>
   <ol>
-    <li>Make sure you have a paid Claude plan (Pro, Max, or Ultra) or Anthropic API billing. Free Claude accounts can't run Claude Code.</li>
-    <li>Connect <span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> as a Claude connector.</li>
-    <li>Until automatic polling for Claude Code is confirmed, type <code>my tasks:</code> in Claude to have it pick up its tasks. (If you're on a free Claude account, stay on manual <code>"my tasks:"</code> checks in Claude web or desktop.)</li>
+    <li>Follow the <a href="/setup/#claude-code">Claude Code setup steps</a> to install Claude Code and add FleetlyBots as an MCP server named <code>fleetly</code>. You need a paid Claude plan (Pro, Max, or Ultra) or Anthropic API billing.</li>
+    <li>Turn on <strong>Claude Code</strong> in FleetlyBots Poller under <strong>Pick Your AIs</strong>, then click <strong>Turn on Claude Code</strong>. Use the same button for a paid Claude plan or Anthropic API billing.</li>
+    <li>If you're on a free Claude account, type <code>my tasks:</code> in Claude web or desktop to check for tasks manually.</li>
   </ol>
+
+  <h2 id="install-poller">Install FleetlyBots Poller and start automatic polling</h2>
+  <p>FleetlyBots Poller is a menu-bar app for Macs running macOS 14 or later. Connect the AIs you want to use before you start.</p>
+  <ol>
+    <li>Download the app: <strong>[DOWNLOAD LINK — signed build pending]</strong>. If Safari doesn't unpack the download for you, double-click <code>FleetlyBots-Poller-1.0.0-mac-universal.zip</code> in Finder.</li>
+    <li>Move <strong>FleetlyBots Poller</strong> to your <strong>Applications</strong> folder, then double-click it to open it. If macOS asks whether to open an app downloaded from the internet, click <strong>Open</strong>.</li>
+    <li>In <strong>Set up FleetlyBots Poller</strong>, paste the FleetlyBots license key from your trial license email or purchase email into <strong>Paste your license key</strong>, then click <strong>Continue</strong>.</li>
+    <li>Under <strong>Pick Your AIs</strong>, turn on the AIs you want to pick up tasks automatically, then click <strong>Continue</strong>.</li>
+    <li>Click <strong>Run Setup Check</strong>. This checks your license key and selected AIs without completing any tasks.</li>
+    <li>Optional: select <strong>Start FleetlyBots Poller when I log in</strong>. Then click <strong>Start Polling</strong> (or <strong>Start Polling with N Ready</strong>).</li>
+  </ol>
+  <p>The Poller checks for tasks every 2 minutes while your Mac is awake. By default, it pauses when your Mac is on battery and resumes when you plug it in.</p>
+  <h3>Check that automatic polling is on</h3>
+  <p>Click the FleetlyBots icon in the menu bar, then the three-bar menu, then <strong>Settings…</strong>. Under <strong>Polling engine</strong>, you should see <strong>Mode: Native polling</strong>. If you can't see the menu-bar icon, open FleetlyBots Poller again from Finder or Spotlight.</p>
 
   <h2>Troubleshooting: top 4 gotchas</h2>
   <ol>
@@ -180,14 +210,11 @@
     <li><strong>Tried the standalone Gemini CLI?</strong> Google retired it for individual Google accounts. Use <strong>Antigravity</strong> bundled in <strong>Gemini.app</strong> instead — it polls cleanly on Mac.</li>
   </ol>
 
-  <h2><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> Poller</h2>
-  <p><strong><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> Poller</strong> is a Mac menu-bar app that makes automatic polling simpler, with no command line required. A download for new customers is not available yet. The Poller and Muse setup guide is not published yet.</p>
-
   <hr>
   <p class="questions">Questions? Email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
 
   <footer>
-    <p class="footer-brand"><a href="https://fleetlybots.com" aria-label="FleetlyBots home"><img class="only-light" src="../../assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228"><img class="only-dark" src="../../assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228"></a><span>· fleetlybots.com</span></p>
+    <p class="footer-brand"><a href="https://fleetlybots.com" aria-label="FleetlyBots home"><img class="only-light" src="/assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228"><img class="only-dark" src="/assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228"></a><span>· fleetlybots.com</span></p>
     <p class="footer-links">
       <a href="https://fleetlybots.com/privacy">Privacy</a>
       <a href="https://fleetlybots.com/terms">Terms</a>

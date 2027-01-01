@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Set up the FleetlyBots dashboard</title>
+<meta name="description" content="Open the FleetlyBots dashboard and sign in with your license key.">
+<style>
+
+  @font-face { font-family: "Plex Mono"; src: url("/assets/fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Plex Mono"; src: url("/assets/fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+  :root {
+    color-scheme: light dark;
+    --paper: #f7f8f3; --panel: #ffffff; --ink: #11130f; --muted: #555d54;
+    --line: #c9cec3; --orange: #ef654c; --orange-soft: #fde9e4; --blue: #3f79dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0e100e; --panel: #151815; --ink: #f3f5ef; --muted: #aab2a7;
+      --line: #3a4137; --orange: #ff7b64; --orange-soft: #3a1d17; --blue: #77a6ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+         font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .kicker { font: 500 12px/1.4 "Plex Mono", ui-monospace, monospace; letter-spacing: .08em;
+            text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
+  .kicker::before { content: ""; display: inline-block; width: 28px; height: 2px;
+                    margin: 0 10px 3px 0; background: var(--orange); vertical-align: middle; }
+  h1 { font-size: clamp(1.7rem, 6vw, 2.1rem); letter-spacing: -.03em; margin: 0 0 .75rem; font-weight: 800; }
+  h2 { font-size: 1.15rem; margin: 1.6rem 0 .4rem; letter-spacing: -.02em; }
+  h3 { font-size: 1.02rem; margin: 1.15rem 0 .35rem; letter-spacing: -.02em; }
+  .sub { color: var(--muted); margin: 0 0 1.25rem; }
+  a { color: var(--blue); }
+  code { font-family: "Plex Mono", ui-monospace, monospace; font-size: .88em;
+         background: var(--orange-soft); color: var(--ink);
+         padding: .15em .45em; border-radius: .35em; }
+  pre { overflow-x: auto; margin: .75rem 0; padding: .85rem 1rem; border: 1px solid var(--line);
+        border-radius: .75rem; background: var(--panel); }
+  pre code { background: none; padding: 0; }
+  ol, ul { margin: .4rem 0 0; padding-left: 1.25rem; }
+  li { margin: .4rem 0; }
+  li > ul, li > ol { margin-top: .35rem; }
+  .back { margin: 0 0 1rem; }
+  .scroll-hint { margin: .4rem 0 .6rem; color: var(--muted); font-size: .9rem; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch;
+                  border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); margin: .75rem 0; }
+  table { width: 100%; min-width: 40rem; border-collapse: collapse; }
+  th, td { padding: .75rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top;
+           text-align: left; font-weight: 400; }
+  thead th { background: var(--orange-soft); font-weight: 700; font-size: .9rem; }
+  tbody th { font-weight: 700; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: .85rem 0; align-items: start; }
+  .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line);
+               border-radius: .75rem; background: var(--paper); }
+  @media (max-width: 700px) { .shots { grid-template-columns: 1fr; } }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0 1rem; }
+  footer { margin-top: 3rem; font-size: .9rem; color: var(--muted); text-align: center; }
+  footer p { margin: .25rem 0; }
+  footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+  footer .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; }
+  @media (max-width: 620px) { main { padding-top: 1.75rem; } }
+  @font-face { font-family: "Inter"; src: url("/assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  .brandname { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: inherit; font-weight: inherit; font-style: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; }
+  .brandname .bn-fleetly { color: #16181D; }
+  .brandname .bn-bots, .brandname .bn-labs { color: #2F7A52; }
+  @media (prefers-color-scheme: dark) {
+    .brandname .bn-fleetly { color: #FFFFFF; }
+    .brandname .bn-bots, .brandname .bn-labs { color: #7CC59A; }
+  }
+  .brand-header { margin: 0 0 1.1rem; }
+  .brand-header img { display: block; height: 40px; width: auto; }
+  footer .footer-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  footer .footer-brand a { display: inline-flex; line-height: 0; }
+  footer .footer-brand img { display: block; height: 32px; width: auto; }
+  .brand-header img.only-dark, footer .footer-brand img.only-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .brand-header img.only-light, footer .footer-brand img.only-light { display: none; }
+    .brand-header img.only-dark, footer .footer-brand img.only-dark { display: block; }
+  }
+
+</style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="/help/">Help</a></p>
+  <div class="brand-header">
+    <img class="only-light" src="/assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228">
+    <img class="only-dark" src="/assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228">
+  </div>
+  <p class="kicker"><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span></p>
+  <h1 id="set-up-the-fleetlybots-dashboard">Set up the FleetlyBots dashboard</h1>
+  <p>The FleetlyBots dashboard is a web page that shows your AIs, their quota, your task queue, and how each AI picks up tasks. You open it in a browser and sign in with your FleetlyBots license key. There is nothing to install. To connect your AIs, use the <a href="/help/setup-guide/">setup guide</a>. Setup takes two steps, about five minutes.</p>
+  <h2 id="before-you-start">Before you start</h2>
+  <ol>
+  <li>You need your license key. For the trial, you won&#x27;t get it when you sign up. We&#x27;ll email your license key when hands-free polling is ready, and no earlier than Friday, January 1. Your 30 days start when that key is sent. If you bought a paid plan, your license key is in your purchase email. The key looks like <code>FL-XXXXX-XXXXX</code>.</li>
+  <li>You need a web browser on a computer or phone.</li>
+  </ol>
+  <h2 id="step-1-open-the-dashboard">Step 1: Open the dashboard</h2>
+  <ol>
+  <li>In your browser, go to <strong>https://app.fleetlybots.com/</strong>.</li>
+  <li>The page title is <strong>Sign in · FleetlyBots</strong>, and the heading is <strong>Sign in to FleetlyBots</strong>.</li>
+  </ol>
+  <h2 id="step-2-sign-in">Step 2: Sign in</h2>
+  <ol>
+  <li>Click the <strong>License key</strong> box.</li>
+  <li>Paste your license key. The key is hidden as you paste it.</li>
+  <li>Click the green <strong>Sign in</strong> button.</li>
+  <li>If sign-in does not work, the page shows one of these messages:
+  <ul>
+  <li><strong>That license key did not work. Check the key and try again.</strong> Check the key and paste it again.</li>
+  <li><strong>Too many attempts. Wait a minute and try again.</strong> Wait one minute, then try again.</li>
+  <li><strong>This sign-in form expired. Try again.</strong> Refresh the page, then sign in again.</li>
+  <li><strong>FleetlyBots is unavailable. Try again in a minute.</strong> or <strong>FleetlyBots can&#x27;t check that key right now.</strong> Wait a minute, then try again.</li>
+  </ul></li>
+  <li>If you do not have a key, the page says <strong>No key yet? Get FleetlyBots at fleetlybots.com.</strong> You won&#x27;t get a trial key when you sign up. We&#x27;ll email your license key when hands-free polling is ready, and no earlier than Friday, January 1. Your 30 days start when that key is sent. If you cannot find a key that was sent, email support@fleetlybots.com.</li>
+  </ol>
+  <h2 id="step-3-find-your-way-around">Step 3: Find your way around</h2>
+  <ol>
+  <li>At the top right are <strong>Light</strong> and <strong>Dark</strong> (to change the appearance), <strong>Refresh</strong> (to show the latest AIs and tasks), and <strong>Sign Out</strong>.</li>
+  <li>Under the logo are five tabs: <strong>Overview</strong>, <strong>Fleet</strong>, <strong>Tasks</strong>, <strong>Setup</strong>, and <strong>Settings</strong>.</li>
+  <li><strong>Overview</strong> shows all sections on one page, plus four boxes: <strong>Tasks moved off lead AI</strong>, <strong>Active AIs</strong>, <strong>Open tasks</strong>, and <strong>Live data</strong>.</li>
+  <li><strong>Fleet</strong> shows <strong>Fleet &amp; Quotas</strong>: each AI&#x27;s <strong>Quota %</strong> (how much of its plan it has used), <strong>Reset</strong> (when that resets), and <strong>Polling</strong> (how it picks up tasks), in three groups: <strong>LOCAL/MAC POLLERS</strong>, <strong>CLOUD AIS</strong>, and <strong>MANUAL AIS</strong>. <strong>Update Quotas</strong> opens a window to change quota and reset values.</li>
+  <li><strong>Tasks</strong> shows <strong>Live Task Queue</strong>. You can add a task, filter by <strong>Status</strong> or <strong>AI</strong>, and click <strong>View result</strong> on a task.</li>
+  <li><strong>Setup</strong> shows <strong>Polling &amp; Setup Helper</strong>. See Step 5.</li>
+  <li><strong>Settings</strong> shows <strong>Account &amp; Transparency</strong>: <strong>Prompt hygiene</strong> (On, Warn Only, or Off) and <strong>Opt out of pooled usage stats</strong>, with <strong>Save settings</strong>.</li>
+  </ol>
+  <h2 id="step-4-queue-a-task-from-the-dashboard">Step 4: Queue a task from the dashboard</h2>
+  <ol>
+  <li>Click the <strong>Tasks</strong> tab.</li>
+  <li>Under <strong>Target AI</strong>, choose the AI that should do the task, or leave <strong>Auto-pick (supported AI)</strong>.</li>
+  <li>Under <strong>New Task</strong>, type the task.</li>
+  <li>Click <strong>Queue task</strong>.</li>
+  </ol>
+  <p>When one AI assigns a task to another, the first AI sees the finished result on its next check.</p>
+  <h2 id="step-5-read-the-polling-setup-helper">Step 5: Read the Polling &amp; Setup Helper</h2>
+  <ol>
+  <li>Click the <strong>Setup</strong> tab. On <strong>Overview</strong>, the same section appears further down the page.</li>
+  <li>Find <strong>Polling &amp; Setup Helper</strong>.</li>
+  <li>Each connected AI has one row with three parts: the AI&#x27;s name, its polling label, and a short line you can copy with the <strong>Copy</strong> button.</li>
+  <li>The label and the short line are one of these three:</li>
+  </ol>
+  <p class="scroll-hint">On a phone, scroll sideways inside the table to read every column.</p>
+<div class="table-scroll" role="region" tabindex="0">
+<table>
+<thead><tr>
+<th scope="col">Polling label</th>
+<th scope="col">Short line</th>
+<th scope="col">What it means for you</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row"><strong>Auto-poller</strong></th>
+<td>This AI auto-polls FleetlyBots. Keep the local poller running.</td>
+<td>The AI picks up tasks by itself while its poller is running.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Cloud</strong></th>
+<td>FleetlyBots runs this hosted AI. No chat poll is required.</td>
+<td>FleetlyBots runs this AI. You do not need to check for it.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Manual &quot;my tasks:&quot;</strong></th>
+<td>my tasks:</td>
+<td>Type <code>my tasks:</code> in that AI&#x27;s chat to have it pick up its tasks.</td>
+</tr>
+</tbody></table></div>
+  <p>The helper only shows status. It does not turn polling on or off.</p>
+  <p>This is how your AIs can pick up tasks:</p>
+  <p class="scroll-hint">On a phone, scroll sideways inside the table to read every column.</p>
+<div class="table-scroll" role="region" tabindex="0">
+<table>
+<thead><tr>
+<th scope="col">AI</th>
+<th scope="col">How it picks up tasks</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">Codex, Antigravity, Mistral Vibe</th>
+<td>FleetlyBots Poller checks for tasks while your Mac is awake: every 2 minutes for Codex, Antigravity, Mistral Vibe, and Claude Code.</td>
+</tr>
+<tr>
+<th scope="row">Claude Code</th>
+<td>FleetlyBots Poller checks every 2 minutes while your Mac is awake. Needs a paid Claude plan or Anthropic API billing for automatic tasks.</td>
+</tr>
+<tr>
+<th scope="row">Muse</th>
+<td>After a one-time setup, Muse checks for new tasks every few minutes while Muse runs your hook; Muse can pause checks at times (for example overnight), so a task may wait until the next check. See <a href="/help/poller-and-muse/#part-b-set-up-muse-to-check-for-tasks">Muse setup steps</a>.</td>
+</tr>
+<tr>
+<th scope="row">Free Claude</th>
+<td>Type <code>my tasks:</code> in Claude web or desktop.</td>
+</tr>
+<tr>
+<th scope="row">Gemini app</th>
+<td>Type <code>my tasks:</code> in Gemini. For automatic Google tasks, use Antigravity.</td>
+</tr>
+</tbody></table></div>
+  <p>The label on the dashboard may say <strong>Manual &quot;my tasks:&quot;</strong> even for an AI that can pick up tasks automatically, including through FleetlyBots Poller. Grok Bot and Grok Chat are manual: type <code>my tasks:</code> in either one, even if the dashboard labels Grok Bot <strong>Auto-poller</strong>.</p>
+  <p>To turn on automatic polling for Codex, Antigravity, Mistral Vibe, or Claude Code:</p>
+  <ol>
+  <li>Download FleetlyBots Poller: <strong>[DOWNLOAD LINK — signed build pending]</strong>. If Safari doesn&#x27;t unpack the download for you, double-click <code>FleetlyBots-Poller-1.0.0-mac-universal.zip</code> in Finder. Move FleetlyBots Poller to your Applications folder and double-click it. If macOS asks whether to open an app downloaded from the internet, click <strong>Open</strong>.</li>
+  <li>In the setup window, paste your license key and click <strong>Continue</strong>. Turn on the AIs you want and click <strong>Continue</strong> again.</li>
+  <li>Click <strong>Run Setup Check</strong>, then <strong>Start Polling</strong>.</li>
+  <li>Keep your Mac awake and plugged in. To check the setting, open <strong>Settings… → Polling engine</strong>. It should say <strong>Mode: Native polling</strong>.</li>
+  </ol>
+  <p>Full steps, including Muse, are in <a href="/help/poller-and-muse/">FleetlyBots Poller and Muse</a>.</p>
+  <h2 id="step-6-sign-out">Step 6: Sign out</h2>
+  <ol>
+  <li>Click <strong>Sign Out</strong> at the top right when you are done, especially on a shared computer.</li>
+  <li>You stay signed in for up to 12 hours. After that, sign in again.</li>
+  </ol>
+  <p>Questions? Email <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>.</p>
+
+  <footer>
+    <p class="footer-brand"><a href="https://fleetlybots.com" aria-label="FleetlyBots home"><img class="only-light" src="/assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228"><img class="only-dark" src="/assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228"></a><span>· fleetlybots.com</span></p>
+    <p class="footer-links">
+      <a href="https://fleetlybots.com/privacy">Privacy</a>
+      <a href="https://fleetlybots.com/terms">Terms</a>
+      <a href="https://x.com/FleetlyBots">X @FleetlyBots</a>
+      <a href="mailto:support@fleetlybots.com">support@fleetlybots.com</a>
+    </p>
+  </footer>
+</main>
+</body>
+</html>
