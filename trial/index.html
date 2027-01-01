@@ -29,6 +29,8 @@
     .signup-soon{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--wash);color:var(--ink)}
     .signup-error{display:none;margin-top:22px;padding:16px 18px;border-radius:14px;background:#FDECEC;color:#7A1F1F}
     .signup-error.show{display:block}
+    .preview-banner{display:none;margin:0 0 18px;padding:12px 14px;border-radius:12px;border:1px solid #E0B44A;background:#FFF6DE;color:#6B4E00;font-size:14px;font-weight:700;line-height:1.4}
+    .preview-banner.show{display:block}
   </style>
 </head>
 <body>
@@ -59,6 +61,7 @@
     or sent.
   -->
     <form class="card signup-card" id="trial-form" method="post" accept-charset="utf-8" onsubmit="return false;">
+      <p class="preview-banner" id="preview-banner" hidden></p>
       <label for="name">Name</label>
       <input id="name" name="name" type="text" autocomplete="name" maxlength="200">
       <label for="email">Email</label>
@@ -90,6 +93,8 @@
     // fleetly-api PR 36 is live in production.
     var TRIAL_SIGNUP_SUBMIT_ENABLED = true;
     var TRIAL_SIGNUP_URL = "https://api.fleetlybots.com/api/signup";
+    var PROD_HOSTS = ['fleetlybots.com', 'www.fleetlybots.com'];
+    var IS_PROD_HOST = PROD_HOSTS.indexOf(window.location.hostname) !== -1;
 
     function showConfirm() {
       var confirm = document.getElementById("confirm");
@@ -150,10 +155,27 @@
       });
     }
 
-    if (TRIAL_SIGNUP_SUBMIT_ENABLED) {
+    if (TRIAL_SIGNUP_SUBMIT_ENABLED && IS_PROD_HOST) {
       document.getElementById("trial-submit").disabled = false;
       document.getElementById("signup-soon").hidden = true;
     }
+
+    // Preview / non-production hosts: never POST to the production API.
+    (function () {
+      var banner = document.getElementById("preview-banner");
+      if (!banner) {
+        return;
+      }
+      if (IS_PROD_HOST) {
+        banner.hidden = true;
+        banner.classList.remove("show");
+        return;
+      }
+      banner.textContent = "Preview copy. Signups are turned off here, so nothing is sent.";
+      banner.hidden = false;
+      banner.classList.add("show");
+      document.getElementById("trial-submit").disabled = true;
+    })();
 
     document.getElementById("trial-form").addEventListener("submit", function (event) {
       event.preventDefault();
@@ -163,6 +185,11 @@
       // flag is false, including no call to api.fleetlybots.com or
       // mcp.fleetlybots.com. Nothing is stored or sent.
       if (!TRIAL_SIGNUP_SUBMIT_ENABLED) {
+        return;
+      }
+
+      // Non-production hosts return before reading inputs or calling fetch.
+      if (!IS_PROD_HOST) {
         return;
       }
 
