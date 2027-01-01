@@ -109,6 +109,32 @@
       error.classList.add("show");
     }
 
+    // API side is fleetly-api signup_src.
+    function buildSignupBody(name, email, search) {
+      var body = { name: name, email: email };
+      var src = null;
+      try {
+        src = new URLSearchParams(search).get("src");
+      } catch (err) {
+        src = null;
+      }
+      if (src != null) {
+        src = String(src).toLowerCase().trim();
+        if (
+          src === "x-reply" ||
+          src === "x-post" ||
+          src === "li-page" ||
+          src === "li-group" ||
+          src === "reconnect" ||
+          src === "referral" ||
+          src === "email"
+        ) {
+          body.src = src;
+        }
+      }
+      return body;
+    }
+
     function postSignup(name, email) {
       return fetch(TRIAL_SIGNUP_URL, {
         method: "POST",
@@ -116,7 +142,7 @@
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify({ name: name, email: email })
+        body: JSON.stringify(buildSignupBody(name, email, window.location.search))
       }).then(function (response) {
         return response.json().then(function (payload) {
           return { ok: response.ok && payload && payload.ok === true, payload: payload };
