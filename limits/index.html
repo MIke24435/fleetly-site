@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="data:," />
-  <title>Free AI Plan Index: free plan limits, side by side | Fleetly</title>
+  <title>Free AI Plan Index: free plan limits, side by side | FleetlyBots</title>
   <meta name="description" content="A dated comparison of free AI plans: limits, reset windows, included models and tips, each figure linked to the vendor page. Last checked Dec 17, 2026." />
   <link rel="canonical" href="https://fleetlybots.com/limits/" />
-  <meta property="og:title" content="Free AI Plan Index: free plan limits, side by side | Fleetly" />
+  <meta property="og:title" content="Free AI Plan Index: free plan limits, side by side | FleetlyBots" />
   <meta property="og:description" content="A dated comparison of free AI plans: limits, reset windows, included models and tips, each figure linked to the vendor page. Last checked Dec 17, 2026." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://fleetlybots.com/limits/" />
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Free AI Plan Index: free plan limits, side by side" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Free AI Plan Index: free plan limits, side by side | Fleetly" />
+  <meta name="twitter:title" content="Free AI Plan Index: free plan limits, side by side | FleetlyBots" />
   <meta name="twitter:description" content="A dated comparison of free AI plans: limits, reset windows, included models and tips, each figure linked to the vendor page. Last checked Dec 17, 2026." />
   <meta name="twitter:image" content="https://fleetlybots.com/limits/og.png" />
   <style>
@@ -295,12 +295,43 @@
       .button { transition: none; }
       .button:hover { transform: none; }
     }
-  </style>
+  
+  /* Dec 27 brand name colors. Added in this corrected copy only. */
+  @font-face { font-family: "Inter"; src: url("../assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  .brandname { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: inherit; font-weight: inherit; font-style: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; }
+  .brandname .bn-fleetly { color: #16181D; }
+  .brandname .bn-bots, .brandname .bn-labs { color: #2F7A52; }
+  @media (prefers-color-scheme: dark) {
+    .brandname .bn-fleetly { color: #FFFFFF; }
+    .brandname .bn-bots, .brandname .bn-labs { color: #7CC59A; }
+  }
+  .only-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .only-light { display: none; }
+    .only-dark { display: block; }
+  }
+  .brand-header { margin: 0 0 1.1rem; }
+  .brand-header img, header .brand img { display: block; height: 40px; width: auto; }
+  header .brand { text-decoration: none; }
+  footer .footer-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  footer .footer-brand a { display: inline-flex; line-height: 0; }
+  footer .footer-brand img { display: block; height: 32px; width: auto; }
+  a .brandname { text-decoration: inherit; }
+
+
+  /* Keep the unused lockup colorway hidden. The size rules above set display:block and would otherwise show both. */
+  header .brand img.only-dark, .brand-header img.only-dark, footer .footer-brand img.only-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    header .brand img.only-light, .brand-header img.only-light, footer .footer-brand img.only-light { display: none; }
+    header .brand img.only-dark, .brand-header img.only-dark, footer .footer-brand img.only-dark { display: block; }
+  }
+
+</style>
 </head>
 <body>
   <a class="skip" href="#plan-table">Skip to the comparison table</a>
   <header class="site-header">
-    <div class="wrap"><a class="brand" href="https://fleetlybots.com/">Fleetly</a></div>
+    <div class="wrap"><a class="brand" href="https://fleetlybots.com/" aria-label="FleetlyBots home"><img class="only-light" src="../assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228"><img class="only-dark" src="../assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228"></a></div>
   </header>
   <main>
     <div class="wrap">
@@ -311,9 +342,9 @@
       <aside class="limit-cta" aria-labelledby="limit-cta-title">
         <div>
           <p class="kicker" id="limit-cta-title">When a plan runs out</p>
-          <p>Fleetly routes the next task to another AI you already use, so one free-plan limit doesn't stall the work.</p>
+          <p><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> routes the next task to another AI you already use, so one free-plan limit doesn't stall the work.</p>
         </div>
-        <a class="button" href="/waitlist?utm_source=limits&amp;utm_medium=site">Join the waitlist</a>
+        <a class="button" href="/trial/?utm_source=limits&amp;utm_medium=site">Start 30 days of Premium free, no card.</a>
       </aside>
     </div>
 
@@ -491,16 +522,16 @@
       </section>
 
       <section class="waitlist-close" aria-labelledby="waitlist-title">
-        <p class="kicker">Fleetly waitlist</p>
+        <p class="kicker"><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> 30-day free Premium trial</p>
         <h2 id="waitlist-title">Keep the work moving when a plan runs out.</h2>
-        <p>Fleetly sends each task to the right AI you already use, and shifts the work when one plan runs out. Launching Friday, January 1 — free to start with a 30-day Premium trial (no credit card required). The waitlist gets first access.</p>
-        <a class="button" href="/waitlist?utm_source=limits&amp;utm_medium=site">Join the waitlist</a>
+        <p><span class="brandname"><span class="bn-fleetly">Fleetly</span><span class="bn-bots">Bots</span></span> sends each task to the right AI you already use, and shifts the work when one plan runs out. Start the 30-day free Premium trial now, no card required. We'll email your license key when hands-free polling is ready, and no earlier than Friday, January 1. Your 30 days start when that key is sent.</p>
+        <a class="button" href="/trial/?utm_source=limits&amp;utm_medium=site">Start 30 days of Premium free, no card.</a>
       </section>
     </div>
   </main>
   <footer>
     <p class="trademarks">Trademarks belong to their owners.</p>
-    <p><a href="https://fleetlybots.com/">Fleetly</a> · fleetlybots.com</p>
+    <p class="footer-brand"><a href="https://fleetlybots.com" aria-label="FleetlyBots home"><img class="only-light" src="../assets/fleetlybots-lockup-light.svg" alt="FleetlyBots" width="868" height="228"><img class="only-dark" src="../assets/fleetlybots-lockup-dark.svg" alt="FleetlyBots" width="868" height="228"></a><span>· fleetlybots.com</span></p>
     <p class="footer-links">
       <a href="https://fleetlybots.com/privacy">Privacy</a>
       <a href="https://fleetlybots.com/terms">Terms</a>
