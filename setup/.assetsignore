@@ -3,3 +3,13 @@ wrangler.json
 wrangler.jsonc
 .dev.vars
 .dev.vars.*
+.git
+.git/**
+.wrangler
+.wrangler/**
+README.md
+GROK-REVIEW.md
+*.bak
+*.bak-*
+*.diff
+*.patch
